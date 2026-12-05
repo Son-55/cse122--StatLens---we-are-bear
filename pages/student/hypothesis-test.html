@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm định giả thuyết 5 bước — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+</head>
+<body data-page="student-hypothesis-test" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Luyện tập Kiểm định giả thuyết (5 bước chấm ngay)</h1>
+          <p class="page-subtitle">13 bài tập phủ đủ 6 dạng kiểm định (Bài 11–12): làm từng bước, máy chấm ngay và nộp cho Giảng viên.</p>
+        </div>
+        <div class="page-actions">
+          <span class="badge badge-primary mono" id="ht-progress-badge">Đã nộp 0/13 bài</span>
+        </div>
+      </div>
+
+      <section class="card mb-4">
+        <div class="row-between mb-2">
+          <strong>Tiến độ luyện tập Kiểm định giả thuyết</strong>
+          <span class="mono text-sm" id="ht-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="ht-progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="ht-layout">
+        <aside class="card" aria-label="Danh sách bài tập kiểm định">
+          <h2 class="card-title mb-2">Danh sách bài tập</h2>
+          <div class="form-group">
+            <select class="form-select" id="ht-filter-type" aria-label="Lọc theo dạng kiểm định">
+              <option value="all">Tất cả 6 dạng bài</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <select class="form-select" id="ht-filter-status" aria-label="Lọc theo trạng thái làm bài">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="todo">Chưa nộp</option>
+              <option value="submitted">Đã nộp</option>
+            </select>
+          </div>
+          <div id="ht-exercise-list" class="ht-list"></div>
+        </aside>
+
+        <section class="card" id="ht-workspace"></section>
+      </div>
+
+      <section class="card mt-6">
+        <h2 class="card-title mb-4">Danh sách bài kiểm định bạn đã nộp</h2>
+        <div id="ht-submissions"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-hypothesis-test.js"></script>
+</body>
+</html>
