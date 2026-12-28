@@ -5,6 +5,19 @@
   margin: 0 auto;
 }
 
+/* Thanh chuyển tab tích hợp Chơi Game & Xếp hạng/Thống kê */
+.game-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 5px;
+  margin-bottom: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Thanh HUD phía trên */
 .game-hud {
   display: grid;
