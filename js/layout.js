@@ -16,7 +16,6 @@ const NAV_BY_ROLE = {
     { key: 'student-lessons', label: 'Bài giảng', href: 'student/lessons.html' },
     { key: 'student-hypothesis-test', label: 'Bài tập', href: 'student/hypothesis-test.html' },
     { key: 'student-game', label: 'Mini Game', href: 'student/game.html' },
-    { key: 'student-leaderboard', label: 'Xếp hạng', href: 'student/leaderboard.html' },
     {
       group: '🧪 Công cụ',
       items: [
