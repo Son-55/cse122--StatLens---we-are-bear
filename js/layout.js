@@ -104,7 +104,7 @@ export function renderLayout() {
         <a class="user-pill" href="${pageUrl('common/profile.html')}" title="${escapeHtml(session.name)} (${escapeHtml(ROLE_LABELS[role])}) — Hồ sơ cá nhân">
           <span class="role-dot ${escapeHtml(role)}" aria-hidden="true"></span>
           <span class="user-name">${escapeHtml(session.name)}</span>
-          <span class="text-muted">(${escapeHtml(ROLE_LABELS[role])})</span>
+          <span class="text-muted user-role">(${escapeHtml(ROLE_LABELS[role])})</span>
         </a>
         <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Đăng xuất</button>
       `
