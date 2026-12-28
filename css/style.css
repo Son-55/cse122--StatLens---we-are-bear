@@ -40,6 +40,13 @@ img, svg {
   display: block;
 }
 
+/* Biểu đồ SVG dùng chung cho Dashboard Sinh viên, Admin và Mini Game */
+.svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 button, input, select, textarea {
   font-family: inherit;
   font-size: inherit;
