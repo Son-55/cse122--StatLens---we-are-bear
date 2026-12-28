@@ -18,6 +18,23 @@
   box-shadow: var(--shadow-sm);
 }
 
+.game-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.game-tab:hover {
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+}
+
 /* Thanh HUD phía trên */
 .game-hud {
   display: grid;
