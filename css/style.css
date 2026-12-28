@@ -248,6 +248,9 @@ button, input, select, textarea {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-primary);
+  max-width: 240px;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .role-dot {
