@@ -260,6 +260,10 @@ button, input, select, textarea {
   max-width: 140px;
 }
 
+.user-pill .user-role {
+  flex-shrink: 0;
+}
+
 .role-dot {
   width: 8px;
   height: 8px;
