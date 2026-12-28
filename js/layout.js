@@ -50,7 +50,11 @@ const NAV_BY_ROLE = {
 };
 
 function isItemActive(activePage, key) {
-  return activePage === key || (activePage === 'student-lesson' && key === 'student-lessons');
+  return (
+    activePage === key ||
+    (activePage === 'student-lesson' && key === 'student-lessons') ||
+    (activePage === 'student-leaderboard' && key === 'student-game')
+  );
 }
 
 export function renderLayout() {
