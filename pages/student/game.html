@@ -21,7 +21,13 @@
         </div>
       </div>
 
-      <div id="game-root"></div>
+      <div class="game-tabs" role="tablist" aria-label="Chế độ xem Mini Game">
+        <button type="button" class="game-tab active" role="tab" aria-selected="true" data-game-tab="play">🎲 Chơi Mini Game</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-game-tab="leaderboard">🏆 Bảng xếp hạng &amp; Thống kê</button>
+      </div>
+
+      <div id="game-root" role="tabpanel"></div>
+      <div id="game-stats-root" class="stack hidden" role="tabpanel"></div>
     </div>
   </main>
 
