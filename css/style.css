@@ -253,6 +253,13 @@ button, input, select, textarea {
   white-space: nowrap;
 }
 
+.user-pill .user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
 .role-dot {
   width: 8px;
   height: 8px;
