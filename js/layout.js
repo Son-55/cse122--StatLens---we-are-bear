@@ -21,8 +21,8 @@ const NAV_BY_ROLE = {
       items: [
         { key: 'student-distribution-explorer', label: 'Phân phối', href: 'student/distribution-explorer.html' },
         { key: 'student-stats-calculator', label: 'Máy tính TK', href: 'student/stats-calculator.html' },
-        { key: 'student-hypothesis-test', label: 'Kiểm định 5 bước', href: 'student/hypothesis-test.html' },
-        { key: 'student-formula-reference', label: 'Công thức & Bảng tra', href: 'student/formula-reference.html' }
+        { key: 'student-formula-reference', label: 'Công thức & Bảng tra', href: 'student/formula-reference.html' },
+        { key: 'student-glossary', label: 'Từ điển A–Z', href: 'student/glossary.html' }
       ]
     }
   ],
