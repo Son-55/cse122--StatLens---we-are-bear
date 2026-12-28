@@ -9,6 +9,11 @@
   .brand {
     font-size: var(--text-base);
   }
+
+  .nav-link {
+    padding: var(--space-2) 9px;
+    font-size: 0.8125rem;
+  }
 }
 
 @media (max-width: 1023px) {
