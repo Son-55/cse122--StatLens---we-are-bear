@@ -91,4 +91,15 @@ markBtn.addEventListener('click', async () => {
   toast(nextStatus === 'completed' ? 'Đã đánh dấu hoàn thành bài giảng!' : 'Đã chuyển trạng thái về đang học.', 'success');
 });
 
+// Phím tắt [ / ] để chuyển nhanh sang bài trước hoặc bài tiếp theo (không kích hoạt khi đang gõ)
+document.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '[' && lessonId > 1) {
+    window.location.href = `lesson.html?id=${lessonId - 1}`;
+  } else if (e.key === ']' && lessonId < 14) {
+    window.location.href = `lesson.html?id=${lessonId + 1}`;
+  }
+});
+
 init();
