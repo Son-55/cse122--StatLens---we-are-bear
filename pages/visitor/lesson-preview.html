@@ -34,19 +34,51 @@
       </div>
 
       <div class="lesson-toolbar" role="region" aria-label="Công cụ chế độ đọc bài giảng">
-        <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
-          <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
-          <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
+        <div class="row">
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
+            <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
+            <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
+          </div>
+          <div class="font-size-group" role="group" aria-label="Điều chỉnh cỡ chữ">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-dec" aria-label="Giảm cỡ chữ">A-</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-expanded="false" aria-controls="lesson-toc-aside">📑 Mục lục</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson">🖨️ In bài</button>
+        </div>
       </div>
 
-      <div class="lesson-shell">
-        <aside class="lesson-toc" aria-label="Mục lục Bài 1">
-          <h2 class="lesson-toc-title">Mục lục Bài 1</h2>
+      <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true"></div>
+
+      <div class="lesson-shell lesson-shell-3col">
+        <aside class="lesson-toc" id="lesson-toc-aside" aria-label="Mục lục Bài 1">
+          <div class="lesson-toc-head">
+            <h2 class="lesson-toc-title">Mục lục Bài 1</h2>
+            <button type="button" class="btn btn-ghost btn-sm toc-close-btn" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
+          </div>
           <ul class="toc-list" id="lesson-toc-list"></ul>
         </aside>
-        <article class="lesson-article" id="lesson-article"></article>
+
+        <div class="lesson-main-col">
+          <article class="lesson-article" id="lesson-article"></article>
+        </div>
+
+        <aside class="lesson-side-panel" aria-label="Thuật ngữ trong Bài 1">
+          <section class="side-panel-card">
+            <h2 class="lesson-toc-title">🔖 Thuật ngữ Wiki trong bài</h2>
+            <div class="wiki-index-list" id="lesson-wiki-terms">
+              <p class="text-xs text-muted">Đang tổng hợp thuật ngữ...</p>
+            </div>
+          </section>
+          <section class="side-panel-card">
+            <h2 class="lesson-toc-title">📝 Sổ tay ghi chú cá nhân</h2>
+            <p class="text-xs text-muted mb-2">Đăng nhập tài khoản Sinh viên để lưu ghi chú riêng theo từng mục bài giảng và theo dõi tiến độ 14 bài.</p>
+            <a class="btn btn-outline btn-sm" href="../auth/login.html">Đăng nhập Sinh viên →</a>
+          </section>
+        </aside>
       </div>
     </div>
   </main>

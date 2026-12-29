@@ -31,26 +31,58 @@
       </div>
 
       <div class="lesson-toolbar" role="region" aria-label="Công cụ chế độ đọc bài giảng">
-        <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
-          <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
-          <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
+        <div class="row">
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
+            <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true" title="Phím tắt Alt+M">📘 Học thuật</button>
+            <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false" title="Phím tắt Alt+M">☕ Đời thường</button>
+          </div>
+          <div class="font-size-group" role="group" aria-label="Điều chỉnh cỡ chữ">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-dec" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A-</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-inc" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
+          </div>
         </div>
         <div class="row">
+          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-expanded="false" aria-controls="lesson-toc-aside">📑 Mục lục</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
-          <a class="btn btn-ghost btn-sm" href="glossary.html">📖 Từ điển XSTK</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson" title="In hoặc lưu PDF bài giảng">🖨️ In bài</button>
+          <a class="btn btn-ghost btn-sm" href="glossary.html">📖 Từ điển</a>
         </div>
       </div>
 
-      <div class="lesson-shell">
-        <aside class="lesson-toc" aria-label="Mục lục bài giảng">
-          <h2 class="lesson-toc-title">Mục lục bài này</h2>
+      <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true"></div>
+
+      <div class="lesson-shell lesson-shell-3col">
+        <aside class="lesson-toc" id="lesson-toc-aside" aria-label="Mục lục bài giảng">
+          <div class="lesson-toc-head">
+            <h2 class="lesson-toc-title">Mục lục bài này</h2>
+            <button type="button" class="btn btn-ghost btn-sm toc-close-btn" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
+          </div>
           <ul class="toc-list" id="lesson-toc-list"></ul>
+          <p class="toc-shortcut-hint text-xs text-muted mt-4">Phím tắt: <kbd>Alt+M</kbd> đổi chế độ · <kbd>[</kbd> / <kbd>]</kbd> chuyển bài</p>
         </aside>
 
-        <div>
+        <div class="lesson-main-col">
           <article class="lesson-article" id="lesson-article"></article>
           <nav class="lesson-footer-nav" id="lesson-footer-nav" aria-label="Chuyển bài giảng"></nav>
         </div>
+
+        <aside class="lesson-side-panel" aria-label="Sổ tay ghi chú và thuật ngữ bài học">
+          <section class="side-panel-card">
+            <div class="row-between mb-2">
+              <h2 class="lesson-toc-title">📝 Ghi chú mục đang đọc</h2>
+              <span class="text-xs text-muted" id="note-save-status" aria-live="polite">Tự động lưu</span>
+            </div>
+            <p class="text-xs text-muted mb-2" id="note-section-label">Mục hiện tại</p>
+            <textarea class="form-textarea lesson-note-input" id="lesson-note-input" rows="5" placeholder="Ghi lại ý chính, công thức dễ nhầm hoặc ví dụ riêng của bạn cho mục này..." aria-label="Ghi chú cá nhân cho mục đang đọc"></textarea>
+          </section>
+
+          <section class="side-panel-card">
+            <h2 class="lesson-toc-title">🔖 Thuật ngữ Wiki trong bài</h2>
+            <div class="wiki-index-list" id="lesson-wiki-terms">
+              <p class="text-xs text-muted">Đang tổng hợp thuật ngữ...</p>
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
   </main>
