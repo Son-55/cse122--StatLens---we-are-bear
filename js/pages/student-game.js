@@ -538,6 +538,19 @@ async function renderSummary() {
   root.querySelector('#btn-view-leaderboard')?.addEventListener('click', () => switchTab('leaderboard'));
 }
 
+// Chuyển đổi giữa tab Chơi Mini Game và tab Bảng xếp hạng & Thống kê
+function switchTab(tab) {
+  activeTab = tab === 'leaderboard' ? 'leaderboard' : 'play';
+  tabButtons.forEach((btn) => {
+    const isAct = btn.dataset.gameTab === activeTab;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-selected', String(isAct));
+  });
+  root.classList.toggle('hidden', activeTab !== 'play');
+  statsRoot.classList.toggle('hidden', activeTab !== 'leaderboard');
+  if (activeTab === 'leaderboard') renderStatsAndLeaderboard();
+}
+
 async function init() {
   renderLoading(root, 5);
   try {
