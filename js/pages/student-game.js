@@ -551,6 +551,51 @@ function switchTab(tab) {
   if (activeTab === 'leaderboard') renderStatsAndLeaderboard();
 }
 
+// Render Thống kê Mini Game cá nhân + Bảng xếp hạng lớp tích hợp
+function renderStatsAndLeaderboard() {
+  if (!statsRoot) return;
+  const session = getSession();
+
+  // 1. Thống kê Mini Game của cá nhân sinh viên (ẩn ở chế độ chơi thử khách)
+  let personalSectionHtml = '';
+  if (!isDemoMode && session) {
+    const myRuns = allRuns
+      .filter((r) => Number(r.userId) === Number(session.id))
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const bestScore = myRuns.length ? Math.max(...myRuns.map((r) => Number(r.score) || 0)) : 0;
+    const maxStreak = myRuns.length ? Math.max(...myRuns.map((r) => Number(r.maxStreak) || 0)) : 0;
+    const totalCorrect = myRuns.reduce((s, r) => s + (Number(r.correctCount) || 0), 0);
+    const totalQ = myRuns.reduce((s, r) => s + (Number(r.totalQuestions) || 0), 0);
+    const accuracy = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+
+    personalSectionHtml = `
+      <div class="grid grid-4">
+        <article class="card kpi-card">
+          <span class="kpi-label">Số lượt đã chơi</span>
+          <span class="kpi-value">${myRuns.length}</span>
+          <span class="kpi-sub">Xúc Xắc Tri Thức</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Điểm cao nhất</span>
+          <span class="kpi-value">${bestScore}</span>
+          <span class="kpi-sub">Kỷ lục cá nhân</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Độ chính xác</span>
+          <span class="kpi-value">${accuracy}%</span>
+          <span class="kpi-sub">${totalCorrect}/${totalQ} câu đúng</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Chuỗi đúng dài nhất</span>
+          <span class="kpi-value">🔥 ${maxStreak}</span>
+          <span class="kpi-sub">Liên tiếp tối đa</span>
+        </article>
+      </div>
+    `;
+  }
+  statsRoot.innerHTML = personalSectionHtml;
+}
+
 async function init() {
   renderLoading(root, 5);
   try {
