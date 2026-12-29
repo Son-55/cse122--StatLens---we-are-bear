@@ -6,6 +6,7 @@
   <title>14 Bài giảng Xác suất Thống kê — StatLens Learn</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/lesson.css">
 </head>
 <body data-page="student-lessons" data-role="student">
   <header id="site-header"></header>
@@ -23,15 +24,30 @@
         </div>
       </div>
 
-      <section class="card mb-4">
-        <div class="row-between mb-2">
-          <strong>Tiến độ hoàn thành khóa học</strong>
-          <span class="mono text-sm" id="lessons-progress-text">0/14 bài (0%)</span>
+      <section class="card roadmap-banner mb-4" aria-label="Lộ trình hoàn thành khóa học">
+        <div class="roadmap-banner-main">
+          <div class="row-between mb-2">
+            <strong>Tiến độ hoàn thành khóa học</strong>
+            <span class="mono text-sm" id="lessons-progress-text">0/14 bài (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="lessons-progress-fill"></div>
+          </div>
+          <div class="roadmap-stats" aria-label="Thống kê trạng thái bài học">
+            <span class="roadmap-stat-pill stat-done">✓ Đã xong: <strong id="stat-completed" class="mono">0</strong></span>
+            <span class="roadmap-stat-pill stat-doing">◔ Đang học: <strong id="stat-in-progress" class="mono">0</strong></span>
+            <span class="roadmap-stat-pill stat-todo">○ Chưa học: <strong id="stat-not-started" class="mono">14</strong></span>
+          </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="lessons-progress-fill"></div>
+        <div class="roadmap-banner-cta">
+          <p class="text-xs text-muted mb-2" id="resume-lesson-hint">Bắt đầu từ bài tiếp theo trong lộ trình của bạn</p>
+          <a class="btn btn-primary" id="btn-resume-lesson" href="lesson.html?id=1">▶ Học tiếp Bài 1</a>
         </div>
       </section>
+
+      <nav class="chapter-tabs mb-4" id="chapter-tabs" role="tablist" aria-label="Lọc bài giảng theo cụm chương">
+        <button type="button" class="chapter-tab active" role="tab" aria-selected="true" data-chapter="all">Tất cả 14 bài</button>
+      </nav>
 
       <div class="toolbar">
         <input class="form-input toolbar-grow" id="search-lessons" type="search" placeholder="Tìm theo tên bài, mục kiến thức (vd: Bayes, phân phối chuẩn...)" aria-label="Tìm kiếm bài giảng">
