@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 12. Phân tích năng lực lớp (pages/teacher/class-analysis.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn — Teacher Workspace</text>
+  <rect x="20" y="115" width="1440" height="42" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="60" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Teacher Workspace &gt; </text>
+  <text x="188" y="140" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">Phân tích năng lực lớp</text>
+
+  <text x="60" y="198" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">Phân tích năng lực lớp học</text>
+  <rect x="1080" y="172" width="160" height="36" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1098" y="195" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Lớp: Tất cả ▾</text>
+  <rect x="1254" y="172" width="166" height="36" rx="8" fill="#0f8b8d"/>
+  <text x="1276" y="195" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ffffff">📥 Xuất báo cáo CSV</text>
+
+  <!-- 4 KPI Cards -->
+  <rect x="60" y="226" width="322" height="108" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="82" y="256" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">TỔNG LƯỢT MINI GAME</text>
+  <text x="82" y="294" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#3f3f46">28</text>
+  <text x="82" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">14 sinh viên hoạt động</text>
+
+  <rect x="406" y="226" width="322" height="108" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="428" y="256" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">TB MÔ PHỎNG / RUN</text>
+  <text x="428" y="294" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f8b8d">1.45</text>
+  <text x="428" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Tổng 41 lần mô phỏng</text>
+
+  <rect x="752" y="226" width="322" height="108" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="774" y="256" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">TB GỢI Ý BAYES / RUN</text>
+  <text x="774" y="294" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#0f8b8d">1.12</text>
+  <text x="774" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Tổng 31 lần gợi ý Bayes</text>
+
+  <rect x="1098" y="226" width="322" height="108" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1120" y="256" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">ĐIỂM TB THEO LỚP</text>
+  <text x="1120" y="294" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">65CNTT1: 185 | 2: 172</text>
+  <text x="1120" y="318" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Có sử dụng isSampleData</text>
+
+  <!-- Bar Chart 14 Lessons -->
+  <rect x="60" y="356" width="1360" height="310" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="84" y="390" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Số sinh viên hoàn thành theo từng bài (Bài 1 → Bài 14)</text>
+  <line x1="100" y1="610" x2="1380" y2="610" stroke="#71717a"/>
+  <rect x="120" y="450" width="52" height="160" rx="4" fill="#0f8b8d"/>
+  <rect x="210" y="470" width="52" height="140" rx="4" fill="#0f8b8d"/>
+  <rect x="300" y="500" width="52" height="110" rx="4" fill="#0f8b8d"/>
+  <rect x="390" y="485" width="52" height="125" rx="4" fill="#0f8b8d"/>
+  <rect x="480" y="520" width="52" height="90" rx="4" fill="#0f8b8d"/>
+  <rect x="570" y="535" width="52" height="75" rx="4" fill="#0f8b8d"/>
+  <rect x="660" y="555" width="52" height="55" rx="4" fill="#71717a"/>
+  <rect x="750" y="565" width="52" height="45" rx="4" fill="#71717a"/>
+  <rect x="840" y="575" width="52" height="35" rx="4" fill="#71717a"/>
+  <rect x="930" y="582" width="52" height="28" rx="4" fill="#d4d4d8"/>
+  <rect x="1020" y="585" width="52" height="25" rx="4" fill="#d4d4d8"/>
+  <rect x="1110" y="590" width="52" height="20" rx="4" fill="#d4d4d8"/>
+  <rect x="1200" y="592" width="52" height="18" rx="4" fill="#d4d4d8"/>
+  <rect x="1290" y="595" width="52" height="15" rx="4" fill="#d4d4d8"/>
+  <text x="136" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B1</text>
+  <text x="226" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B2</text>
+  <text x="316" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B3</text>
+  <text x="406" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B4</text>
+  <text x="496" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B5</text>
+  <text x="586" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B6</text>
+  <text x="676" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B7</text>
+  <text x="766" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B8</text>
+  <text x="856" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B9</text>
+  <text x="942" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B10</text>
+  <text x="1032" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B11</text>
+  <text x="1122" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B12</text>
+  <text x="1212" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B13</text>
+  <text x="1302" y="632" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">B14</text>
+
+  <!-- Top 10 Wrong Questions Table -->
+  <rect x="60" y="688" width="1360" height="354" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="84" y="722" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Top 10 câu hỏi sinh viên sai nhiều nhất (từ gameRuns.wrongQuestionIds)</text>
+  <rect x="84" y="740" width="1312" height="36" fill="#f4f4f5"/>
+  <text x="102" y="763" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Mã câu</text>
+  <text x="260" y="763" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Bài / Mục</text>
+  <text x="440" y="763" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Đề bài</text>
+  <text x="1240" y="763" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Số lần sai</text>
+  <line x1="84" y1="818" x2="1396" y2="818" stroke="#e4e4e7"/>
+  <text x="102" y="803" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">q-2-4-01</text>
+  <text x="260" y="803" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Bài 2 (2.4)</text>
+  <text x="440" y="803" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Một nhà máy có 3 máy B₁, B₂, B₃ sản xuất tỷ lệ phế phẩm...</text>
+  <rect x="1240" y="786" width="70" height="24" rx="12" fill="#e4e4e7"/>
+  <text x="1256" y="802" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#3f3f46">9 lần</text>
+  <line x1="84" y1="862" x2="1396" y2="862" stroke="#e4e4e7"/>
+  <text x="102" y="847" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">q-11-2-02</text>
+  <text x="260" y="847" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Bài 11 (11.2)</text>
+  <text x="440" y="847" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Kiểm định giả thuyết trung bình khi chưa biết σ, cỡ mẫu nhỏ...</text>
+  <rect x="1240" y="830" width="70" height="24" rx="12" fill="#e4e4e7"/>
+  <text x="1256" y="846" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#3f3f46">7 lần</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL Teacher Studio</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="140" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Phân tích năng lực lớp</text>
+  <rect x="1520" y="156" width="160" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1534" y="179" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Lớp: Tất cả ▾</text>
+  <rect x="1692" y="156" width="163" height="36" rx="6" fill="#0f8b8d"/>
+  <text x="1722" y="179" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">📥 Xuất CSV</text>
+
+  <rect x="1520" y="208" width="160" height="76" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Lượt Game</text>
+  <text x="1536" y="264" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">28</text>
+  <rect x="1695" y="208" width="160" height="76" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1711" y="232" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Mô phỏng / run</text>
+  <text x="1711" y="264" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f8b8d">1.45</text>
+
+  <rect x="1520" y="302" width="335" height="200" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="330" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Biểu đồ hoàn thành B1 → B14</text>
+  <rect x="1540" y="370" width="22" height="100" fill="#0f8b8d"/>
+  <rect x="1572" y="385" width="22" height="85" fill="#0f8b8d"/>
+  <rect x="1604" y="405" width="22" height="65" fill="#0f8b8d"/>
+  <rect x="1636" y="425" width="22" height="45" fill="#71717a"/>
+  <rect x="1668" y="445" width="22" height="25" fill="#d4d4d8"/>
+
+  <rect x="1520" y="520" width="335" height="220" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="548" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Top 10 câu hay sai (cuộn ngang)</text>
+  <text x="1536" y="582" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">q-2-4-01 · Bài 2 (2.4) · 9 lần</text>
+  <text x="1536" y="612" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">q-11-2-02 · Bài 11 · 7 lần</text>
+</svg>
