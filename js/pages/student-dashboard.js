@@ -80,7 +80,25 @@ async function init() {
         </div>`
       : '<div class="alert alert-success">🎉 Bạn đã hoàn thành tất cả bài tập kiểm định hiện được giảng viên giao!</div>';
 
-    root.innerHTML = tasksHtml;
+    // Khối 2: Thông báo mới từ Giảng viên
+    const notifsHtml = notifications.length
+      ? `<div class="stack">
+          ${notifications.slice(0, 5).map((n) => `
+            <article class="alert ${n.read ? '' : 'alert-info'}">
+              <div class="row-between mb-2">
+                <strong>${n.read ? '' : '🔵 '}${escapeHtml(n.title)}</strong>
+                ${n.read
+                  ? '<span class="badge">Đã đọc</span>'
+                  : `<button type="button" class="btn btn-outline btn-sm" data-mark-read="${n.id}">Đánh dấu đã đọc</button>`}
+              </div>
+              <p class="text-sm mb-2">${escapeHtml(n.body)}</p>
+              <span class="text-xs text-muted">${formatDateTime(n.createdAt)}</span>
+            </article>
+          `).join('')}
+        </div>`
+      : '<p class="text-sm text-muted">Hiện chưa có thông báo mới nào từ giảng viên.</p>';
+
+    root.innerHTML = `${tasksHtml}${notifsHtml}`;
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
