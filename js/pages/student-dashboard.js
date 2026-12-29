@@ -120,7 +120,87 @@ async function init() {
         </div>`
       : '<div class="alert alert-success">🎓 Xuất sắc! Bạn đã hoàn thành toàn bộ 14 bài giảng Xác suất Thống kê.</div>';
 
-    root.innerHTML = `${tasksHtml}${notifsHtml}${suggestedLessonsHtml}`;
+    // Khối 4: Bài tập kiểm định đã nộp & nhận xét giảng viên
+    const subStatusLabel = { pending: 'Đang chờ chấm', passed: 'Đạt', failed: 'Chưa đạt' };
+    const subStatusBadge = { pending: 'badge-warning', passed: 'badge-success', failed: 'badge-danger' };
+    const recentSubsHtml = submissions.length
+      ? `<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Bài tập</th><th>Trạng thái</th><th>Điểm</th><th>Nhận xét của Giảng viên</th></tr></thead>
+          <tbody>
+            ${submissions.slice(0, 5).map((s) => `
+              <tr>
+                <td>${escapeHtml(exMap.get(Number(s.exerciseId)) || `Bài tập #${s.exerciseId}`)}</td>
+                <td><span class="badge ${subStatusBadge[s.status] || ''}">${subStatusLabel[s.status] || s.status}</span></td>
+                <td class="mono">${s.score !== null && s.score !== undefined ? `${s.score}/10` : '—'}</td>
+                <td class="text-xs">${escapeHtml(s.feedback || 'Chờ giảng viên nhận xét')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table></div>`
+      : '<p class="text-sm text-muted">Chưa có bài nộp nào. <a href="hypothesis-test.html">Bắt đầu làm bài tập →</a></p>';
+
+    root.innerHTML = `
+      <div class="grid grid-4">
+        <article class="card kpi-card">
+          <span class="kpi-label">Bài giảng hoàn thành</span>
+          <span class="kpi-value">${completedCount}/${totalLessons}</span>
+          <span class="kpi-sub">${progressPct}% giáo trình</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Bài tập đã nộp</span>
+          <span class="kpi-value">${submittedExCount}/${activeExercises.length}</span>
+          <span class="kpi-sub">${pendingTasks.length} bài cần hoàn thành</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Điểm TB bài tập</span>
+          <span class="kpi-value">${avgScore !== null ? `${avgScore}/10` : '—'}</span>
+          <span class="kpi-sub">${gradedSubs.length} bài đã chấm</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Thông báo mới</span>
+          <span class="kpi-value">${unreadNotifs.length}</span>
+          <span class="kpi-sub">Tổng ${notifications.length} thông báo</span>
+        </article>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="row-between mb-4">
+            <h2 class="card-title">📌 Nhiệm vụ &amp; Bài tập Giảng viên giao</h2>
+            <a class="text-sm" href="hypothesis-test.html">Tất cả bài tập →</a>
+          </div>
+          ${tasksHtml}
+        </section>
+
+        <section class="card">
+          <div class="row-between mb-4">
+            <h2 class="card-title">🔔 Thông báo từ Giảng viên</h2>
+            <a class="text-sm" href="../common/notifications.html">Xem tất cả →</a>
+          </div>
+          ${notifsHtml}
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="row-between mb-2">
+          <h2 class="card-title">📘 Tiến độ Lộ trình Bài giảng</h2>
+          <span class="mono text-sm">${completedCount}/${totalLessons} bài (${progressPct}%)</span>
+        </div>
+        <div class="progress-track mb-4">
+          <div class="progress-fill" id="dash-progress-fill"></div>
+        </div>
+        ${suggestedLessonsHtml}
+      </section>
+
+      <section class="card">
+        <div class="row-between mb-2">
+          <h2 class="card-title">Kết quả &amp; Nhận xét bài tập đã nộp</h2>
+          <a class="text-sm" href="hypothesis-test.html">Mở trang Bài tập →</a>
+        </div>
+        ${recentSubsHtml}
+      </section>
+    `;
+
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
