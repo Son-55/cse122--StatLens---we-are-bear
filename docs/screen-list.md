@@ -15,11 +15,11 @@ Tổng cộng: **34 tệp HTML** (phủ đủ 16/16 màn hình bắt buộc củ
 | 8 | Chung | `pages/common/403.html` | `403.html` | R | Báo lỗi phân quyền truy cập | SV3 | ✅ Xong |
 | 9 | Chung | `pages/common/404.html` | `404.html` | R | Báo lỗi không tìm thấy trang | SV3 | ✅ Xong |
 | 10 | Khách | `pages/visitor/distribution-preview.html` | `visitor-distribution-preview.html` | R | Xem thử biểu đồ Chuẩn & Nhị thức tương tác | SV1 | ✅ Xong |
-| 11 | Khách | `pages/visitor/lesson-preview.html` | — | R | Đọc thử Bài 1 đầy đủ 2 chế độ + Smart Wiki | SV1 | ✅ Xong |
+| 11 | Khách | `pages/visitor/lesson-preview.html` | — | R | Đọc thử Bài 1 đầy đủ 2 chế độ + Smart Wiki | SV2 | ✅ Xong |
 | 12 | Khách | `pages/visitor/topic-feedback.html` | `visitor-topic-feedback.html` | C/R | Gửi & xem góp ý chủ đề XSTK | SV1 | ✅ Xong |
 | 13 | Sinh viên | `pages/student/dashboard.html` | `student-dashboard.html` | R/U | KPI học tập, nhiệm vụ bài tập GV giao, lộ trình 14 bài giảng, thông báo & kết quả bài nộp | SV1 | ✅ Xong |
-| 14 | Sinh viên | `pages/student/lessons.html` | — | R | Danh mục 14 bài theo 4 cụm chương, tìm kiếm & lọc trạng thái | SV1 | ✅ Xong |
-| 15 | Sinh viên | `pages/student/lesson.html` | — | R/U | Đọc bài 2 chế độ (giữ vị trí), hộp Liên hệ đời thường, Smart Wiki, đánh dấu hoàn thành | SV1 | ✅ Xong |
+| 14 | Sinh viên | `pages/student/lessons.html` | — | R | Danh mục 14 bài theo 4 cụm chương, lộ trình khóa học, tìm kiếm & lọc trạng thái | SV2 | ✅ Xong |
+| 15 | Sinh viên | `pages/student/lesson.html` | — | R/U | Đọc bài 2 chế độ (3 cột, cỡ chữ, ghi chú cá nhân, giữ vị trí), hộp Liên hệ đời thường, Smart Wiki | SV2 | ✅ Xong |
 | 16 | Sinh viên | `pages/student/glossary.html` | — | R | Từ điển A–Z (40 thuật ngữ), tìm kiếm realtime, lọc theo Bài 1–14 | SV1 | ✅ Xong |
 | 17 | Sinh viên | `pages/student/game.html` | — | C/R | Mini Game Roguelike "Xúc Xắc Tri Thức" tích hợp Bảng xếp hạng lớp & Thống kê cá nhân (+ `?mode=demo`) | SV1 | ✅ Xong |
 | 18 | Sinh viên | `pages/student/leaderboard.html` | — | R | Chuyển hướng tương thích sang tab Bảng xếp hạng tích hợp trong `game.html?tab=leaderboard` | SV1 | ✅ Xong |
