@@ -528,13 +528,14 @@ async function renderSummary() {
 
       <div class="row">
         <button type="button" class="btn btn-game" id="btn-play-again">🎲 Chơi lượt mới</button>
-        <a class="btn btn-primary" href="leaderboard.html">🏆 Xem Bảng xếp hạng</a>
+        <button type="button" class="btn btn-primary" id="btn-view-leaderboard">🏆 Xem Bảng xếp hạng &amp; Thống kê</button>
         ${!isDemoMode ? '<a class="btn btn-outline" href="dashboard.html">Về Bảng điều khiển</a>' : `<a class="btn btn-outline" href="${pageUrl('auth/login.html')}">Đăng nhập để lưu điểm</a>`}
       </div>
     </section>
   `;
 
   root.querySelector('#btn-play-again')?.addEventListener('click', renderSetupScreen);
+  root.querySelector('#btn-view-leaderboard')?.addEventListener('click', () => switchTab('leaderboard'));
 }
 
 async function init() {
