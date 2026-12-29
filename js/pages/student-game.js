@@ -568,6 +568,42 @@ function renderStatsAndLeaderboard() {
     const totalQ = myRuns.reduce((s, r) => s + (Number(r.totalQuestions) || 0), 0);
     const accuracy = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
 
+    // Đếm câu sai theo bài từ wrongQuestionIds để gợi ý chương cần ôn tập
+    const qMap = new Map(allQuestions.map((q) => [q.id, q.lessonId]));
+    const wrongByLesson = new Map();
+    for (const r of myRuns) {
+      for (const qid of r.wrongQuestionIds || []) {
+        const lid = qMap.get(qid);
+        if (lid) wrongByLesson.set(lid, (wrongByLesson.get(lid) || 0) + 1);
+      }
+    }
+    const weakEntries = Array.from(wrongByLesson.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const weakChartHtml = weakEntries.length
+      ? renderBarChartSvg({
+          labels: weakEntries.map(([lid]) => `Bài ${lid}`),
+          counts: weakEntries.map(([, c]) => c),
+          height: 180,
+          color: 'var(--color-danger)'
+        })
+      : '<p class="text-sm text-muted">Chưa ghi nhận câu sai nào. Hãy chơi Mini Game để hệ thống phân tích điểm yếu theo bài!</p>';
+
+    const recentRunsHtml = myRuns.length
+      ? `<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Thời gian</th><th>Phạm vi</th><th>Điểm</th><th>Đúng</th><th>Chuỗi</th></tr></thead>
+          <tbody>
+            ${myRuns.slice(0, 5).map((r) => `
+              <tr>
+                <td>${formatDateTime(r.createdAt)}</td>
+                <td>${r.scope === 'all' ? 'Tổng hợp' : `Bài ${escapeHtml(r.scope)}`}</td>
+                <td class="mono"><strong>${r.score}</strong></td>
+                <td class="mono">${r.correctCount}/${r.totalQuestions}</td>
+                <td class="mono">🔥 ${r.maxStreak || 0}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table></div>`
+      : '<p class="text-sm text-muted">Bạn chưa hoàn thành lượt chơi nào. Chuyển sang tab Chơi Mini Game để bắt đầu!</p>';
+
     personalSectionHtml = `
       <div class="grid grid-4">
         <article class="card kpi-card">
@@ -590,6 +626,23 @@ function renderStatsAndLeaderboard() {
           <span class="kpi-value">🔥 ${maxStreak}</span>
           <span class="kpi-sub">Liên tiếp tối đa</span>
         </article>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="row-between mb-2">
+            <h2 class="card-title">Các bài cần ôn tập (theo câu sai)</h2>
+            ${weakEntries[0] ? `<a class="btn btn-outline btn-sm" href="lesson.html?id=${weakEntries[0][0]}">Ôn Bài ${weakEntries[0][0]} →</a>` : ''}
+          </div>
+          ${weakChartHtml}
+        </section>
+
+        <section class="card">
+          <div class="row-between mb-2">
+            <h2 class="card-title">5 lượt chơi gần nhất của bạn</h2>
+          </div>
+          ${recentRunsHtml}
+        </section>
       </div>
     `;
   }
