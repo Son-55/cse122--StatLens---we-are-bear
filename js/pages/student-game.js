@@ -486,7 +486,9 @@ async function renderSummary() {
         className: session.className || '65CNTT1',
         ...sum
       });
-      savedNote = 'Đã lưu kết quả lượt chơi vào hồ sơ và Bảng xếp hạng!';
+      allRuns = await api.list('gameRuns', { sort: '-createdAt' });
+      renderStatsAndLeaderboard();
+      savedNote = 'Đã lưu kết quả lượt chơi vào Thống kê cá nhân và Bảng xếp hạng!';
       toast(savedNote, 'success');
     } catch (err) {
       savedNote = `Chưa lưu được kết quả: ${err.message}`;
