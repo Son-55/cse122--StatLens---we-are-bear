@@ -646,6 +646,7 @@ function renderStatsAndLeaderboard() {
       </div>
     `;
   }
+
   // 2. Bảng xếp hạng lớp tổng hợp từ entity gameRuns
   const statsByUser = new Map();
   for (const r of allRuns) {
@@ -766,21 +767,27 @@ tabButtons.forEach((btn) => {
 async function init() {
   renderLoading(root, 5);
   try {
-    const [qs, cards, cfg, ls] = await Promise.all([
+    const [qs, cards, cfg, ls, runs, users] = await Promise.all([
       api.list('quizQuestions'),
       api.list('cards'),
       api.get('gameConfig'),
-      api.list('lessons')
+      api.list('lessons'),
+      api.list('gameRuns', { sort: '-createdAt' }),
+      api.list('users')
     ]);
     allQuestions = qs;
     cardsPool = cards;
     gameConfig = cfg;
     lessonsList = ls;
+    allRuns = runs;
+    usersMap = new Map(users.map((u) => [u.id, u]));
     for (let i = 0; i < 20; i++) {
       if (typeof window.renderMathInElement === 'function') break;
       await new Promise((r) => setTimeout(r, 50));
     }
     renderSetupScreen();
+    renderStatsAndLeaderboard();
+    switchTab(activeTab);
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
