@@ -739,7 +739,29 @@ function renderStatsAndLeaderboard() {
       ${leaderboardBodyHtml}
     </section>
   `;
+
+  if (!rows.length) {
+    const emptySlot = statsRoot.querySelector('#lb-empty-slot');
+    renderEmpty(emptySlot, {
+      title: 'Chưa có lượt chơi nào',
+      message: 'Hãy là người đầu tiên ghi danh lên bảng xếp hạng lớp!'
+    });
+  }
+
+  statsRoot.querySelector('#game-lb-sort')?.addEventListener('change', (e) => {
+    lbSortBy = e.target.value;
+    renderStatsAndLeaderboard();
+  });
+  statsRoot.querySelector('#game-lb-class')?.addEventListener('change', (e) => {
+    lbClassFilter = e.target.value;
+    renderStatsAndLeaderboard();
+  });
+  statsRoot.querySelector('#btn-back-to-play')?.addEventListener('click', () => switchTab('play'));
 }
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.gameTab));
+});
 
 async function init() {
   renderLoading(root, 5);
