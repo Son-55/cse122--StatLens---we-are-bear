@@ -201,6 +201,17 @@ async function init() {
       </section>
     `;
 
+    const fillEl = root.querySelector('#dash-progress-fill');
+    if (fillEl) fillEl.style.width = `${progressPct}%`;
+
+    // Gắn sự kiện đánh dấu đã đọc thông báo ngay trên Bảng điều khiển
+    root.querySelectorAll('[data-mark-read]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await api.update('notifications', btn.dataset.markRead, { read: true });
+        toast('Đã đánh dấu thông báo đã đọc.', 'info');
+        init();
+      });
+    });
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
