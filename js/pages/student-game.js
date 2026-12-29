@@ -26,14 +26,21 @@ import {
 } from '../games/quiz-engine.js';
 
 const root = document.getElementById('game-root');
+const statsRoot = document.getElementById('game-stats-root');
+const tabButtons = Array.from(document.querySelectorAll('[data-game-tab]'));
 const params = new URLSearchParams(window.location.search);
 const isDemoMode = params.get('mode') === 'demo';
 const presetLesson = params.get('lesson') || 'all';
+let activeTab = params.get('tab') === 'leaderboard' ? 'leaderboard' : 'play';
 
 let allQuestions = [];
 let cardsPool = [];
 let gameConfig = {};
 let lessonsList = [];
+let allRuns = [];
+let usersMap = new Map();
+let lbSortBy = 'bestScore';
+let lbClassFilter = 'all';
 let runState = null;
 let lastFeedback = null;
 let inCardScreen = false;
