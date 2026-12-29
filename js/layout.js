@@ -57,6 +57,8 @@ function isItemActive(activePage, key) {
   );
 }
 
+let docListenersBound = false;
+
 export function renderLayout() {
   const session = getSession();
   const role = session?.role || 'guest';
@@ -146,16 +148,19 @@ export function renderLayout() {
       </div>
     `;
 
-    // Đóng dropdown khi bấm ra ngoài hoặc nhấn phím Esc
-    const closeAllDropdowns = () => {
-      header.querySelectorAll('details.nav-dropdown[open]').forEach((d) => { d.open = false; });
-    };
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('details.nav-dropdown')) closeAllDropdowns();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllDropdowns();
-    });
+    // Đóng dropdown khi bấm ra ngoài hoặc nhấn phím Esc (chỉ gắn 1 lần)
+    if (!docListenersBound) {
+      docListenersBound = true;
+      const closeAllDropdowns = () => {
+        document.querySelectorAll('#site-header details.nav-dropdown[open]').forEach((d) => { d.open = false; });
+      };
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('details.nav-dropdown')) closeAllDropdowns();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllDropdowns();
+      });
+    }
 
     // Gắn sự kiện menu mobile
     const menuBtn = header.querySelector('#btn-mobile-menu');
