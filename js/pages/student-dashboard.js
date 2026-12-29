@@ -1,8 +1,7 @@
-// Bảng điều khiển Sinh viên: KPI, biểu đồ chương yếu từ wrongQuestionIds, lịch sử 5 run gần nhất & bài nộp
+// Bảng điều khiển Sinh viên: tập trung tiến độ bài giảng, nhiệm vụ bài tập GV giao và thông báo học tập
 import { api } from '../api.js';
 import { getSession } from '../auth.js';
-import { renderLoading, renderError, escapeHtml, formatDateTime } from '../ui.js';
-import { renderBarChartSvg } from '../modules/charts.js';
+import { renderLoading, renderError, escapeHtml, formatDateTime, toast } from '../ui.js';
 
 const root = document.getElementById('student-dash-root');
 const greetingEl = document.getElementById('dash-greeting');
