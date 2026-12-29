@@ -56,7 +56,31 @@ async function init() {
     const notStartedLessons = sortedLessons.filter((l) => !progressMap.has(Number(l.id)) || progressMap.get(Number(l.id))?.status === 'not_started');
     const suggestedLessons = [...inProgressLessons, ...notStartedLessons].slice(0, 4);
 
-    root.innerHTML = `<div class="card"><span class="kpi-value">${completedCount}/${totalLessons}</span></div>`;
+    // Khối 1: Nhiệm vụ & Bài tập Giảng viên giao
+    const tasksHtml = pendingTasks.length
+      ? `<div class="stack">
+          ${pendingTasks.slice(0, 5).map((ex) => {
+            const sub = latestSubByEx.get(Number(ex.id));
+            const statusBadge = sub?.status === 'failed'
+              ? '<span class="badge badge-danger">Cần làm lại</span>'
+              : '<span class="badge badge-warning">Chưa nộp</span>';
+            return `
+              <div class="alert row-between">
+                <div>
+                  <div class="row mb-2">
+                    ${statusBadge}
+                    <span class="badge">Bài ${escapeHtml(ex.lessonId || '11–12')}</span>
+                  </div>
+                  <strong>${escapeHtml(ex.title)}</strong>
+                </div>
+                <a class="btn btn-outline btn-sm" href="hypothesis-test.html">Làm bài →</a>
+              </div>
+            `;
+          }).join('')}
+        </div>`
+      : '<div class="alert alert-success">🎉 Bạn đã hoàn thành tất cả bài tập kiểm định hiện được giảng viên giao!</div>';
+
+    root.innerHTML = tasksHtml;
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
