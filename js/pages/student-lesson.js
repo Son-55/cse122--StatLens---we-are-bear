@@ -17,9 +17,60 @@ const practiceLink = document.getElementById('btn-practice-lesson');
 const toggleAllBtn = document.getElementById('btn-toggle-all-reallife');
 const progressFillEl = document.getElementById('reading-progress-fill');
 const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+const noteInputEl = document.getElementById('lesson-note-input');
+const noteSectionLabelEl = document.getElementById('note-section-label');
+const noteStatusEl = document.getElementById('note-save-status');
 
 const session = getSession();
 let progressRecord = null;
+let activeNoteSectionKey = '';
+let noteSaveTimer = null;
+
+function notesStorageKey() {
+  return `statlens:notes:${session.id}:${lessonId}`;
+}
+
+function loadLessonNotes() {
+  try {
+    return JSON.parse(localStorage.getItem(notesStorageKey()) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveSectionNote(sectionKey, content) {
+  if (!sectionKey) return;
+  const allNotes = loadLessonNotes();
+  if (content.trim()) {
+    allNotes[sectionKey] = content;
+  } else {
+    delete allNotes[sectionKey];
+  }
+  localStorage.setItem(notesStorageKey(), JSON.stringify(allNotes));
+}
+
+function syncNotePanel(sec) {
+  if (!noteInputEl || !sec) return;
+  activeNoteSectionKey = sec.key;
+  if (noteSectionLabelEl) {
+    noteSectionLabelEl.textContent = sec.title;
+  }
+  const allNotes = loadLessonNotes();
+  noteInputEl.value = allNotes[sec.key] || '';
+  if (noteStatusEl) {
+    noteStatusEl.textContent = allNotes[sec.key] ? '✓ Đã lưu' : 'Tự động lưu';
+  }
+}
+
+noteInputEl?.addEventListener('input', () => {
+  if (!activeNoteSectionKey) return;
+  if (noteStatusEl) noteStatusEl.textContent = 'Đang lưu...';
+  clearTimeout(noteSaveTimer);
+  noteSaveTimer = setTimeout(() => {
+    saveSectionNote(activeNoteSectionKey, noteInputEl.value);
+    if (noteStatusEl) noteStatusEl.textContent = noteInputEl.value.trim() ? '✓ Đã lưu' : 'Đã xóa ghi chú';
+  }, 250);
+});
 
 function updateMarkButton() {
   const isDone = progressRecord?.status === 'completed';
@@ -67,7 +118,8 @@ async function init() {
       tocEl,
       modeButtons,
       toggleAllBtn,
-      progressFillEl
+      progressFillEl,
+      onSectionChange: syncNotePanel
     });
 
     footerNavEl.innerHTML = `

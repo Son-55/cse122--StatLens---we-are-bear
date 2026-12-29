@@ -2,7 +2,7 @@
 // Tái sử dụng cho cả pages/student/lesson.html và pages/visitor/lesson-preview.html
 
 import { renderMarkdown } from './markdown.js';
-import { attachWiki, ensureGlossaryLoaded, getTermLabelMap } from './wiki-glossary.js';
+import { attachWiki, ensureGlossaryLoaded, getTermLabelMap, openDrawer } from './wiki-glossary.js';
 import { escapeHtml } from '../ui.js';
 
 const LESSON_MODE_KEY = 'statlens:lessonMode';
@@ -75,6 +75,31 @@ function renderEverydaySection(sec, lessonId, termMap) {
       ${bodyHtml}
     </section>
   `;
+}
+
+// Tổng hợp danh sách thuật ngữ Smart Wiki duy nhất xuất hiện trong bài để tra cứu nhanh ở cột phải
+export function renderLessonWikiIndex(articleEl, containerEl, termMap) {
+  if (!articleEl || !containerEl) return;
+  const seen = new Map();
+  articleEl.querySelectorAll('.wiki-term[data-term-id]').forEach((btn) => {
+    const id = btn.dataset.termId;
+    if (id && !seen.has(id)) {
+      seen.set(id, termMap?.get(id) || btn.textContent.trim() || id);
+    }
+  });
+
+  if (seen.size === 0) {
+    containerEl.innerHTML = '<p class="text-xs text-muted">Không có thuật ngữ Wiki nào trong chế độ hiển thị này.</p>';
+    return;
+  }
+
+  containerEl.innerHTML = Array.from(seen.entries())
+    .map(([id, label]) => `<button type="button" class="wiki-index-chip" data-wiki-chip="${escapeHtml(id)}">${escapeHtml(label)}</button>`)
+    .join('');
+
+  containerEl.querySelectorAll('[data-wiki-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => openDrawer(chip.dataset.wikiChip, chip));
+  });
 }
 
 export async function mountLessonReader({
@@ -189,6 +214,7 @@ export async function mountLessonReader({
     articleEl.innerHTML = html;
     renderKaTeX(articleEl);
     attachWiki(articleEl);
+    renderLessonWikiIndex(articleEl, document.getElementById('lesson-wiki-terms'), termMap);
     renderToc();
     updateToolbarState();
     observeSections();
