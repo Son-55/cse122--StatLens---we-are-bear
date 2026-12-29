@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 04. Phòng Lab Kiểm định 5 bước (pages/student/hypothesis-test.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="480" y="91" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f8b8d">Bài tập (Kiểm định)</text>
+
+  <!-- Header & Progress -->
+  <text x="60" y="152" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">Bài tập kiểm định giả thuyết (5 bước chấm ngay)</text>
+  <rect x="1260" y="128" width="160" height="32" rx="16" fill="#0f8b8d"/>
+  <text x="1282" y="149" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Đã nộp 3/13 bài</text>
+  <rect x="60" y="172" width="1360" height="10" rx="5" fill="#e4e4e7"/>
+  <rect x="60" y="172" width="320" height="10" rx="5" fill="#0f8b8d"/>
+
+  <!-- Left: Exercise List -->
+  <rect x="60" y="200" width="290" height="620" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="80" y="230" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Danh sách 13 bài tập</text>
+  <rect x="80" y="246" width="250" height="34" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="92" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Tất cả 6 dạng bài ▾</text>
+  <rect x="80" y="288" width="250" height="34" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="92" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Tất cả trạng thái ▾</text>
+  <!-- Selected item -->
+  <rect x="80" y="338" width="250" height="82" rx="8" fill="#ffffff" stroke="#0f8b8d" stroke-width="2"/>
+  <text x="94" y="362" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f8b8d">1 TB (Z) · Tự chấm 8/10</text>
+  <text x="94" y="384" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">#1. Kiểm định chiều cao TB</text>
+  <text x="94" y="406" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Bài 11 · α = 0.05</text>
+  <!-- Item 2 -->
+  <rect x="80" y="432" width="250" height="76" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="94" y="456" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">1 TB (t) · Chưa nộp</text>
+  <text x="94" y="478" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">#2. Tuổi thọ linh kiện</text>
+  <rect x="80" y="520" width="250" height="76" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="94" y="544" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">1 Tỷ lệ · GV: 9/10</text>
+  <text x="94" y="566" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">#3. Tỷ lệ phế phẩm lô hàng</text>
+
+  <!-- Center: 5-Step Stepper Workspace -->
+  <rect x="370" y="200" width="640" height="620" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="394" y="232" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#3f3f46">#1. Kiểm định trung bình 1 mẫu (mean_z)</text>
+  <!-- Stepper Pills -->
+  <rect x="394" y="248" width="108" height="30" rx="15" fill="#0f8b8d"/>
+  <text x="416" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Bước 1 ✓</text>
+  <rect x="512" y="248" width="108" height="30" rx="15" fill="#0f8b8d"/>
+  <text x="534" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Bước 2 ✓</text>
+  <rect x="630" y="248" width="108" height="30" rx="15" fill="#f4f4f5" stroke="#0f8b8d" stroke-width="2"/>
+  <text x="652" y="268" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">Bước 3 •</text>
+  <rect x="748" y="248" width="108" height="30" rx="15" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="774" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Bước 4</text>
+  <rect x="866" y="248" width="108" height="30" rx="15" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="892" y="268" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Bước 5</text>
+
+  <!-- Prompt Box -->
+  <rect x="394" y="294" width="592" height="86" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="410" y="320" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#3f3f46">Đề bài (KaTeX):</text>
+  <text x="410" y="344" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Đo cỡ mẫu n = 36, x̄ = 172,5; σ = 6. Với α = 0,05 kiểm định H₀: μ = 170...</text>
+
+  <!-- Active Step 3 Card -->
+  <rect x="394" y="396" width="592" height="190" rx="8" fill="#ffffff" stroke="#0f8b8d" stroke-width="1.5"/>
+  <text x="412" y="424" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Bước 3: Tính giá trị thống kê kiểm định Z_qs</text>
+  <text x="412" y="448" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Nhập kết quả làm tròn 2 chữ số thập phân (chấp nhận sai số ±0,02):</text>
+  <rect x="412" y="466" width="240" height="40" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="426" y="491" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">2.50</text>
+  <rect x="668" y="466" width="160" height="40" rx="6" fill="#0f8b8d"/>
+  <text x="692" y="491" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Kiểm tra Bước 3</text>
+  <text x="412" y="544" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Tự động lưu nháp vào localStorage · Hoàn thành Bước 5 để nộp GV</text>
+
+  <!-- Locked Step 4 & 5 -->
+  <rect x="394" y="602" width="592" height="44" rx="8" fill="#fafafa" stroke="#d4d4d8" stroke-dasharray="5 4"/>
+  <text x="412" y="629" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Bước 4: So sánh giá trị tới hạn / p-value (mở sau Bước 3)</text>
+  <rect x="394" y="658" width="592" height="44" rx="8" fill="#fafafa" stroke="#d4d4d8" stroke-dasharray="5 4"/>
+  <text x="412" y="685" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Bước 5: Kết luận bác bỏ / không bác bỏ H₀ &amp; Nộp bài cho GV</text>
+
+  <!-- Right Sticky: Rejection Region SVG + AI p-value -->
+  <rect x="1030" y="200" width="390" height="360" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1050" y="230" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Đồ thị Miền bác bỏ W_α (SVG)</text>
+  <rect x="1050" y="246" width="350" height="210" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <!-- Bell curve wireframe -->
+  <line x1="1070" y1="420" x2="1380" y2="420" stroke="#71717a" stroke-width="1.5"/>
+  <path d="M 1080 420 Q 1140 415 1175 340 Q 1225 245 1275 340 Q 1310 415 1370 420" fill="none" stroke="#3f3f46" stroke-width="2"/>
+  <path d="M 1315 420 L 1315 390 Q 1340 415 1370 420 Z" fill="#0f8b8d" opacity="0.35"/>
+  <line x1="1335" y1="290" x2="1335" y2="420" stroke="#0f8b8d" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1312" y="282" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f8b8d">Z_qs = 2.50</text>
+  <text x="1074" y="444" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Miền bác bỏ: |Z| &gt; 1.96 · p-value = 0.0124</text>
+  <text x="1050" y="486" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Kết luận máy: Bác bỏ H₀ (p &lt; α = 0,05)</text>
+
+  <!-- AI p-value panel -->
+  <rect x="1030" y="576" width="390" height="244" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1050" y="606" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">💡 Trợ lý diễn giải p-value (AI quy tắc)</text>
+  <rect x="1050" y="622" width="350" height="120" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1064" y="648" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Nếu H₀ đúng, xác suất gặp mẫu lệch thế</text>
+  <text x="1064" y="668" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">này chỉ 1,24% (&lt; 5%) nên đủ cơ sở bác bỏ...</text>
+  <rect x="1050" y="758" width="110" height="34" rx="6" fill="#0f8b8d"/>
+  <text x="1070" y="780" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Chấp nhận</text>
+  <rect x="1170" y="758" width="100" height="34" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1194" y="780" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Chỉnh sửa</text>
+  <rect x="1280" y="758" width="120" height="34" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1298" y="780" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Lưu nhật ký</text>
+
+  <!-- Bottom: Submissions Table -->
+  <rect x="60" y="840" width="1360" height="200" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="84" y="872" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Danh sách bài kiểm định bạn đã nộp</text>
+  <rect x="84" y="888" width="1312" height="34" fill="#f4f4f5"/>
+  <text x="100" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Bài tập</text>
+  <text x="450" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Thống kê</text>
+  <text x="610" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Tự chấm</text>
+  <text x="760" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Trạng thái</text>
+  <text x="930" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Điểm GV</text>
+  <text x="1070" y="910" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Nhận xét GV</text>
+  <line x1="84" y1="964" x2="1396" y2="964" stroke="#e4e4e7"/>
+  <text x="100" y="950" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">#1. Kiểm định chiều cao TB</text>
+  <text x="450" y="950" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">2.50</text>
+  <text x="610" y="950" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">8/10</text>
+  <text x="760" y="950" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Đang chờ</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="138" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Kiểm định 5 bước (3/13)</text>
+  <rect x="1520" y="152" width="335" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1534" y="175" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Chọn bài: #1. Kiểm định TB ▾</text>
+
+  <rect x="1520" y="202" width="335" height="330" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="228" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f8b8d">B1✓ · B2✓ · [B3•] · B4 · B5</text>
+  <rect x="1536" y="244" width="303" height="72" rx="6" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1548" y="270" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Đề bài KaTeX (n=36, α=0,05)...</text>
+  <text x="1536" y="346" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Bước 3: Tính Z_qs</text>
+  <rect x="1536" y="362" width="303" height="38" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="1536" y="410" width="303" height="38" rx="6" fill="#0f8b8d"/>
+  <text x="1632" y="434" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Kiểm tra Bước 3</text>
+
+  <!-- Mobile SVG Chart -->
+  <rect x="1520" y="550" width="335" height="220" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="578" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Đồ thị Miền bác bỏ W_α (SVG)</text>
+  <rect x="1536" y="592" width="303" height="140" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <path d="M 1556 710 Q 1620 706 1650 650 Q 1688 598 1726 650 Q 1756 706 1820 710" fill="none" stroke="#3f3f46" stroke-width="2"/>
+  <line x1="1780" y1="620" x2="1780" y2="710" stroke="#0f8b8d" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <rect x="1520" y="786" width="335" height="130" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="814" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">💡 Diễn giải p-value đời thường</text>
+  <text x="1536" y="844" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">p = 0.0124 &lt; 0.05 → Bác bỏ H₀...</text>
+</svg>
