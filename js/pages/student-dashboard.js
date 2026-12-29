@@ -98,7 +98,29 @@ async function init() {
         </div>`
       : '<p class="text-sm text-muted">Hiện chưa có thông báo mới nào từ giảng viên.</p>';
 
-    root.innerHTML = `${tasksHtml}${notifsHtml}`;
+    // Khối 3: Gợi ý học tiếp trong lộ trình 14 bài giảng
+    const suggestedLessonsHtml = suggestedLessons.length
+      ? `<div class="grid grid-2">
+          ${suggestedLessons.map((l) => {
+            const st = progressMap.get(Number(l.id))?.status || 'not_started';
+            const isInProg = st === 'in_progress';
+            return `
+              <article class="alert row-between">
+                <div>
+                  <div class="mb-2">
+                    <span class="badge ${isInProg ? 'badge-warning' : 'badge-primary'}">${isInProg ? 'Đang học dở' : 'Gợi ý tiếp theo'}</span>
+                  </div>
+                  <strong>${escapeHtml(l.title)}</strong>
+                  ${l.summary ? `<p class="text-xs text-muted mt-2">${escapeHtml(l.summary)}</p>` : ''}
+                </div>
+                <a class="btn btn-outline btn-sm" href="lesson.html?id=${l.id}">${isInProg ? 'Học tiếp →' : 'Mở bài →'}</a>
+              </article>
+            `;
+          }).join('')}
+        </div>`
+      : '<div class="alert alert-success">🎓 Xuất sắc! Bạn đã hoàn thành toàn bộ 14 bài giảng Xác suất Thống kê.</div>';
+
+    root.innerHTML = `${tasksHtml}${notifsHtml}${suggestedLessonsHtml}`;
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }
