@@ -646,7 +646,99 @@ function renderStatsAndLeaderboard() {
       </div>
     `;
   }
-  statsRoot.innerHTML = personalSectionHtml;
+  // 2. Bảng xếp hạng lớp tổng hợp từ entity gameRuns
+  const statsByUser = new Map();
+  for (const r of allRuns) {
+    const u = usersMap.get(r.userId);
+    const className = r.className || u?.className || '65CNTT1';
+    if (lbClassFilter !== 'all' && className !== lbClassFilter) continue;
+
+    if (!statsByUser.has(r.userId)) {
+      statsByUser.set(r.userId, {
+        userId: r.userId,
+        name: r.userName || u?.name || `SV #${r.userId}`,
+        className,
+        runsCount: 0,
+        bestScore: 0,
+        totalScore: 0,
+        maxStreak: 0,
+        totalCorrect: 0,
+        totalQuestions: 0
+      });
+    }
+    const st = statsByUser.get(r.userId);
+    st.runsCount += 1;
+    st.bestScore = Math.max(st.bestScore, Number(r.score) || 0);
+    st.totalScore += Number(r.score) || 0;
+    st.maxStreak = Math.max(st.maxStreak, Number(r.maxStreak) || 0);
+    st.totalCorrect += Number(r.correctCount) || 0;
+    st.totalQuestions += Number(r.totalQuestions) || 0;
+  }
+
+  const rows = Array.from(statsByUser.values()).sort((a, b) => b[lbSortBy] - a[lbSortBy]);
+  const medals = ['🥇', '🥈', '🥉'];
+  const leaderboardBodyHtml = rows.length
+    ? `<div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Sinh viên</th>
+              <th>Lớp</th>
+              <th>Số lượt</th>
+              <th>Điểm cao nhất</th>
+              <th>Tổng điểm</th>
+              <th>Chuỗi dài nhất</th>
+              <th>Độ chính xác</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => {
+              const acc = r.totalQuestions ? Math.round((r.totalCorrect / r.totalQuestions) * 100) : 0;
+              const isMe = session && Number(r.userId) === Number(session.id);
+              return `
+                <tr>
+                  <td class="mono"><strong>${medals[i] || `#${i + 1}`}</strong></td>
+                  <td><strong>${escapeHtml(r.name)}</strong> ${isMe ? '<span class="badge badge-primary">Bạn</span>' : ''}</td>
+                  <td>${escapeHtml(r.className)}</td>
+                  <td class="mono">${r.runsCount}</td>
+                  <td class="mono"><strong>${r.bestScore}</strong></td>
+                  <td class="mono">${r.totalScore}</td>
+                  <td class="mono">🔥 ${r.maxStreak}</td>
+                  <td class="mono">${acc}%</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`
+    : '<div id="lb-empty-slot"></div>';
+
+  statsRoot.innerHTML = `
+    ${personalSectionHtml}
+    <section class="card">
+      <div class="row-between mb-4">
+        <div>
+          <h2 class="card-title">🏆 Bảng xếp hạng lớp — Xúc Xắc Tri Thức</h2>
+          <p class="text-xs text-muted">Xếp hạng sinh viên theo điểm cao nhất, tổng điểm tích lũy và chuỗi đúng dài nhất.</p>
+        </div>
+        <button type="button" class="btn btn-game btn-sm" id="btn-back-to-play">🎲 Chơi ngay để leo hạng</button>
+      </div>
+      <div class="toolbar">
+        <select class="form-select" id="game-lb-sort" aria-label="Tiêu chí xếp hạng">
+          <option value="bestScore" ${lbSortBy === 'bestScore' ? 'selected' : ''}>Điểm cao nhất 1 lượt</option>
+          <option value="totalScore" ${lbSortBy === 'totalScore' ? 'selected' : ''}>Tổng điểm tích lũy</option>
+          <option value="maxStreak" ${lbSortBy === 'maxStreak' ? 'selected' : ''}>Chuỗi đúng dài nhất</option>
+        </select>
+        <select class="form-select" id="game-lb-class" aria-label="Lọc theo lớp">
+          <option value="all" ${lbClassFilter === 'all' ? 'selected' : ''}>Tất cả các lớp</option>
+          <option value="65CNTT1" ${lbClassFilter === '65CNTT1' ? 'selected' : ''}>Lớp 65CNTT1</option>
+          <option value="65CNTT2" ${lbClassFilter === '65CNTT2' ? 'selected' : ''}>Lớp 65CNTT2</option>
+        </select>
+      </div>
+      ${leaderboardBodyHtml}
+    </section>
+  `;
 }
 
 async function init() {
