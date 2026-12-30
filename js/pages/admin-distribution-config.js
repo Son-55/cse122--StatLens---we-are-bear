@@ -5,6 +5,25 @@ import { renderLoading, renderError, escapeHtml, toast } from '../ui.js';
 const root = document.getElementById('dist-cfg-root');
 let dists = [];
 
+function validateDistributionDefault(code, defObj) {
+  if (!defObj || typeof defObj !== 'object' || Array.isArray(defObj)) {
+    return 'Tham số mặc định phải là JSON object.';
+  }
+  const num = (k) => Number(defObj[k]);
+  if (code === 'normal') {
+    if (!Number.isFinite(num('mu'))) return 'Phân phối Chuẩn cần mu là số hợp lệ.';
+    if (!Number.isFinite(num('sigma')) || num('sigma') <= 0) return 'Độ lệch chuẩn sigma phải > 0.';
+  } else if (code === 'binomial') {
+    if (!Number.isInteger(num('n')) || num('n') < 1) return 'Số phép thử n phải là số nguyên ≥ 1.';
+    if (!Number.isFinite(num('p')) || num('p') <= 0 || num('p') >= 1) return 'Xác suất p phải nằm trong khoảng (0, 1).';
+  } else if (code === 'poisson') {
+    if (!Number.isFinite(num('lambda')) || num('lambda') <= 0) return 'Tham số lambda phải > 0.';
+  } else if (code === 'student') {
+    if (!Number.isInteger(num('df')) || num('df') < 1) return 'Bậc tự do df phải là số nguyên ≥ 1.';
+  }
+  return '';
+}
+
 function renderList() {
   root.innerHTML = dists.map((d) => `
     <section class="card">
@@ -33,17 +52,25 @@ function renderList() {
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = f.dataset.distForm;
+      const dist = dists.find((x) => String(x.id) === String(id));
+      let defObj;
       try {
-        const defObj = JSON.parse(f.defaultJson.value);
-        await api.update('distributions', id, {
-          description: f.description.value.trim(),
-          default: defObj
-        });
-        toast('Đã lưu cấu hình phân phối!', 'success');
-        load();
+        defObj = JSON.parse(f.defaultJson.value);
       } catch {
         toast('JSON tham số mặc định không hợp lệ.', 'error');
+        return;
       }
+      const errMsg = validateDistributionDefault(dist?.code, defObj);
+      if (errMsg) {
+        toast(errMsg, 'error');
+        return;
+      }
+      await api.update('distributions', id, {
+        description: f.description.value.trim(),
+        default: defObj
+      });
+      toast('Đã lưu cấu hình phân phối!', 'success');
+      load();
     });
   });
 

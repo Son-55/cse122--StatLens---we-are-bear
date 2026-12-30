@@ -1,6 +1,7 @@
 // Trang hồ sơ cá nhân: xem và cập nhật thông tin tài khoản
 import { api } from '../api.js';
 import { getSession, saveSession, ROLE_LABELS } from '../auth.js';
+import { refreshLayout } from '../main.js';
 import { renderLoading, renderError, escapeHtml, clearFormErrors, setFieldError, toast } from '../ui.js';
 
 const root = document.getElementById('profile-root');
@@ -67,6 +68,7 @@ async function loadProfile() {
       }
       const updated = await api.update('users', user.id, { name, className });
       saveSession(updated);
+      refreshLayout();
       toast('Đã cập nhật hồ sơ thành công!', 'success');
     });
 

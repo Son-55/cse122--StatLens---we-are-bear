@@ -48,11 +48,15 @@ function checkRoleGuard() {
   return true;
 }
 
+export function refreshLayout() {
+  renderLayout();
+  document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleTheme);
+}
+
 export function initApp() {
   applyTheme(getTheme());
   if (!checkRoleGuard()) return false;
-  renderLayout();
-  document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleTheme);
+  refreshLayout();
   return true;
 }
 
