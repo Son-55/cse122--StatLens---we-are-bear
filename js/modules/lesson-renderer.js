@@ -2,10 +2,12 @@
 // Tái sử dụng cho cả pages/student/lesson.html và pages/visitor/lesson-preview.html
 
 import { renderMarkdown } from './markdown.js';
-import { attachWiki, ensureGlossaryLoaded, getTermLabelMap } from './wiki-glossary.js';
+import { attachWiki, ensureGlossaryLoaded, getTermLabelMap, openDrawer } from './wiki-glossary.js';
 import { escapeHtml } from '../ui.js';
 
 const LESSON_MODE_KEY = 'statlens:lessonMode';
+const LESSON_FONT_KEY = 'statlens:lessonFontScale';
+const FONT_SCALES = ['sm', 'md', 'lg'];
 
 export function getSavedLessonMode() {
   return localStorage.getItem(LESSON_MODE_KEY) === 'everyday' ? 'everyday' : 'formal';
@@ -75,13 +77,40 @@ function renderEverydaySection(sec, lessonId, termMap) {
   `;
 }
 
+// Tổng hợp danh sách thuật ngữ Smart Wiki duy nhất xuất hiện trong bài để tra cứu nhanh ở cột phải
+export function renderLessonWikiIndex(articleEl, containerEl, termMap) {
+  if (!articleEl || !containerEl) return;
+  const seen = new Map();
+  articleEl.querySelectorAll('.wiki-term[data-term-id]').forEach((btn) => {
+    const id = btn.dataset.termId;
+    if (id && !seen.has(id)) {
+      seen.set(id, termMap?.get(id) || btn.textContent.trim() || id);
+    }
+  });
+
+  if (seen.size === 0) {
+    containerEl.innerHTML = '<p class="text-xs text-muted">Không có thuật ngữ Wiki nào trong chế độ hiển thị này.</p>';
+    return;
+  }
+
+  containerEl.innerHTML = Array.from(seen.entries())
+    .map(([id, label]) => `<button type="button" class="wiki-index-chip" data-wiki-chip="${escapeHtml(id)}">${escapeHtml(label)}</button>`)
+    .join('');
+
+  containerEl.querySelectorAll('[data-wiki-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => openDrawer(chip.dataset.wikiChip, chip));
+  });
+}
+
 export async function mountLessonReader({
   lesson,
   articleEl,
   tocEl,
   modeButtons,
   toggleAllBtn,
-  progressFillEl
+  progressFillEl,
+  onSectionChange,
+  onRendered
 }) {
   await ensureGlossaryLoaded();
   const termMap = getTermLabelMap();
@@ -90,12 +119,52 @@ export async function mountLessonReader({
   let allExpanded = false;
   let observer = null;
 
+  // Khởi tạo điều chỉnh cỡ chữ (sm / md / lg) lưu vào localStorage
+  let fontIdx = Math.max(0, FONT_SCALES.indexOf(localStorage.getItem(LESSON_FONT_KEY) || 'md'));
+  const fontDecBtn = document.getElementById('btn-font-dec');
+  const fontIncBtn = document.getElementById('btn-font-inc');
+  const applyFontScale = () => {
+    const scale = FONT_SCALES[fontIdx] || 'md';
+    articleEl.dataset.fontScale = scale;
+    localStorage.setItem(LESSON_FONT_KEY, scale);
+    if (fontDecBtn) fontDecBtn.disabled = fontIdx <= 0;
+    if (fontIncBtn) fontIncBtn.disabled = fontIdx >= FONT_SCALES.length - 1;
+  };
+  applyFontScale();
+  fontDecBtn?.addEventListener('click', () => {
+    if (fontIdx > 0) { fontIdx--; applyFontScale(); }
+  });
+  fontIncBtn?.addEventListener('click', () => {
+    if (fontIdx < FONT_SCALES.length - 1) { fontIdx++; applyFontScale(); }
+  });
+
+  // Nút in / lưu PDF bài giảng
+  document.getElementById('btn-print-lesson')?.addEventListener('click', () => window.print());
+
+  // Ngăn kéo Mục lục trượt trên Mobile/Tablet (<1024px)
+  const tocAside = document.getElementById('lesson-toc-aside');
+  const tocBackdrop = document.getElementById('toc-backdrop');
+  const openTocBtn = document.getElementById('btn-mobile-toc');
+  const closeTocBtn = document.getElementById('btn-close-toc');
+  const setTocOpen = (open) => {
+    if (!tocAside) return;
+    tocAside.classList.toggle('open', open);
+    tocBackdrop?.classList.toggle('open', open);
+    openTocBtn?.setAttribute('aria-expanded', String(open));
+  };
+  openTocBtn?.addEventListener('click', () => setTocOpen(!tocAside?.classList.contains('open')));
+  closeTocBtn?.addEventListener('click', () => setTocOpen(false));
+  tocBackdrop?.addEventListener('click', () => setTocOpen(false));
+
   function renderToc() {
     if (!tocEl) return;
     tocEl.innerHTML = lesson.sections.map((s) => {
       const label = currentMode === 'everyday' ? (s.everydayTitle || s.title) : s.title;
       return `<li><a class="toc-link${s.key === activeSectionKey ? ' active' : ''}" href="#${escapeHtml(s.anchorId)}" data-toc-key="${escapeHtml(s.key)}">${escapeHtml(label)}</a></li>`;
     }).join('');
+    tocEl.querySelectorAll('.toc-link').forEach((link) => {
+      link.addEventListener('click', () => setTocOpen(false));
+    });
   }
 
   function observeSections() {
@@ -109,6 +178,10 @@ export async function mountLessonReader({
             tocEl?.querySelectorAll('.toc-link').forEach((a) => {
               a.classList.toggle('active', a.dataset.tocKey === activeSectionKey);
             });
+            if (typeof onSectionChange === 'function') {
+              const secObj = lesson.sections.find((s) => s.key === activeSectionKey);
+              onSectionChange(secObj || null);
+            }
           }
         }
       },
@@ -141,9 +214,18 @@ export async function mountLessonReader({
     articleEl.innerHTML = html;
     renderKaTeX(articleEl);
     attachWiki(articleEl);
+    renderLessonWikiIndex(articleEl, document.getElementById('lesson-wiki-terms'), termMap);
     renderToc();
     updateToolbarState();
     observeSections();
+
+    if (typeof onRendered === 'function') {
+      onRendered({ articleEl, lesson, currentMode, termMap });
+    }
+    if (typeof onSectionChange === 'function') {
+      const curSec = lesson.sections.find((s) => s.key === activeSectionKey) || lesson.sections[0] || null;
+      onSectionChange(curSec);
+    }
 
     if (preserveSectionKey) {
       const target = articleEl.querySelector(`[data-section-key="${CSS.escape(preserveSectionKey)}"]`);
@@ -153,17 +235,27 @@ export async function mountLessonReader({
     }
   }
 
+  const switchMode = (nextMode) => {
+    if (nextMode === currentMode) return;
+    const keepKey = activeSectionKey;
+    currentMode = nextMode;
+    allExpanded = false;
+    saveLessonMode(currentMode);
+    renderContent(keepKey);
+  };
+
   // Bắt sự kiện chuyển đổi chế độ Học thuật <-> Đời thường không reload & giữ vị trí đọc
   modeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const nextMode = btn.dataset.mode;
-      if (nextMode === currentMode) return;
-      const keepKey = activeSectionKey;
-      currentMode = nextMode;
-      allExpanded = false;
-      saveLessonMode(currentMode);
-      renderContent(keepKey);
-    });
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+
+  // Phím tắt Alt+M đổi chế độ đọc & Esc đóng ngăn kéo Mục lục mobile
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setTocOpen(false);
+    if (e.altKey && e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      switchMode(currentMode === 'formal' ? 'everyday' : 'formal');
+    }
   });
 
   // Nút mở/thu gọn tất cả hộp Liên hệ đời thường
