@@ -78,11 +78,11 @@ function renderEverydaySection(sec, lessonId, termMap) {
 }
 
 // Tổng hợp danh sách thuật ngữ Smart Wiki duy nhất xuất hiện trong bài để tra cứu nhanh ở cột phải
-export function renderLessonWikiIndex(articleEl, containerEl, termMap) {
+export function renderLessonWikiIndex(articleEl, containerEl, termMap = {}) {
   if (!articleEl || !containerEl) return;
   const seen = new Map();
   articleEl.querySelectorAll('.wiki-term[data-term-id]').forEach((btn) => {
-    const id = btn.dataset.termId;
+    const id = (btn.dataset.termId || '').trim();
     if (id && !seen.has(id)) {
       const label = termMap instanceof Map ? termMap.get(id) : termMap?.[id];
       seen.set(id, label || btn.textContent.trim() || id);
