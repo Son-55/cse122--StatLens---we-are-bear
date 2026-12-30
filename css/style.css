@@ -274,6 +274,7 @@ button, input, select, textarea {
 .role-dot.teacher { background: var(--accent-game); }
 .role-dot.admin { background: var(--color-danger); }
 
+.btn.mobile-menu-btn,
 .mobile-menu-btn {
   display: none;
 }

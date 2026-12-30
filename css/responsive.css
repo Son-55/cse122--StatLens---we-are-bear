@@ -46,6 +46,7 @@
     display: none;
   }
 
+  .btn.mobile-menu-btn,
   .mobile-menu-btn {
     display: inline-flex;
   }
