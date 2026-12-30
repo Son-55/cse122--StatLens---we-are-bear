@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+
+  <!-- Nhãn khung -->
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 01. Lộ trình 14 bài giảng (pages/student/lessons.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <!-- Header -->
+  <rect x="20" y="55" width="1440" height="64" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="60" y="72" width="32" height="32" rx="6" fill="#0f8b8d"/>
+  <text x="67" y="93" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">SL</text>
+  <text x="104" y="93" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">StatLens Learn</text>
+  <rect x="380" y="75" width="90" height="26" rx="6" fill="#0f8b8d"/>
+  <text x="394" y="93" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Bài giảng</text>
+  <text x="280" y="93" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Bảng ĐK</text>
+  <text x="492" y="93" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Bài tập</text>
+  <text x="565" y="93" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Mini Game</text>
+  <text x="660" y="93" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Công cụ ▾</text>
+  <rect x="1280" y="74" width="140" height="28" rx="14" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1308" y="93" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Sinh viên (SV)</text>
+
+  <!-- Page Header -->
+  <text x="80" y="165" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#3f3f46">14 Bài giảng Xác suất Thống kê</text>
+  <text x="80" y="190" font-family="system-ui, sans-serif" font-size="14" fill="#71717a">Học song song 2 chế độ Học thuật ↔ Đời thường, tích hợp Smart Wiki</text>
+  <rect x="1120" y="145" width="140" height="36" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1142" y="168" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">Từ điển A–Z</text>
+  <rect x="1275" y="145" width="145" height="36" rx="8" fill="#f4f4f5" stroke="#0f8b8d"/>
+  <text x="1298" y="168" font-family="system-ui, sans-serif" font-size="13" fill="#0f8b8d">Chơi Mini Game</text>
+  <line x1="80" y1="210" x2="1420" y2="210" stroke="#e4e4e7"/>
+
+  <!-- Roadmap Banner -->
+  <rect x="80" y="230" width="1340" height="128" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="110" y="262" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Tiến độ hoàn thành khóa học</text>
+  <text x="890" y="262" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f8b8d">5/14 bài (36%)</text>
+  <rect x="110" y="278" width="880" height="12" rx="6" fill="#e4e4e7"/>
+  <rect x="110" y="278" width="320" height="12" rx="6" fill="#0f8b8d"/>
+  <rect x="110" y="308" width="140" height="28" rx="14" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="130" y="327" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">✓ Đã xong: 5</text>
+  <rect x="264" y="308" width="145" height="28" rx="14" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="284" y="327" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">◔ Đang học: 2</text>
+  <rect x="424" y="308" width="145" height="28" rx="14" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="444" y="327" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">○ Chưa học: 7</text>
+  <line x1="1030" y1="250" x2="1030" y2="338" stroke="#d4d4d8"/>
+  <text x="1060" y="276" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Tiếp tục bài đang học dở của bạn</text>
+  <rect x="1060" y="292" width="320" height="42" rx="8" fill="#0f8b8d"/>
+  <text x="1145" y="318" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">▶ Học tiếp Bài 6</text>
+
+  <!-- Chapter Tabs -->
+  <rect x="80" y="380" width="140" height="36" rx="18" fill="#0f8b8d"/>
+  <text x="105" y="403" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Tất cả 14 bài</text>
+  <rect x="232" y="380" width="190" height="36" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="252" y="403" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">C1: Xác suất cơ bản</text>
+  <rect x="434" y="380" width="210" height="36" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="454" y="403" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">C2: Biến NN &amp; Phân phối</text>
+  <rect x="656" y="380" width="195" height="36" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="676" y="403" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">C3: Mẫu &amp; Ước lượng</text>
+  <rect x="863" y="380" width="210" height="36" rx="18" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="883" y="403" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">C4: Kiểm định &amp; Hồi quy</text>
+
+  <!-- Search & Filter Toolbar -->
+  <rect x="80" y="436" width="1060" height="42" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="100" y="462" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Tìm theo tên bài, mục kiến thức (vd: Bayes, phân phối chuẩn...)</text>
+  <rect x="1156" y="436" width="264" height="42" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1174" y="462" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">Tất cả trạng thái ▾</text>
+
+  <!-- Chapter 1 Section + 3-col cards -->
+  <text x="80" y="520" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Cụm 1: Xác suất cơ bản (Bài 1–2)</text>
+  <text x="80" y="542" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Không gian mẫu, biến cố, quy tắc cộng/nhân và quy tắc Bayes</text>
+
+  <!-- Card 1 -->
+  <rect x="80" y="560" width="430" height="210" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="102" y="580" width="62" height="24" rx="12" fill="#0f8b8d"/>
+  <text x="116" y="596" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Bài 1</text>
+  <rect x="382" y="580" width="106" height="24" rx="12" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="396" y="596" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">✓ Hoàn thành</text>
+  <text x="102" y="632" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Biến cố và Xác suất</text>
+  <text x="102" y="658" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Phép thử, không gian mẫu, định nghĩa cổ điển...</text>
+  <text x="102" y="692" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">3 mục · ~8 phút đọc · 📝 Có ghi chú</text>
+  <rect x="102" y="716" width="120" height="34" rx="6" fill="#0f8b8d"/>
+  <text x="122" y="738" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Vào học →</text>
+  <rect x="368" y="716" width="120" height="34" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="392" y="738" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">Luyện tập</text>
+
+  <!-- Card 2 -->
+  <rect x="535" y="560" width="430" height="210" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="557" y="580" width="62" height="24" rx="12" fill="#0f8b8d"/>
+  <text x="571" y="596" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Bài 2</text>
+  <rect x="850" y="580" width="94" height="24" rx="12" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="866" y="596" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">◔ Đang học</text>
+  <text x="557" y="632" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Các quy tắc xác suất</text>
+  <text x="557" y="658" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Xác suất có điều kiện, xác suất đầy đủ, Bayes...</text>
+  <text x="557" y="692" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">4 mục · ~12 phút đọc</text>
+  <rect x="557" y="716" width="120" height="34" rx="6" fill="#0f8b8d"/>
+  <text x="577" y="738" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Vào học →</text>
+  <rect x="823" y="716" width="120" height="34" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="847" y="738" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">Luyện tập</text>
+
+  <!-- Card 3 placeholder (Chapter 2 preview) -->
+  <rect x="990" y="560" width="430" height="210" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-dasharray="6 4"/>
+  <text x="1115" y="668" font-family="system-ui, sans-serif" font-size="14" fill="#71717a">Thẻ bài tiếp theo (lưới 3 cột)</text>
+
+  <!-- Chapter 2 preview -->
+  <text x="80" y="822" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Cụm 2: Biến ngẫu nhiên &amp; Phân phối (Bài 3–7)</text>
+  <rect x="80" y="844" width="430" height="150" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="102" y="884" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Bài 3: Biến ngẫu nhiên rời rạc</text>
+  <text x="102" y="914" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Bảng phân phối xác suất, hàm phân phối...</text>
+  <rect x="535" y="844" width="430" height="150" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="557" y="884" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Bài 4: Biến ngẫu nhiên liên tục</text>
+  <text x="557" y="914" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Hàm mật độ xác suất f(x) và tính chất...</text>
+  <rect x="990" y="844" width="430" height="150" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1012" y="884" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Bài 5: Kỳ vọng &amp; Phương sai</text>
+  <text x="1012" y="914" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">E(X), D(X), độ lệch chuẩn và ứng dụng...</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="56" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="1518" y="69" width="28" height="28" rx="6" fill="#0f8b8d"/>
+  <text x="1524" y="88" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">SL</text>
+  <text x="1556" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">StatLens Learn</text>
+  <rect x="1824" y="69" width="34" height="28" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1835" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="144" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">14 Bài giảng XSTK</text>
+  <!-- Mobile Roadmap Banner -->
+  <rect x="1520" y="162" width="335" height="156" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="188" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Tiến độ: 5/14 bài (36%)</text>
+  <rect x="1536" y="200" width="303" height="10" rx="5" fill="#e4e4e7"/>
+  <rect x="1536" y="200" width="110" height="10" rx="5" fill="#0f8b8d"/>
+  <text x="1536" y="232" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">✓ 5 xong · ◔ 2 đang học · ○ 7 chưa học</text>
+  <rect x="1536" y="254" width="303" height="42" rx="8" fill="#0f8b8d"/>
+  <text x="1625" y="280" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">▶ Học tiếp Bài 6</text>
+
+  <!-- Mobile Tabs -->
+  <rect x="1520" y="336" width="96" height="32" rx="16" fill="#0f8b8d"/>
+  <text x="1542" y="357" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Tất cả</text>
+  <rect x="1624" y="336" width="110" height="32" rx="16" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1644" y="357" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">C1: XS cơ bản</text>
+  <rect x="1742" y="336" width="113" height="32" rx="16" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1760" y="357" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">C2: Biến NN</text>
+
+  <!-- Mobile Search & Filter -->
+  <rect x="1520" y="384" width="335" height="38" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1534" y="408" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Tìm tên bài, mục kiến thức...</text>
+  <rect x="1520" y="432" width="335" height="38" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1534" y="456" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Tất cả trạng thái ▾</text>
+
+  <!-- Mobile Lesson Cards -->
+  <text x="1520" y="502" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Cụm 1: Xác suất cơ bản</text>
+  <rect x="1520" y="518" width="335" height="190" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="1536" y="534" width="56" height="22" rx="11" fill="#0f8b8d"/>
+  <text x="1548" y="549" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Bài 1</text>
+  <text x="1748" y="549" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">✓ Hoàn thành</text>
+  <text x="1536" y="582" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Biến cố và Xác suất</text>
+  <text x="1536" y="608" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">3 mục · ~8 phút · 📝 Ghi chú</text>
+  <rect x="1536" y="646" width="145" height="36" rx="6" fill="#0f8b8d"/>
+  <text x="1572" y="669" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Vào học →</text>
+  <rect x="1694" y="646" width="145" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1732" y="669" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Luyện tập</text>
+
+  <rect x="1520" y="726" width="335" height="190" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="1536" y="742" width="56" height="22" rx="11" fill="#0f8b8d"/>
+  <text x="1548" y="757" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Bài 2</text>
+  <text x="1765" y="757" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">◔ Đang học</text>
+  <text x="1536" y="790" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Các quy tắc xác suất</text>
+  <text x="1536" y="816" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">4 mục · ~12 phút đọc</text>
+  <rect x="1536" y="854" width="145" height="36" rx="6" fill="#0f8b8d"/>
+  <text x="1572" y="877" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Vào học →</text>
+  <rect x="1694" y="854" width="145" height="36" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1732" y="877" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Luyện tập</text>
+</svg>

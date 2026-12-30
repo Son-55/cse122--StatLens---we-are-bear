@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 06. Biên tập Bài giảng 2 chế độ (pages/teacher/lesson-editor.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn — Teacher Workspace</text>
+
+  <!-- Sub-nav -->
+  <rect x="20" y="115" width="1440" height="42" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="60" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Teacher Workspace &gt; Học liệu &gt; </text>
+  <text x="242" y="140" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">Biên tập Bài giảng</text>
+
+  <!-- Top Controls Toolbar -->
+  <rect x="60" y="176" width="1360" height="56" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="76" y="186" width="260" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="90" y="209" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Bài 2: Các quy tắc xác suất ▾</text>
+  <rect x="348" y="186" width="280" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="362" y="209" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">2.4. Công thức XS đầy đủ &amp; Bayes ▾</text>
+  <rect x="970" y="191" width="126" height="26" rx="13" fill="#e4e4e7"/>
+  <text x="988" y="208" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">● Chưa lưu</text>
+  <rect x="1108" y="186" width="120" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1130" y="209" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Khôi phục</text>
+  <rect x="1240" y="186" width="164" height="36" rx="6" fill="#0f8b8d"/>
+  <text x="1264" y="209" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Lưu thay đổi mục</text>
+
+  <!-- Split 50/50 -->
+  <!-- Left Editor -->
+  <rect x="60" y="252" width="668" height="790" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="82" y="272" width="160" height="34" rx="6" fill="#0f8b8d"/>
+  <text x="102" y="294" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Tab Học thuật (formalMd)</text>
+  <rect x="252" y="272" width="170" height="34" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="272" y="294" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Tab Đời thường (everyday)</text>
+  <!-- Quick Insert Bar -->
+  <rect x="82" y="318" width="624" height="36" rx="6" fill="#fafafa" stroke="#e4e4e7"/>
+  <text x="96" y="341" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Chèn nhanh:</text>
+  <rect x="176" y="324" width="128" height="24" rx="4" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="188" y="340" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">[[Thuật ngữ Wiki ▾]]</text>
+  <rect x="314" y="324" width="90" height="24" rx="4" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="328" y="340" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">$LaTeX$</text>
+
+  <!-- Block 1 Editor -->
+  <rect x="82" y="370" width="624" height="300" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="100" y="398" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Block b1: Định lí 2 (Quy tắc Bayes) [theorem]</text>
+  <text x="100" y="422" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Nội dung Học thuật (formalMd):</text>
+  <rect x="100" y="432" width="588" height="100" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="114" y="458" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">**Định lí 2:** Với hệ [[he-bien-co-day-du|biến cố đầy đủ]]...</text>
+  <text x="100" y="556" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">💡 Liên hệ đời thường (realLife.md):</text>
+  <rect x="100" y="566" width="588" height="86" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="114" y="592" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Bộ lọc Spam Gmail dùng Bayes cập nhật xác suất thư rác...</text>
+
+  <!-- Block 2 Editor -->
+  <rect x="82" y="688" width="624" height="180" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="100" y="716" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Block b2: Ví dụ 2 [example]</text>
+  <rect x="100" y="732" width="588" height="116" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="114" y="758" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Nội dung formalMd &amp; realLife cho Ví dụ 2...</text>
+
+  <!-- Right Live Preview -->
+  <rect x="752" y="252" width="668" height="790" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="776" y="290" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Xem trước trực tiếp (KaTeX + Wiki)</text>
+  <rect x="1168" y="270" width="110" height="30" rx="6" fill="#0f8b8d"/>
+  <text x="1188" y="290" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Học thuật</text>
+  <rect x="1286" y="270" width="110" height="30" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1302" y="290" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Đời thường</text>
+  <line x1="776" y1="316" x2="1396" y2="316" stroke="#e4e4e7"/>
+
+  <text x="776" y="352" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">2.4. Công thức XS đầy đủ &amp; Quy tắc Bayes</text>
+  <rect x="776" y="372" width="620" height="220" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="776" y="372" width="5" height="220" fill="#0f8b8d"/>
+  <text x="796" y="402" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Định lí 2 (Quy tắc Bayes)</text>
+  <text x="796" y="430" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Công thức KaTeX render trực tiếp khi gõ...</text>
+  <rect x="796" y="464" width="580" height="104" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="812" y="490" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">▼ 💡 Liên hệ đời thường (Từ bản đời thường)</text>
+  <text x="812" y="520" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Bộ lọc Spam Gmail dùng Bayes cập nhật xác suất thư rác...</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL Teacher Studio</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="138" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Biên tập Bài giảng</text>
+  <rect x="1520" y="154" width="335" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1534" y="177" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Bài 2 · Mục 2.4 ▾</text>
+  <rect x="1520" y="200" width="335" height="36" rx="6" fill="#0f8b8d"/>
+  <text x="1618" y="223" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Lưu thay đổi mục</text>
+
+  <!-- Mobile Switch Editor/Preview -->
+  <rect x="1520" y="252" width="164" height="34" rx="6" fill="#0f8b8d"/>
+  <text x="1566" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Soạn thảo</text>
+  <rect x="1691" y="252" width="164" height="34" rx="6" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1736" y="274" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Xem trước</text>
+
+  <rect x="1520" y="302" width="335" height="360" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="330" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Block b1: formalMd</text>
+  <rect x="1536" y="344" width="303" height="120" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="492" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">💡 Liên hệ đời thường</text>
+  <rect x="1536" y="506" width="303" height="120" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+</svg>
