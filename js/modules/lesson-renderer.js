@@ -84,7 +84,8 @@ export function renderLessonWikiIndex(articleEl, containerEl, termMap) {
   articleEl.querySelectorAll('.wiki-term[data-term-id]').forEach((btn) => {
     const id = btn.dataset.termId;
     if (id && !seen.has(id)) {
-      seen.set(id, termMap?.get(id) || btn.textContent.trim() || id);
+      const label = termMap instanceof Map ? termMap.get(id) : termMap?.[id];
+      seen.set(id, label || btn.textContent.trim() || id);
     }
   });
 
