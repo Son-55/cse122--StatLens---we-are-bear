@@ -151,15 +151,90 @@
   gap: 6px;
 }
 
+/* Trang Phân tích năng lực lớp (class-analysis.html) */
+.analysis-toolbar {
+  align-items: center;
+}
+
+.analysis-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.behavior-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.behavior-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.behavior-card.is-bayes {
+  border-left-color: var(--color-info);
+}
+
+.behavior-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.behavior-card-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.behavior-card-value {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.behavior-card-meta {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.behavior-note {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-primary);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
 /* Responsive */
 @media (max-width: 1023px) {
   .teacher-ops-grid {
     grid-template-columns: 1fr;
   }
+
+  .analysis-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {
-  .class-ops-grid {
+  .class-ops-grid,
+  .analysis-kpi-grid,
+  .behavior-grid {
     grid-template-columns: 1fr;
   }
 
