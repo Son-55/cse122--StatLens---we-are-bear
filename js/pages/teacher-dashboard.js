@@ -7,7 +7,6 @@ const classesMetaEl = document.getElementById('classes-summary-meta');
 const pendingQueueRoot = document.getElementById('pending-queue-root');
 const atRiskRoot = document.getElementById('at-risk-root');
 const atRiskCountEl = document.getElementById('at-risk-count');
-const healthRoot = document.getElementById('content-health-root');
 const classFilterEl = document.getElementById('dash-class-filter');
 
 let state = {
@@ -16,7 +15,6 @@ let state = {
   userMap: new Map(),
   exMap: new Map(),
   lessons: [],
-  questions: [],
   exercises: [],
   submissions: [],
   progressByUser: new Map(),
@@ -25,7 +23,6 @@ let state = {
 };
 
 const MIN_LESSONS_THRESHOLD = 3;
-const MIN_QUIZ_PER_LESSON = 5;
 
 function evaluateStudentRisk(student, progressList, subsList) {
   const doneLessons = progressList.filter((p) => p.status === 'completed').length;
@@ -121,7 +118,9 @@ function renderClassOps() {
 
         <div class="class-ops-foot">
           <button type="button" class="btn btn-outline btn-sm" data-filter-class="${escapeHtml(cls)}">Lọc bảng bên dưới</button>
-          <a class="btn btn-primary btn-sm" href="grading.html">Chấm bài ngay →</a>
+          <a class="btn ${pendingCount > 0 ? 'btn-primary' : 'btn-outline'} btn-sm" href="${pendingCount > 0
+            ? `grading.html?class=${encodeURIComponent(cls)}&status=pending`
+            : `grading.html?class=${encodeURIComponent(cls)}`}">${pendingCount > 0 ? 'Chấm bài lớp này →' : 'Xem bài nộp lớp →'}</a>
         </div>
       </article>
     `;
@@ -168,15 +167,16 @@ function renderPendingAndRisk(selectedClass = 'all') {
           <tbody>
             ${pendingSubs.slice(0, 8).map((s) => {
               const ex = state.exMap.get(Number(s.exerciseId));
+              const subClass = getStudentClass(s.userId);
               const exLabel = ex ? `#${ex.id} · ${ex.title.slice(0, 32)}${ex.title.length > 32 ? '…' : ''}` : `#${s.exerciseId}`;
               return `
                 <tr>
                   <td><strong>${escapeHtml(s.studentName)}</strong></td>
-                  <td class="text-xs">${escapeHtml(getStudentClass(s.userId))}</td>
+                  <td class="text-xs">${escapeHtml(subClass)}</td>
                   <td class="text-xs">${escapeHtml(exLabel)}</td>
                   <td class="mono">${escapeHtml(String(s.computedStat))}</td>
                   <td class="text-xs">${formatDateTime(s.createdAt)}</td>
-                  <td><a class="btn btn-outline btn-sm" href="grading.html">Chấm →</a></td>
+                  <td><a class="btn btn-outline btn-sm" href="grading.html?class=${encodeURIComponent(subClass)}&amp;exercise=${s.exerciseId}&amp;status=pending">Chấm →</a></td>
                 </tr>
               `;
             }).join('')}
@@ -227,58 +227,15 @@ function renderPendingAndRisk(selectedClass = 'all') {
   `;
 }
 
-function renderContentHealth() {
-  const activeQuestions = state.questions.filter((q) => q.status !== 'disabled');
-  const activeExercises = state.exercises.filter((e) => e.status !== 'disabled');
-  const disabledExercises = state.exercises.length - activeExercises.length;
-
-  const countByLesson = new Map();
-  for (const l of state.lessons) {
-    countByLesson.set(Number(l.id), 0);
-  }
-  for (const q of activeQuestions) {
-    const lid = Number(q.lessonId);
-    countByLesson.set(lid, (countByLesson.get(lid) || 0) + 1);
-  }
-
-  const weakLessons = state.lessons
-    .map((l) => ({ lesson: l, count: countByLesson.get(Number(l.id)) || 0 }))
-    .filter((item) => item.count < MIN_QUIZ_PER_LESSON)
-    .sort((a, b) => a.count - b.count || a.lesson.id - b.lesson.id);
-
-  healthRoot.innerHTML = `
-    <div class="health-summary-row">
-      <span class="health-stat-pill">Bài giảng: <strong class="mono">${state.lessons.length}</strong></span>
-      <span class="health-stat-pill">Câu hỏi quiz hoạt động: <strong class="mono">${activeQuestions.length}</strong></span>
-      <span class="health-stat-pill">Bài tập kiểm định bật / tắt: <strong class="mono">${activeExercises.length} / ${disabledExercises}</strong></span>
-      <span class="health-stat-pill${weakLessons.length > 0 ? ' is-warn' : ''}">
-        Bài có &lt; ${MIN_QUIZ_PER_LESSON} câu hỏi: <strong class="mono">${weakLessons.length}/${state.lessons.length}</strong>
-      </span>
-    </div>
-    ${weakLessons.length > 0
-      ? `<div class="health-lesson-chips">
-          ${weakLessons.map(({ lesson, count }) => `
-            <a class="health-chip" href="quiz-bank.html" title="${escapeHtml(lesson.title)}">
-              <span>Bài ${lesson.id}</span>
-              <span class="health-chip-count">${count} câu</span>
-            </a>
-          `).join('')}
-        </div>`
-      : '<p class="text-sm text-muted">Tất cả 14 bài giảng đều đã đạt tối thiểu 5 câu hỏi hoạt động.</p>'}
-  `;
-}
-
 async function init() {
   renderLoading(classOpsRoot, 2);
   renderLoading(pendingQueueRoot, 4);
   renderLoading(atRiskRoot, 4);
-  renderLoading(healthRoot, 2);
 
   try {
-    const [users, lessons, questions, submissions, progress, exercises] = await Promise.all([
+    const [users, lessons, submissions, progress, exercises] = await Promise.all([
       api.list('users'),
       api.list('lessons'),
-      api.list('quizQuestions'),
       api.list('submissions', { sort: '-createdAt' }),
       api.list('progress'),
       api.list('exercises')
@@ -309,7 +266,6 @@ async function init() {
       userMap: new Map(users.map((u) => [Number(u.id), u])),
       exMap: new Map(exercises.map((e) => [Number(e.id), e])),
       lessons,
-      questions,
       exercises,
       submissions,
       progressByUser,
@@ -328,12 +284,10 @@ async function init() {
     populateClassFilter();
     renderClassOps();
     renderPendingAndRisk(classFilterEl.value);
-    renderContentHealth();
   } catch (err) {
     renderError(classOpsRoot, { message: err.message, onRetry: init });
     renderError(pendingQueueRoot, { message: err.message, onRetry: init });
     renderError(atRiskRoot, { message: err.message, onRetry: init });
-    renderError(healthRoot, { message: err.message, onRetry: init });
   }
 }
 
