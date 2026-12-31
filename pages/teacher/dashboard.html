@@ -6,24 +6,87 @@
   <title>Bảng điều khiển Giảng viên — StatLens Learn</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/teacher.css">
 </head>
 <body data-page="teacher-dashboard" data-role="teacher">
   <header id="site-header"></header>
 
+  <nav class="teacher-subnav" aria-label="Điều hướng Teacher Workspace">
+    <div class="container teacher-subnav-inner">
+      <ol class="teacher-breadcrumb">
+        <li>Teacher Workspace</li>
+        <li><strong>Tổng quan vận hành</strong></li>
+      </ol>
+      <div class="teacher-subnav-links">
+        <a class="teacher-subnav-link active" href="dashboard.html" aria-current="page">Tổng quan</a>
+        <a class="teacher-subnav-link" href="grading.html">Chấm bài</a>
+        <a class="teacher-subnav-link" href="class-analysis.html">Phân tích lớp</a>
+        <a class="teacher-subnav-link" href="lesson-editor.html">Biên tập bài giảng</a>
+        <a class="teacher-subnav-link" href="quiz-bank.html">Ngân hàng câu hỏi</a>
+      </div>
+    </div>
+  </nav>
+
   <main id="main-content" class="page-main">
-    <div class="container">
+    <div class="container stack">
       <div class="page-header">
         <div>
           <h1 class="page-title">Tổng quan Giảng viên</h1>
-          <p class="page-subtitle">Quản lý 14 bài giảng 2 chế độ, ngân hàng câu hỏi Roguelike, bài nộp kiểm định và năng lực lớp.</p>
+          <p class="page-subtitle">Trung tâm tác vụ hằng ngày: theo dõi bài chờ chấm, sinh viên chậm tiến độ và độ phủ câu hỏi theo từng lớp phụ trách.</p>
         </div>
         <div class="page-actions">
           <a class="btn btn-primary btn-sm" href="grading.html">Chấm bài chờ duyệt</a>
-          <a class="btn btn-outline btn-sm" href="quiz-bank.html">Ngân hàng câu hỏi</a>
+          <a class="btn btn-outline btn-sm" href="class-analysis.html">Phân tích năng lực lớp</a>
         </div>
       </div>
 
-      <div id="teacher-dash-root" class="stack"></div>
+      <section class="stack" aria-labelledby="sec-classes-title">
+        <div class="section-head-row">
+          <h2 class="section-sub-title" id="sec-classes-title">Vận hành theo từng lớp phụ trách</h2>
+          <span class="text-xs text-muted" id="classes-summary-meta"></span>
+        </div>
+        <div id="class-ops-root" class="class-ops-grid"></div>
+      </section>
+
+      <div class="teacher-ops-grid">
+        <section class="card" aria-labelledby="sec-queue-title">
+          <div class="section-head-row mb-4">
+            <div>
+              <h2 class="card-title" id="sec-queue-title">Hàng đợi bài nộp chờ chấm</h2>
+              <p class="text-xs text-muted">Ưu tiên xử lý các bài kiểm định đang ở trạng thái chờ duyệt.</p>
+            </div>
+            <div class="row">
+              <select class="form-select dash-filter-select" id="dash-class-filter" aria-label="Lọc theo lớp">
+                <option value="all">Tất cả các lớp</option>
+              </select>
+              <a class="btn btn-ghost btn-sm" href="grading.html">Xem tất cả →</a>
+            </div>
+          </div>
+          <div id="pending-queue-root"></div>
+        </section>
+
+        <section class="card" aria-labelledby="sec-risk-title">
+          <div class="section-head-row mb-4">
+            <div>
+              <h2 class="card-title" id="sec-risk-title">Cảnh báo sinh viên cần hỗ trợ</h2>
+              <p class="text-xs text-muted">Đọc dưới 3 bài giảng hoặc có bài kiểm định chưa đạt / dưới 5 điểm.</p>
+            </div>
+            <span class="badge badge-warning mono" id="at-risk-count">0 SV</span>
+          </div>
+          <div id="at-risk-root"></div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="sec-health-title">
+        <div class="section-head-row mb-4">
+          <div>
+            <h2 class="card-title" id="sec-health-title">Sức khỏe kho học liệu</h2>
+            <p class="text-xs text-muted">Rà soát các bài giảng đang có dưới 5 câu hỏi hoạt động trong ngân hàng Mini Game.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="quiz-bank.html">Bổ sung câu hỏi →</a>
+        </div>
+        <div id="content-health-root"></div>
+      </section>
     </div>
   </main>
 
