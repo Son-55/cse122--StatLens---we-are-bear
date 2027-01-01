@@ -1,4 +1,4 @@
-// Danh sách 14 bài giảng chia theo 4 cụm chương, lộ trình tiến độ, tab chương & tìm kiếm
+// Danh sách 14 bài giảng: Banner Học tiếp, 3 chỉ số cá nhân, Tab 4 chương, tiến độ mục & badge ghi chú/bookmark
 import { api } from '../api.js';
 import { getSession } from '../auth.js';
 import { renderLoading, renderEmpty, renderError, escapeHtml } from '../ui.js';
@@ -8,18 +8,55 @@ const searchInput = document.getElementById('search-lessons');
 const statusSelect = document.getElementById('filter-status');
 const progressText = document.getElementById('lessons-progress-text');
 const progressFill = document.getElementById('lessons-progress-fill');
-const statCompletedEl = document.getElementById('stat-completed');
-const statInProgressEl = document.getElementById('stat-in-progress');
-const statNotStartedEl = document.getElementById('stat-not-started');
-const resumeBtn = document.getElementById('btn-resume-lesson');
-const resumeHint = document.getElementById('resume-lesson-hint');
 const chapterTabsEl = document.getElementById('chapter-tabs');
+const resumeTitleEl = document.getElementById('resume-title');
+const resumeSubEl = document.getElementById('resume-subtitle');
+const resumeBtn = document.getElementById('btn-resume-lesson');
+const statDoneEl = document.getElementById('stat-done-count');
+const statNotesEl = document.getElementById('stat-notes-count');
+const statBmEl = document.getElementById('stat-bm-count');
 
 const session = getSession();
+const userId = session?.id || 'guest';
+
 let lessons = [];
 let chapters = [];
 let progressMap = new Map();
 let activeChapterId = 'all';
+
+function readJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function getLessonLocalMeta(lesson) {
+  const notes = readJson(`statlens:notes:${userId}:${lesson.id}`, {});
+  const noteCount = Object.values(notes).filter((v) => String(v || '').trim().length > 0).length;
+
+  const allBm = readJson(`statlens:bookmarks:${userId}`, {});
+  const bmKeys = Array.isArray(allBm[lesson.id]) ? allBm[lesson.id] : [];
+  const firstBmSection = (lesson.sections || []).find((s) => bmKeys.includes(s.key)) || null;
+
+  const secDoneArr = readJson(`statlens:secProgress:${userId}:${lesson.id}`, []);
+  const totalSec = (lesson.sections || []).length;
+  const doneSec = Array.isArray(secDoneArr)
+    ? (lesson.sections || []).filter((s) => secDoneArr.includes(s.key)).length
+    : 0;
+
+  let words = 0;
+  for (const sec of lesson.sections || []) {
+    for (const blk of sec.blocks || []) {
+      words += String(blk.formalMd || '').split(/\s+/).filter(Boolean).length;
+    }
+  }
+  const readMins = Math.max(3, Math.round(words / 180));
+
+  return { noteCount, bmCount: bmKeys.length, firstBmSection, doneSec, totalSec, readMins };
+}
 
 function statusBadge(status) {
   if (status === 'completed') return '<span class="badge badge-success">✓ Đã hoàn thành</span>';
@@ -27,91 +64,67 @@ function statusBadge(status) {
   return '<span class="badge">Chưa học</span>';
 }
 
-// Ước lượng thời gian đọc (phút) dựa trên tổng số từ trong các mục bài giảng
-function estimateReadingMinutes(lesson) {
-  const words = (lesson.sections || []).reduce((sum, sec) => {
-    const text = `${sec.formalMd || ''} ${sec.title || ''}`.trim();
-    return sum + (text ? text.split(/\s+/).length : 0);
-  }, 0);
-  return Math.max(3, Math.round(words / 200));
-}
-
-// Kiểm tra sinh viên đã lưu ghi chú cá nhân cho bài giảng này chưa
-function hasLessonNotes(lessonId) {
-  try {
-    const raw = localStorage.getItem(`statlens:notes:${session.id}:${lessonId}`);
-    if (!raw) return false;
-    const obj = JSON.parse(raw);
-    return Object.values(obj || {}).some((val) => String(val || '').trim().length > 0);
-  } catch {
-    return false;
-  }
-}
-
 function renderChapterTabs() {
   if (!chapterTabsEl) return;
-  const tabsHtml = [
-    `<button type="button" class="chapter-tab${activeChapterId === 'all' ? ' active' : ''}" role="tab" aria-selected="${activeChapterId === 'all'}" data-chapter="all">Tất cả ${lessons.length} bài</button>`,
-    ...chapters.map((ch) => {
-      const idStr = String(ch.id);
-      const isCur = activeChapterId === idStr;
-      return `<button type="button" class="chapter-tab${isCur ? ' active' : ''}" role="tab" aria-selected="${isCur}" data-chapter="${escapeHtml(idStr)}">${escapeHtml(ch.title)}</button>`;
-    })
-  ].join('');
+  const tabs = [
+    { id: 'all', label: `Tất cả (${lessons.length} bài)` },
+    ...chapters.map((c, idx) => ({
+      id: String(c.id),
+      label: `Chương ${idx + 1} (${c.lessonIds.length} bài)`
+    }))
+  ];
+  chapterTabsEl.innerHTML = tabs.map((t) => {
+    const active = String(activeChapterId) === t.id;
+    return `<button type="button" class="chapter-tab${active ? ' active' : ''}" role="tab" aria-selected="${String(active)}" data-ch-tab="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`;
+  }).join('');
 
-  chapterTabsEl.innerHTML = tabsHtml;
-  chapterTabsEl.querySelectorAll('.chapter-tab').forEach((btn) => {
+  chapterTabsEl.querySelectorAll('[data-ch-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeChapterId = btn.dataset.chapter;
+      activeChapterId = btn.dataset.chTab;
       renderChapterTabs();
       renderList();
     });
   });
 }
 
-function updateRoadmapBanner() {
-  let completedCount = 0;
-  let inProgressCount = 0;
-  let notStartedCount = 0;
-
-  for (const l of lessons) {
-    const st = progressMap.get(l.id)?.status || 'not_started';
-    if (st === 'completed') completedCount++;
-    else if (st === 'in_progress') inProgressCount++;
-    else notStartedCount++;
-  }
-
+function renderBanner() {
+  const completedCount = lessons.filter((l) => progressMap.get(l.id)?.status === 'completed').length;
   const pct = lessons.length ? Math.round((completedCount / lessons.length) * 100) : 0;
   progressText.textContent = `${completedCount}/${lessons.length} bài (${pct}%)`;
   progressFill.style.width = `${pct}%`;
 
-  if (statCompletedEl) statCompletedEl.textContent = String(completedCount);
-  if (statInProgressEl) statInProgressEl.textContent = String(inProgressCount);
-  if (statNotStartedEl) statNotStartedEl.textContent = String(notStartedCount);
+  let totalNotes = 0;
+  let totalBm = 0;
+  for (const l of lessons) {
+    const m = getLessonLocalMeta(l);
+    totalNotes += m.noteCount;
+    totalBm += m.bmCount;
+  }
+  if (statDoneEl) statDoneEl.textContent = `${completedCount}/${lessons.length}`;
+  if (statNotesEl) statNotesEl.textContent = String(totalNotes);
+  if (statBmEl) statBmEl.textContent = String(totalBm);
 
-  if (resumeBtn && resumeHint && lessons.length > 0) {
-    const nextInProgress = lessons.find((l) => progressMap.get(l.id)?.status === 'in_progress');
-    const nextTodo = lessons.find((l) => (progressMap.get(l.id)?.status || 'not_started') === 'not_started');
-    const target = nextInProgress || nextTodo || lessons[lessons.length - 1];
-    resumeBtn.href = `lesson.html?id=${target.id}`;
-    if (nextInProgress) {
-      resumeHint.textContent = `Tiếp tục bài đang học dở: ${target.title}`;
-      resumeBtn.textContent = `▶ Học tiếp Bài ${target.id}`;
-    } else if (nextTodo) {
-      resumeHint.textContent = `Bài tiếp theo trong lộ trình: ${target.title}`;
-      resumeBtn.textContent = `▶ Bắt đầu Bài ${target.id}`;
-    } else {
-      resumeHint.textContent = 'Bạn đã hoàn thành toàn bộ 14 bài giảng!';
-      resumeBtn.textContent = `✓ Ôn lại Bài ${target.id}`;
-    }
+  // Tìm bài học tiếp theo
+  const last = readJson(`statlens:lastLesson:${userId}`, null);
+  let targetLesson = last ? lessons.find((l) => l.id === Number(last.lessonId)) : null;
+  if (!targetLesson) targetLesson = lessons.find((l) => progressMap.get(l.id)?.status === 'in_progress');
+  if (!targetLesson) targetLesson = lessons.find((l) => progressMap.get(l.id)?.status !== 'completed') || lessons[0];
+
+  if (targetLesson) {
+    resumeTitleEl.textContent = targetLesson.title;
+    const sec = last?.lessonId === targetLesson.id && last.sectionKey
+      ? (targetLesson.sections || []).find((s) => s.key === last.sectionKey)
+      : null;
+    resumeSubEl.textContent = sec
+      ? `Bạn đang dừng ở mục: ${sec.title}`
+      : (targetLesson.summary || 'Sẵn sàng vào học với 3 chế độ và minh họa tương tác.');
+    resumeBtn.href = sec ? `lesson.html?id=${targetLesson.id}#${sec.anchorId}` : `lesson.html?id=${targetLesson.id}`;
   }
 }
 
 function renderList() {
   const q = searchInput.value.trim().toLowerCase();
   const statusFilter = statusSelect.value;
-
-  updateRoadmapBanner();
 
   const htmlParts = [];
   let matchedTotal = 0;
@@ -122,7 +135,11 @@ function renderList() {
     const chLessons = lessons.filter((l) => {
       if (!ch.lessonIds.includes(l.id)) return false;
       const st = progressMap.get(l.id)?.status || 'not_started';
-      if (statusFilter !== 'all' && st !== statusFilter) return false;
+      const meta = getLessonLocalMeta(l);
+      if (statusFilter === 'bookmarked' && meta.bmCount === 0) return false;
+      else if (statusFilter === 'noted' && meta.noteCount === 0) return false;
+      else if (!['all', 'bookmarked', 'noted'].includes(statusFilter) && st !== statusFilter) return false;
+
       if (q) {
         const hay = `${l.title} ${l.everydayTitle} ${l.summary}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -135,23 +152,33 @@ function renderList() {
 
     const cardsHtml = chLessons.map((l) => {
       const st = progressMap.get(l.id)?.status || 'not_started';
-      const secCount = (l.sections || []).length;
-      const mins = estimateReadingMinutes(l);
-      const noted = hasLessonNotes(l.id);
+      const meta = getLessonLocalMeta(l);
+      const secPct = meta.totalSec ? Math.round((meta.doneSec / meta.totalSec) * 100) : 0;
+      const bmLink = meta.firstBmSection
+        ? `<a class="lesson-card-chip chip-bm" href="lesson.html?id=${l.id}#${escapeHtml(meta.firstBmSection.anchorId)}" title="Nhảy tới mục cần ôn">🔖 ${meta.bmCount} cần ôn</a>`
+        : '';
+      const noteBadge = meta.noteCount > 0
+        ? `<span class="lesson-card-chip chip-note">📝 ${meta.noteCount} ghi chú</span>`
+        : '';
+
       return `
-        <article class="card">
+        <article class="card lesson-catalog-card">
           <div class="row-between mb-2">
             <span class="badge badge-primary">Bài ${l.id}</span>
             ${statusBadge(st)}
           </div>
           <h3 class="card-title mb-2">${escapeHtml(l.title.replace(/^Bài\s+\d+:\s*/i, ''))}</h3>
-          <p class="text-sm text-muted mb-2">${escapeHtml(l.summary || '')}</p>
+          <p class="text-sm text-muted mb-3">${escapeHtml(l.summary || '')}</p>
           <div class="lesson-card-meta">
-            <span>📑 ${secCount} mục</span>
-            <span>⏱ ~${mins} phút đọc</span>
-            ${noted ? '<span>📝 Có ghi chú</span>' : ''}
+            <span class="lesson-card-chip">⏱ ~${meta.readMins} phút</span>
+            <span class="lesson-card-chip">✓ ${meta.doneSec}/${meta.totalSec} mục</span>
+            ${noteBadge}
+            ${bmLink}
           </div>
-          <div class="row-between">
+          <div class="progress-track lesson-card-progress mb-3">
+            <div class="progress-fill" data-pct="${secPct}"></div>
+          </div>
+          <div class="row-between mt-auto">
             <a class="btn btn-primary btn-sm" href="lesson.html?id=${l.id}">Vào học →</a>
             <a class="btn btn-ghost btn-sm" href="game.html?lesson=${l.id}">🎲 Luyện tập</a>
           </div>
@@ -171,12 +198,12 @@ function renderList() {
   if (matchedTotal === 0) {
     renderEmpty(root, {
       title: 'Không tìm thấy bài giảng phù hợp',
-      message: 'Hãy thử từ khóa khác hoặc đặt lại bộ lọc chương và trạng thái.',
+      message: 'Hãy thử từ khóa khác hoặc đặt lại bộ lọc chương / trạng thái.',
       actionText: 'Xóa bộ lọc',
       onAction: () => {
+        activeChapterId = 'all';
         searchInput.value = '';
         statusSelect.value = 'all';
-        activeChapterId = 'all';
         renderChapterTabs();
         renderList();
       }
@@ -185,6 +212,9 @@ function renderList() {
   }
 
   root.innerHTML = htmlParts.join('');
+  root.querySelectorAll('.lesson-card-progress .progress-fill').forEach((el) => {
+    el.style.width = `${el.dataset.pct || 0}%`;
+  });
 }
 
 async function init() {
@@ -193,11 +223,12 @@ async function init() {
     const [ls, chs, prog] = await Promise.all([
       api.list('lessons'),
       api.list('chapters'),
-      api.list('progress', { filter: { userId: session.id } })
+      api.list('progress', { filter: { userId } })
     ]);
     lessons = ls;
     chapters = chs;
     progressMap = new Map(prog.map((p) => [Number(p.lessonId), p]));
+    renderBanner();
     renderChapterTabs();
     renderList();
   } catch (err) {
