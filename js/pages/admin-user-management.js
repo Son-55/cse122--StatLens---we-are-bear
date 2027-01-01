@@ -1,6 +1,7 @@
 // Quản lý người dùng của Admin (chặn tự vô hiệu hóa chính mình)
 import { api } from '../api.js';
-import { getSession, ROLE_LABELS } from '../auth.js';
+import { getSession, saveSession, ROLE_LABELS } from '../auth.js';
+import { refreshLayout } from '../main.js';
 import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, toast } from '../ui.js';
 
 const root = document.getElementById('um-root');
@@ -15,10 +16,13 @@ let users = [];
 function openModal(u = null) {
   clearFormErrors(form);
   form.reset();
+  const isSelf = Boolean(u && Number(u.id) === Number(session.id));
   form.editingId.value = u ? u.id : '';
   form.name.value = u?.name || '';
   form.email.value = u?.email || '';
   form.role.value = u?.role || 'student';
+  form.role.disabled = isSelf;
+  form.role.title = isSelf ? 'Không thể tự thay đổi vai trò của chính mình' : '';
   form.className.value = u?.className || '65CNTT1';
   document.getElementById('um-modal-title').textContent = u ? `Sửa tài khoản: ${u.name}` : 'Thêm tài khoản mới';
   modal.classList.remove('hidden');
@@ -92,16 +96,32 @@ form.addEventListener('submit', async (e) => {
   clearFormErrors(form);
   const name = form.name.value.trim();
   const email = form.email.value.trim().toLowerCase();
+  const password = form.password.value;
   let ok = true;
   if (name.length < 2) { setFieldError(form.name, 'Họ tên tối thiểu 2 ký tự.'); ok = false; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setFieldError(form.email, 'Email không hợp lệ.'); ok = false; }
+  if (password && password.length < 6) { setFieldError(form.password, 'Mật khẩu phải từ 6 ký tự trở lên.'); ok = false; }
   if (!ok) return;
 
   const editingId = form.editingId.value;
   if (editingId) {
-    const patch = { name, email, role: form.role.value, className: form.className.value.trim() };
-    if (form.password.value.length >= 6) patch.password = form.password.value;
-    await api.update('users', editingId, patch);
+    if (users.some((u) => u.email.toLowerCase() === email && String(u.id) !== String(editingId))) {
+      setFieldError(form.email, 'Email đã tồn tại ở tài khoản khác.');
+      return;
+    }
+    const isSelf = Number(editingId) === Number(session.id);
+    const patch = {
+      name,
+      email,
+      role: isSelf ? session.role : form.role.value,
+      className: form.className.value.trim()
+    };
+    if (password.length >= 6) patch.password = password;
+    const updated = await api.update('users', editingId, patch);
+    if (isSelf) {
+      saveSession(updated);
+      refreshLayout();
+    }
     toast('Đã cập nhật tài khoản!', 'success');
   } else {
     if (users.some((u) => u.email.toLowerCase() === email)) {
@@ -111,7 +131,7 @@ form.addEventListener('submit', async (e) => {
     await api.create('users', {
       name,
       email,
-      password: form.password.value || '123456',
+      password: password || '123456',
       role: form.role.value,
       className: form.className.value.trim() || '65CNTT1',
       studentCode: `U${String(Date.now()).slice(-5)}`,

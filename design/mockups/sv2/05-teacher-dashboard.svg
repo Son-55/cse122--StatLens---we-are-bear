@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 05. Tổng quan Giảng viên (pages/teacher/dashboard.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="300" y="91" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f8b8d">Tổng quan GV</text>
+  <text x="430" y="91" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Chấm bài · Phân tích lớp · Học liệu ▾</text>
+
+  <!-- Teacher Workspace Sub-nav -->
+  <rect x="20" y="115" width="1440" height="44" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="60" y="142" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Teacher Workspace &gt; </text>
+  <text x="188" y="142" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Tổng quan</text>
+  <rect x="780" y="123" width="90" height="28" rx="14" fill="#0f8b8d"/>
+  <text x="795" y="141" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Tổng quan</text>
+  <text x="890" y="141" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Sửa bài · Từ điển · Câu hỏi · Bộ DL · Bài tập · Chấm bài · Phân tích</text>
+
+  <!-- Page Title -->
+  <text x="60" y="204" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">Tổng quan Giảng viên</text>
+  <rect x="1110" y="178" width="150" height="36" rx="8" fill="#0f8b8d"/>
+  <text x="1130" y="201" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Chấm bài chờ duyệt</text>
+  <rect x="1274" y="178" width="146" height="36" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1294" y="201" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Ngân hàng câu hỏi</text>
+
+  <!-- 4 KPI Cards -->
+  <rect x="60" y="232" width="322" height="118" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="82" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">SINH VIÊN ĐANG HỌC</text>
+  <text x="82" y="304" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#3f3f46">14</text>
+  <text x="82" y="332" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Lớp 65CNTT1 &amp; 65CNTT2</text>
+
+  <rect x="406" y="232" width="322" height="118" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="428" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">BÀI GIẢNG / CÂU HỎI</text>
+  <text x="428" y="304" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#3f3f46">14 / 68</text>
+  <text x="428" y="332" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">2 chế độ + Smart Wiki</text>
+
+  <rect x="752" y="232" width="322" height="118" rx="10" fill="#fafafa" stroke="#0f8b8d"/>
+  <text x="774" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">BÀI NỘP CHỜ CHẤM</text>
+  <text x="774" y="304" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#0f8b8d">3</text>
+  <text x="774" y="332" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Chấm ngay →</text>
+
+  <rect x="1098" y="232" width="322" height="118" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1120" y="262" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">TỔNG LƯỢT MINI GAME</text>
+  <text x="1120" y="304" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#3f3f46">28</text>
+  <text x="1120" y="332" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Phân tích lớp →</text>
+
+  <!-- Bento Row 2 -->
+  <rect x="60" y="374" width="760" height="360" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="84" y="408" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Bài nộp kiểm định chờ chấm (pending)</text>
+  <text x="720" y="408" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Xem tất cả →</text>
+  <rect x="84" y="426" width="712" height="34" fill="#f4f4f5"/>
+  <text x="100" y="448" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Sinh viên</text>
+  <text x="310" y="448" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Bài #</text>
+  <text x="410" y="448" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Thống kê</text>
+  <text x="530" y="448" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Tự chấm</text>
+  <text x="660" y="448" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Thời gian</text>
+  <line x1="84" y1="504" x2="796" y2="504" stroke="#e4e4e7"/>
+  <text x="100" y="490" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Nguyễn Văn A (SV1)</text>
+  <text x="310" y="490" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">#1</text>
+  <text x="410" y="490" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">2.50</text>
+  <text x="530" y="490" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">8/10</text>
+  <text x="660" y="490" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">29/12 08:15</text>
+
+  <!-- Right: At-risk Students -->
+  <rect x="844" y="374" width="576" height="360" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="868" y="408" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Cảnh báo sinh viên cần hỗ trợ</text>
+  <rect x="868" y="432" width="528" height="68" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="886" y="458" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Trần Minh B · 65CNTT1</text>
+  <text x="886" y="482" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Mới hoàn thành 1/14 bài · Chưa nộp bài kiểm định</text>
+  <rect x="868" y="514" width="528" height="68" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="886" y="540" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Lê Thu C · 65CNTT2</text>
+  <text x="886" y="564" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Điểm tự chấm kiểm định TB: 4.0/10</text>
+
+  <!-- Quick Authoring Shortcuts -->
+  <rect x="60" y="758" width="1360" height="260" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="84" y="794" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Lối tắt biên soạn học liệu (5 công cụ)</text>
+  <rect x="84" y="820" width="248" height="164" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="104" y="862" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Biên tập Bài giảng</text>
+  <text x="104" y="892" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Sửa 2 chế độ &amp; Liên hệ</text>
+  <rect x="350" y="820" width="248" height="164" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="370" y="862" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Từ điển Smart Wiki</text>
+  <text x="370" y="892" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Quản lý 40+ thuật ngữ</text>
+  <rect x="616" y="820" width="248" height="164" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="636" y="862" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Ngân hàng câu hỏi</text>
+  <text x="636" y="892" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Chạy thử 10.000 lần</text>
+  <rect x="882" y="820" width="248" height="164" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="902" y="862" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Bộ dữ liệu mẫu</text>
+  <text x="902" y="892" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">CSV + Histogram preview</text>
+  <rect x="1148" y="820" width="248" height="164" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1168" y="862" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Bài tập kiểm định</text>
+  <text x="1168" y="892" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">6 dạng tự sinh 5 bước</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="140" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Tổng quan Giảng viên</text>
+  <rect x="1520" y="158" width="160" height="80" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="182" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">SV hoạt động</text>
+  <text x="1536" y="216" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">14</text>
+  <rect x="1695" y="158" width="160" height="80" rx="8" fill="#fafafa" stroke="#0f8b8d"/>
+  <text x="1711" y="182" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Chờ chấm</text>
+  <text x="1711" y="216" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f8b8d">3</text>
+
+  <rect x="1520" y="254" width="335" height="230" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="282" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Bài nộp chờ chấm</text>
+  <text x="1536" y="316" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">SV1 · Bài #1 · Tự chấm 8/10</text>
+  <text x="1536" y="346" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">SV2 · Bài #5 · Tự chấm 6/10</text>
+
+  <rect x="1520" y="502" width="335" height="190" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="530" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Cảnh báo SV cần hỗ trợ</text>
+  <text x="1536" y="564" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Trần Minh B · 1/14 bài</text>
+
+  <rect x="1520" y="710" width="335" height="220" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="738" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">Lối tắt biên soạn</text>
+  <rect x="1536" y="756" width="303" height="36" rx="6" fill="#f4f4f5"/>
+  <text x="1552" y="779" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Biên tập Bài giảng 2 chế độ</text>
+  <rect x="1536" y="802" width="303" height="36" rx="6" fill="#f4f4f5"/>
+  <text x="1552" y="825" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Ngân hàng câu hỏi &amp; Từ điển</text>
+</svg>

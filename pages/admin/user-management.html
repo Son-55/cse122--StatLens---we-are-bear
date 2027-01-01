@@ -70,7 +70,8 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="um-pass">Mật khẩu (bỏ trống khi sửa để giữ nguyên)</label>
-          <input class="form-input" id="um-pass" name="password" type="password" placeholder="Mặc định 123456">
+          <input class="form-input" id="um-pass" name="password" type="password" placeholder="Mặc định 123456" aria-describedby="err-um-pass">
+          <span class="field-error" id="err-um-pass"></span>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="um-cancel">Hủy</button>

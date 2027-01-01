@@ -99,6 +99,7 @@ function renderExplorer() {
   });
 
   const updateChartOnly = () => {
+    if (!Number.isFinite(rangeA) || !Number.isFinite(rangeB)) return;
     const res = renderDistributionSvg({ type: currentDist.code, params: paramsState, a: rangeA, b: rangeB });
     lastProb = res.probability;
     root.querySelector('#dist-svg-wrap').innerHTML = res.svg;
@@ -115,11 +116,19 @@ function renderExplorer() {
   });
 
   root.querySelector('#range-a').addEventListener('input', (e) => {
-    rangeA = Number(e.target.value);
+    const raw = e.target.value.trim();
+    if (raw === '') return;
+    const val = Number(raw);
+    if (!Number.isFinite(val)) return;
+    rangeA = val;
     updateChartOnly();
   });
   root.querySelector('#range-b').addEventListener('input', (e) => {
-    rangeB = Number(e.target.value);
+    const raw = e.target.value.trim();
+    if (raw === '') return;
+    const val = Number(raw);
+    if (!Number.isFinite(val)) return;
+    rangeB = val;
     updateChartOnly();
   });
 }

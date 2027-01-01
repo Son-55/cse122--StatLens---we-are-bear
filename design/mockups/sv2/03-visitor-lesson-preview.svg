@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 03. Đọc thử Bài 1 chế độ Khách (pages/visitor/lesson-preview.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="280" y="91" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Trang chủ</text>
+  <text x="370" y="91" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f8b8d">Đọc thử Bài 1</text>
+  <text x="485" y="91" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Biểu đồ mẫu · Chơi thử · Góp ý</text>
+  <rect x="1310" y="71" width="110" height="30" rx="6" fill="#0f8b8d"/>
+  <text x="1332" y="91" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Đăng nhập</text>
+
+  <!-- Guest Notice Banner -->
+  <rect x="60" y="132" width="1360" height="48" rx="8" fill="#f4f4f5" stroke="#0f8b8d"/>
+  <text x="80" y="161" font-family="system-ui, sans-serif" font-size="13" fill="#3f3f46">Bạn đang đọc thử Bài 1 ở chế độ Khách. Đăng nhập tài khoản Sinh viên để mở khóa đủ 14 bài và lưu tiến độ!</text>
+  <rect x="1282" y="141" width="122" height="30" rx="6" fill="#0f8b8d"/>
+  <text x="1298" y="160" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Đăng nhập ngay</text>
+
+  <!-- Page Header -->
+  <text x="60" y="218" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">Bài 1: Biến cố và Xác suất</text>
+  <rect x="1210" y="194" width="210" height="36" rx="8" fill="#f4f4f5" stroke="#d4d4d8"/>
+  <text x="1230" y="217" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Chơi thử Mini Game (5 câu)</text>
+
+  <!-- Toolbar -->
+  <rect x="60" y="246" width="1360" height="50" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="76" y="255" width="110" height="32" rx="6" fill="#0f8b8d"/>
+  <text x="95" y="276" font-family="system-ui, sans-serif" font-size="13" fill="#ffffff">Học thuật</text>
+  <rect x="192" y="255" width="110" height="32" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="210" y="276" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Đời thường</text>
+  <rect x="316" y="255" width="76" height="32" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="330" y="276" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">A- | A+</text>
+  <rect x="1120" y="255" width="200" height="32" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1136" y="276" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Mở tất cả liên hệ đời thường</text>
+  <rect x="1330" y="255" width="74" height="32" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1348" y="276" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">In bài</text>
+
+  <!-- 3 Columns -->
+  <rect x="60" y="314" width="240" height="440" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="80" y="344" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#71717a">MỤC LỤC BÀI 1</text>
+  <rect x="74" y="360" width="212" height="32" rx="6" fill="#e4e4e7"/>
+  <text x="86" y="381" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f8b8d">1.1. Phép thử &amp; KGM</text>
+  <text x="86" y="416" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">1.2. Biến cố &amp; Quan hệ</text>
+  <text x="86" y="450" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">1.3. Định nghĩa xác suất</text>
+
+  <rect x="320" y="314" width="760" height="710" rx="12" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="352" y="356" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#3f3f46">1.1. Phép thử ngẫu nhiên và Không gian mẫu</text>
+  <rect x="352" y="378" width="696" height="210" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="352" y="378" width="5" height="210" fill="#0f8b8d"/>
+  <text x="372" y="406" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">Định nghĩa Không gian mẫu Ω</text>
+  <text x="372" y="434" font-family="system-ui, sans-serif" font-size="13" fill="#71717a">Tập hợp mọi kết quả có thể xảy ra của phép thử...</text>
+  <rect x="372" y="468" width="656" height="96" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="386" y="494" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">▼ 💡 Liên hệ đời thường</text>
+  <text x="386" y="524" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Ví dụ tung xúc xắc, đăng nhập thành công/thất bại...</text>
+
+  <!-- Right Side Panel -->
+  <rect x="1100" y="314" width="320" height="240" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1120" y="344" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">🔖 THUẬT NGỮ WIKI TRONG BÀI</text>
+  <rect x="1120" y="366" width="136" height="28" rx="14" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1134" y="385" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Không gian mẫu</text>
+  <rect x="1264" y="366" width="90" height="28" rx="14" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1282" y="385" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Biến cố</text>
+  <rect x="1120" y="406" width="150" height="28" rx="14" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1134" y="425" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Xác suất cổ điển</text>
+
+  <rect x="1100" y="574" width="320" height="180" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1120" y="604" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">📝 SỔ TAY GHI CHÚ CÁ NHÂN</text>
+  <text x="1120" y="636" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Đăng nhập Sinh viên để lưu ghi chú</text>
+  <text x="1120" y="656" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">riêng theo từng mục &amp; theo dõi 14 bài.</text>
+  <rect x="1120" y="686" width="190" height="36" rx="8" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1144" y="709" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Đăng nhập Sinh viên →</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL StatLens Learn</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <rect x="1520" y="124" width="335" height="84" rx="8" fill="#f4f4f5" stroke="#0f8b8d"/>
+  <text x="1534" y="148" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">Đọc thử Bài 1 (Khách) — Đăng nhập để mở 14 bài</text>
+  <rect x="1534" y="162" width="307" height="32" rx="6" fill="#0f8b8d"/>
+  <text x="1635" y="182" font-family="system-ui, sans-serif" font-size="12" fill="#ffffff">Đăng nhập ngay</text>
+
+  <text x="1520" y="240" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Bài 1: Biến cố &amp; Xác suất</text>
+  <rect x="1520" y="256" width="335" height="76" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <rect x="1532" y="266" width="106" height="26" rx="6" fill="#0f8b8d"/>
+  <text x="1552" y="284" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Học thuật</text>
+  <rect x="1644" y="266" width="106" height="26" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1664" y="284" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Đời thường</text>
+  <rect x="1532" y="298" width="110" height="26" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1550" y="315" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">📑 Mục lục</text>
+
+  <rect x="1520" y="348" width="335" height="340" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1536" y="378" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">1.1. Phép thử &amp; KGM</text>
+  <rect x="1536" y="396" width="303" height="140" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1550" y="424" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Định nghĩa + Smart Wiki + Liên hệ</text>
+
+  <rect x="1520" y="706" width="335" height="120" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="734" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">🔖 Thuật ngữ Wiki Bài 1</text>
+  <rect x="1536" y="752" width="130" height="26" rx="13" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1552" y="769" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Không gian mẫu</text>
+
+  <rect x="1520" y="842" width="335" height="110" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="870" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">📝 Sổ tay ghi chú cá nhân</text>
+  <rect x="1536" y="892" width="303" height="36" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1615" y="914" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Đăng nhập Sinh viên →</text>
+</svg>
