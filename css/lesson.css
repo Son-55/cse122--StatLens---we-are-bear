@@ -296,3 +296,867 @@
     padding: var(--space-4);
   }
 }
+
+/* ==========================================================================
+   Mở rộng Không gian học tập Bài giảng 3 cột, Song song, SVG, Quiz & Danh mục
+   ========================================================================== */
+
+.lesson-page-container {
+  max-width: 1440px;
+}
+
+.lesson-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.btn-ready-pulse {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background: var(--color-success-soft);
+  font-weight: 700;
+}
+
+/* Toolbar mở rộng */
+.lesson-toolbar-left,
+.lesson-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobile-toc-trigger,
+.mobile-toc-close {
+  display: none;
+}
+
+.font-scale-group {
+  display: inline-flex;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  overflow: hidden;
+}
+
+.scale-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 9px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.scale-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn.active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+/* Bố cục 3 cột thích ứng */
+.lesson-shell-3col {
+  grid-template-columns: 240px minmax(0, 1fr) 300px;
+}
+
+.lesson-shell-3col.tools-collapsed {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.lesson-shell-3col.tools-collapsed .lesson-tools {
+  display: none;
+}
+
+.lesson-shell-3col.is-focus {
+  grid-template-columns: minmax(0, 900px);
+  justify-content: center;
+}
+
+.lesson-shell-3col.is-focus .lesson-toc,
+.lesson-shell-3col.is-focus .lesson-tools {
+  display: none;
+}
+
+.lesson-center {
+  min-width: 0;
+}
+
+/* Cỡ chữ đọc bài */
+.lesson-article[data-font-scale='sm'] {
+  font-size: 0.92rem;
+}
+
+.lesson-article[data-font-scale='md'] {
+  font-size: 1rem;
+}
+
+.lesson-article[data-font-scale='lg'] {
+  font-size: 1.12rem;
+}
+
+/* TOC cải tiến */
+.lesson-toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.lesson-toc-header .lesson-toc-title {
+  margin: 0;
+}
+
+.toc-mini-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.toc-mini-progress .progress-track {
+  flex: 1;
+  height: 6px;
+}
+
+.toc-link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.toc-link.is-read .toc-label {
+  color: var(--text-primary);
+}
+
+.toc-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+}
+
+.toc-icon-read {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.toc-shortcuts-hint {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-color);
+  line-height: 1.5;
+}
+
+.toc-shortcuts-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-surface-alt);
+}
+
+.toc-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 36, 0.45);
+  z-index: calc(var(--z-drawer) - 1);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.toc-backdrop.open {
+  opacity: 1;
+}
+
+/* Header từng section + nút Bookmark & Đã hiểu */
+.lesson-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.lesson-section-head h2 {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.section-meta-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.section-action-btn {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.section-action-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.section-action-btn.active-bookmark {
+  background: var(--accent-game-soft);
+  border-color: var(--accent-game);
+  color: var(--text-primary);
+}
+
+.section-action-btn.active-read {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+/* Chế độ So sánh Song song (Học thuật | Đời thường) */
+.split-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.split-col {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  background: var(--bg-page);
+  min-width: 0;
+}
+
+.split-col-formal {
+  border-top: 3px solid var(--accent-primary);
+}
+
+.split-col-everyday {
+  border-top: 3px solid var(--accent-game);
+}
+
+.split-col-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* Highlight khi nhảy từ Wiki / Công thức / Bookmark */
+.anchor-highlight {
+  outline: 2px solid var(--accent-game);
+  outline-offset: 6px;
+  border-radius: var(--radius-md);
+  transition: outline-color 0.4s ease;
+}
+
+/* Khối trực quan hóa SVG tương tác (14 bài) */
+.lesson-visual-card {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.visual-card-title {
+  margin: var(--space-2) 0 4px;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+.visual-card-subtitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.visual-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+.visual-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 240px;
+}
+
+.visual-controls {
+  margin-top: var(--space-3);
+}
+
+.visual-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.visual-chip {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.visual-chip.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.visual-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+
+.visual-sliders-4 {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.visual-control-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.visual-control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visual-range {
+  width: 100%;
+  accent-color: var(--accent-primary);
+}
+
+.visual-readout {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-soft);
+  border: 1px solid var(--border-color);
+}
+
+.visual-formula {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.visual-accent {
+  color: var(--accent-primary);
+}
+
+.text-success {
+  color: var(--color-success);
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
+
+/* Inline Quick-Check cuối mỗi mục */
+.section-quiz-card {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-game);
+}
+
+.sq-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.sq-stem {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.sq-stem p:last-child {
+  margin-bottom: 0;
+}
+
+.sq-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.sq-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.sq-option:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.sq-option.is-correct {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.sq-option.is-wrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.sq-opt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-surface-alt);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sq-opt-text p {
+  margin: 0;
+}
+
+.sq-feedback {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.sq-feedback.is-correct {
+  border-left: 3px solid var(--color-success);
+}
+
+.sq-feedback.is-wrong {
+  border-left: 3px solid var(--color-danger);
+}
+
+.sq-solution p:last-child,
+.sq-reallife p:last-child {
+  margin-bottom: 0;
+}
+
+.sq-reallife {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* Panel công cụ bên phải (Cột 3) */
+.lesson-tools {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  max-height: calc(100vh - var(--header-height) - 36px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tools-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+
+.tools-tab {
+  border: none;
+  background: transparent;
+  padding: 10px 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tools-tab.active {
+  color: var(--accent-primary);
+  background: var(--bg-surface);
+  border-bottom-color: var(--accent-primary);
+}
+
+.tools-panel {
+  padding: var(--space-4);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.note-section-name {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.note-editor {
+  width: 100%;
+  resize: vertical;
+  min-height: 130px;
+  font-size: var(--text-sm);
+}
+
+.tools-subhead {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.bookmark-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bookmark-item {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-game-soft);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bookmark-item:hover {
+  filter: brightness(0.96);
+  text-decoration: none;
+}
+
+.wiki-index-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wiki-index-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.wiki-index-chip:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.wiki-index-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.formula-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.formula-index-item {
+  text-align: left;
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  overflow-x: auto;
+}
+
+.formula-index-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.formula-sec-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.formula-latex .katex-display {
+  margin: 0.2rem 0;
+  font-size: 0.85em;
+}
+
+/* ==========================================================================
+   Trang danh mục 14 bài (lessons.html): Banner Học tiếp & Tab 4 chương
+   ========================================================================== */
+.lessons-roadmap-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  border-left: 4px solid var(--accent-primary);
+}
+
+.roadmap-title {
+  margin: var(--space-2) 0 4px;
+  font-size: var(--text-xl);
+}
+
+.roadmap-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.roadmap-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.roadmap-stat {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  text-align: center;
+}
+
+.roadmap-stat strong {
+  display: block;
+  font-size: var(--text-lg);
+  color: var(--accent-primary);
+}
+
+.roadmap-stat span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.chapter-tab {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chapter-tab.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.lesson-catalog-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.lesson-card-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.lesson-card-chip.chip-note {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.lesson-card-chip.chip-bm {
+  background: var(--accent-game-soft);
+  color: var(--text-primary);
+}
+
+.lesson-card-progress {
+  height: 5px;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   Responsive Mobile & Tablet (< 1024px)
+   - TOC trái thu thành Drawer trượt
+   - Panel công cụ phải xếp gọn xuống dưới nội dung bài giảng
+   - Chế độ Song song tự xếp dọc
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .lesson-shell-3col {
+    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 1023px) {
+  .mobile-toc-trigger,
+  .mobile-toc-close {
+    display: inline-flex;
+  }
+
+  .lesson-shell-3col,
+  .lesson-shell-3col.tools-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-toc {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    max-height: 100vh;
+    z-index: var(--z-drawer);
+    border-radius: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .lesson-toc.open {
+    transform: translateX(0);
+  }
+
+  .lesson-tools {
+    position: static;
+    max-height: none;
+    margin-top: var(--space-4);
+  }
+
+  .split-compare-grid,
+  .sq-options,
+  .lessons-roadmap-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Chế độ In / Xuất PDF (@media print) — chỉ in nội dung bài giảng sạch đẹp
+   ========================================================================== */
+@media print {
+  #site-header,
+  #site-footer,
+  .reading-progress-bar,
+  .toc-backdrop,
+  .lesson-toolbar,
+  .lesson-toc,
+  .lesson-tools,
+  .lesson-footer-nav,
+  .section-meta-actions,
+  .section-quiz-card,
+  .visual-controls,
+  .page-actions {
+    display: none !important;
+  }
+
+  .lesson-shell-3col,
+  .lesson-shell-3col.tools-collapsed,
+  .lesson-shell-3col.is-focus {
+    display: block !important;
+  }
+
+  .lesson-article {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .lesson-visual-card,
+  .lesson-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
