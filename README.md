@@ -23,6 +23,15 @@ Tech stack: **HTML5 ngữ nghĩa + CSS3 thuần (Design Tokens Sáng/Tối) + Ja
    - **Cổng Giảng viên (Teacher Workspace):** Trung tâm tác vụ vận hành hằng ngày theo từng lớp (`pages/teacher/dashboard.html`), Báo cáo Phân tích năng lực lớp với bộ lọc đồng bộ, 6 KPI học thuật, nhận định hành vi Mô phỏng/Bayes & Xuất CSV (`pages/teacher/class-analysis.html`), và lọc lớp/bài tập/tham số URL trên bàn chấm bài (`pages/teacher/grading.html`).
    - Bộ công cụ cấu hình hệ thống và cân bằng Mini Game cho Quản trị viên (`pages/admin/*`).
 
+## Phân công thành viên (Nhóm we are bear — CSE122-67TTNT02)
+| STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách |
+| :-: | :--- | :---: | :--- | :--- |
+| 1 | **LE NAM SON** | `2551261078` | Nhóm trưởng (SV1) | Khách + Sinh viên cốt lõi (Smart Wiki, Từ điển, Mini Game UI & Công cụ ôn tập) |
+| 2 | **LE VAN THONG** | `2551261088` | Thành viên (SV2) | Hệ thống Bài giảng 2 chế độ + Giảng viên + Kiểm định & Dữ liệu kiểm chứng |
+| 3 | **TA DUC SOAT** | `2551261077` | Thành viên (SV3) | Quản trị viên + Hạ tầng hệ thống, Design System & Biểu đồ SVG |
+
+Chi tiết màn hình, module và video OBS xem tại [`docs/team-assignment.md`](docs/team-assignment.md).
+
 ## Cách chạy dự án trên máy cá nhân
 
 > **Lưu ý:** Vì dự án dùng ES Modules (`type="module"`) và `fetch('./db.json')`, cần chạy qua HTTP server (không mở trực tiếp bằng `file://`).
