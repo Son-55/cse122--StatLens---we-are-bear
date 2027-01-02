@@ -1,6 +1,6 @@
 // Quản lý CRUD thuật ngữ Smart Wiki của Giảng viên
 import { api } from '../api.js';
-import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, confirmDialog, toast } from '../ui.js';
+import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, confirmDialog, toast, bindModalAccessibility } from '../ui.js';
 
 const root = document.getElementById('gm-root');
 const searchIn = document.getElementById('gm-search');
@@ -9,6 +9,7 @@ const modal = document.getElementById('gm-modal');
 const form = document.getElementById('gm-form');
 
 let terms = [];
+const modalA11y = bindModalAccessibility(modal, closeModal);
 
 for (let i = 1; i <= 14; i++) {
   const o = document.createElement('option');
@@ -17,7 +18,7 @@ for (let i = 1; i <= 14; i++) {
   lessonSel.appendChild(o);
 }
 
-function openModal(item = null) {
+function openModal(item = null, triggerEl = null) {
   clearFormErrors(form);
   form.reset();
   form.editingId.value = item ? item.id : '';
@@ -34,11 +35,13 @@ function openModal(item = null) {
   document.getElementById('gm-modal-title').textContent = item ? `Sửa thuật ngữ: ${item.term}` : 'Thêm thuật ngữ Smart Wiki';
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
+  modalA11y.onOpen(triggerEl);
 }
 
 function closeModal() {
   modal.classList.add('hidden');
   modal.setAttribute('aria-hidden', 'true');
+  modalA11y.onClose();
 }
 
 function renderTable() {
@@ -78,7 +81,7 @@ function renderTable() {
   `;
 
   root.querySelectorAll('[data-edit]').forEach((b) => {
-    b.addEventListener('click', () => openModal(terms.find((t) => t.id === b.dataset.edit)));
+    b.addEventListener('click', () => openModal(terms.find((t) => t.id === b.dataset.edit), b));
   });
   root.querySelectorAll('[data-del]').forEach((b) => {
     b.addEventListener('click', async () => {
@@ -133,7 +136,7 @@ form.addEventListener('submit', async (e) => {
   load();
 });
 
-document.getElementById('btn-add-term').addEventListener('click', () => openModal(null));
+document.getElementById('btn-add-term').addEventListener('click', (e) => openModal(null, e.currentTarget));
 document.getElementById('gm-close').addEventListener('click', closeModal);
 document.getElementById('gm-cancel').addEventListener('click', closeModal);
 searchIn.addEventListener('input', renderTable);

@@ -1,7 +1,7 @@
 // Trang luyện tập Kiểm định giả thuyết 5 bước chấm ngay + nộp bài cho Giảng viên
 import { api } from '../api.js';
 import { getSession } from '../auth.js';
-import { TEST_TYPES, solveTest, buildStepQuestions, gradeStep } from '../modules/hypothesis-engine.js';
+import { TEST_TYPES, solveTest, buildStepQuestions, gradeStep, renderHypothesisSvg } from '../modules/hypothesis-engine.js';
 import { renderMarkdown } from '../modules/markdown.js';
 import { renderLoading, renderEmpty, renderError, escapeHtml, formatDateTime, toast } from '../ui.js';
 
@@ -194,12 +194,22 @@ function renderWorkspace() {
   const correctSteps = stepResults.filter((r) => r.correct).length;
   const autoScore = correctSteps * 2;
 
+  const distCaption = currentSol.statSymbol === 't'
+    ? `Student t (df = ${currentSol.df})`
+    : 'Chuẩn tắc Z ~ N(0, 1)';
+
   const summaryHtml = isAllDone
     ? `
       <section class="alert alert-info mt-4">
         <div class="row-between mb-2">
           <strong>🎯 Kết quả tự chấm 5 bước: ${correctSteps}/5 bước đúng</strong>
           <span class="badge badge-primary mono">Điểm tự chấm: ${autoScore}/10</span>
+        </div>
+        <div class="ht-chart-wrap">
+          ${renderHypothesisSvg(currentSol, { tail: currentEx.tail, alpha: currentEx.alpha })}
+          <p class="ht-chart-caption">
+            Phân phối ${distCaption} · Mức ý nghĩa α = ${currentEx.alpha} · Miền bác bỏ: $${currentSol.regionLatex}$ · p-value ≈ ${currentSol.pValue.toFixed(4)}
+          </p>
         </div>
         <div class="row mt-2">
           <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-machine">${showMachineSolution ? 'Ẩn lời giải máy' : '🔍 Xem lời giải đầy đủ bằng máy'}</button>

@@ -3,7 +3,7 @@ import { api } from '../api.js';
 import { getSession } from '../auth.js';
 import { parseNumbers, describe, confidenceInterval } from '../modules/calculator.js';
 import { renderBarChartSvg } from '../modules/charts.js';
-import { renderEmpty, escapeHtml, formatDateTime, clearFormErrors, setFieldError, toast } from '../ui.js';
+import { renderLoading, renderEmpty, renderError, escapeHtml, formatDateTime, clearFormErrors, setFieldError, toast } from '../ui.js';
 
 const form = document.getElementById('calc-form');
 const presetSelect = document.getElementById('dataset-preset');
@@ -85,37 +85,46 @@ function runCalculation() {
 }
 
 async function loadHistory() {
-  const list = await api.list('calculations', { filter: { userId: session.id }, sort: '-createdAt' });
-  const statCalcs = list.filter((c) => c.type !== 'distribution');
-  if (statCalcs.length === 0) {
-    renderEmpty(historyEl, { title: 'Chưa có lịch sử tính toán', message: 'Hãy nhập số liệu và bấm "Lưu lịch sử".' });
-    return;
-  }
-  historyEl.innerHTML = `
-    <div class="table-wrap"><table class="data-table">
-      <thead><tr><th>Tên bài tính</th><th>Cỡ mẫu</th><th>x̄</th><th>s</th><th>Khoảng tin cậy</th><th>Thời gian</th><th></th></tr></thead>
-      <tbody>
-        ${statCalcs.map((c) => `
-          <tr>
-            <td><strong>${escapeHtml(c.datasetName || 'Tính toán')}</strong></td>
-            <td class="mono">${(c.values || []).length}</td>
-            <td class="mono">${c.mean}</td>
-            <td class="mono">${c.std}</td>
-            <td class="mono">${c.ciLower !== undefined ? `(${c.ciLower}; ${c.ciUpper})` : `${(c.ciLevel || 0.95) * 100}%`}</td>
-            <td class="text-xs">${formatDateTime(c.createdAt)}</td>
-            <td><button type="button" class="btn btn-ghost btn-sm" data-del-h="${c.id}">Xóa</button></td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table></div>
-  `;
-  historyEl.querySelectorAll('[data-del-h]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      await api.remove('calculations', btn.dataset.delH);
-      toast('Đã xóa bản ghi tính toán.', 'info');
-      loadHistory();
+  renderLoading(historyEl, 3);
+  try {
+    const list = await api.list('calculations', { filter: { userId: session.id }, sort: '-createdAt' });
+    const statCalcs = list.filter((c) => c.type !== 'distribution');
+    if (statCalcs.length === 0) {
+      renderEmpty(historyEl, { title: 'Chưa có lịch sử tính toán', message: 'Hãy nhập số liệu và bấm "Lưu lịch sử".' });
+      return;
+    }
+    historyEl.innerHTML = `
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Tên bài tính</th><th>Cỡ mẫu</th><th>x̄</th><th>s</th><th>Khoảng tin cậy</th><th>Thời gian</th><th></th></tr></thead>
+        <tbody>
+          ${statCalcs.map((c) => `
+            <tr>
+              <td><strong>${escapeHtml(c.datasetName || 'Tính toán')}</strong></td>
+              <td class="mono">${(c.values || []).length}</td>
+              <td class="mono">${c.mean}</td>
+              <td class="mono">${c.std}</td>
+              <td class="mono">${c.ciLower !== undefined ? `(${c.ciLower}; ${c.ciUpper})` : `${(c.ciLevel || 0.95) * 100}%`}</td>
+              <td class="text-xs">${formatDateTime(c.createdAt)}</td>
+              <td><button type="button" class="btn btn-ghost btn-sm" data-del-h="${c.id}">Xóa</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table></div>
+    `;
+    historyEl.querySelectorAll('[data-del-h]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await api.remove('calculations', btn.dataset.delH);
+          toast('Đã xóa bản ghi tính toán.', 'info');
+          loadHistory();
+        } catch (err) {
+          toast(err.message || 'Không thể xóa bản ghi tính toán.', 'error');
+        }
+      });
     });
-  });
+  } catch (err) {
+    renderError(historyEl, { message: err.message, onRetry: loadHistory });
+  }
 }
 
 form.addEventListener('submit', (e) => {
@@ -134,23 +143,31 @@ presetSelect.addEventListener('change', () => {
 saveBtn.addEventListener('click', async () => {
   const res = lastResult || runCalculation();
   if (!res) return;
-  await api.create('calculations', {
-    userId: session.id,
-    type: 'stats',
-    ...res,
-    createdAt: new Date().toISOString()
-  });
-  toast('Đã lưu kết quả vào lịch sử!', 'success');
-  loadHistory();
+  try {
+    await api.create('calculations', {
+      userId: session.id,
+      type: 'stats',
+      ...res,
+      createdAt: new Date().toISOString()
+    });
+    toast('Đã lưu kết quả vào lịch sử!', 'success');
+    loadHistory();
+  } catch (err) {
+    toast(err.message || 'Không thể lưu lịch sử tính toán.', 'error');
+  }
 });
 
 async function init() {
-  datasets = (await api.list('datasets')).filter((d) => d.status !== 'archived');
-  for (const ds of datasets) {
-    const opt = document.createElement('option');
-    opt.value = String(ds.id);
-    opt.textContent = `${ds.name} (n=${ds.values.length})`;
-    presetSelect.appendChild(opt);
+  try {
+    datasets = (await api.list('datasets')).filter((d) => d.status !== 'archived');
+    for (const ds of datasets) {
+      const opt = document.createElement('option');
+      opt.value = String(ds.id);
+      opt.textContent = `${ds.name} (n=${ds.values.length})`;
+      presetSelect.appendChild(opt);
+    }
+  } catch {
+    toast('Không tải được danh sách bộ dữ liệu mẫu. Bạn vẫn có thể nhập số liệu thủ công.', 'warning');
   }
   for (let i = 0; i < 20; i++) {
     if (typeof window.renderMathInElement === 'function') break;

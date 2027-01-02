@@ -1,6 +1,6 @@
 // Quản lý CRUD Bài tập kiểm định 6 dạng + tự sinh tham số & xem trước lời giải bằng hypothesis-engine.js
 import { api } from '../api.js';
-import { TEST_TYPES, solveTest } from '../modules/hypothesis-engine.js';
+import { TEST_TYPES, solveTest, renderHypothesisSvg } from '../modules/hypothesis-engine.js';
 import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, toast } from '../ui.js';
 
 const form = document.getElementById('ex-form');
@@ -167,6 +167,7 @@ document.getElementById('btn-ex-preview').addEventListener('click', () => {
       <span class="mono">p-value = ${sol.pValue.toFixed(4)}</span> ·
       Miền bác bỏ: <span class="mono">${escapeHtml(sol.regionLatex)}</span> ·
       <strong>${sol.reject ? 'Bác bỏ H₀' : 'Chưa đủ cơ sở bác bỏ H₀'}</strong>
+      <div class="ht-chart-wrap">${renderHypothesisSvg(sol, { tail: draft.tail, alpha: draft.alpha })}</div>
     `;
   } catch (err) {
     toast(err.message, 'error');

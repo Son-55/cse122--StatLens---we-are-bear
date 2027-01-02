@@ -27,7 +27,7 @@ async function init() {
     const progressPct = Math.round((completedCount / totalLessons) * 100);
 
     // Lọc danh sách bài tập đang mở do giảng viên giao
-    const activeExercises = exercises.filter((e) => e.active !== false);
+    const activeExercises = exercises.filter((e) => e.status !== 'disabled');
     const exMap = new Map(exercises.map((e) => [Number(e.id), e.title]));
 
     // Ghi nhận trạng thái bài nộp mới nhất theo từng exerciseId

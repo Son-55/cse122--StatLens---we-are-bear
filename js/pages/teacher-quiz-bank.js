@@ -2,7 +2,7 @@
 import { api } from '../api.js';
 import { mulberry32 } from '../games/rng.js';
 import { runSimulation } from '../games/simulators.js';
-import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, confirmDialog, toast } from '../ui.js';
+import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, confirmDialog, toast, bindModalAccessibility } from '../ui.js';
 
 const root = document.getElementById('qb-root');
 const searchIn = document.getElementById('qb-search');
@@ -14,6 +14,7 @@ const form = document.getElementById('qb-form');
 const simOut = document.getElementById('sim-test-output');
 
 let questions = [];
+const modalA11y = bindModalAccessibility(modal, closeModal);
 
 for (let i = 1; i <= 14; i++) {
   const o = document.createElement('option');
@@ -22,7 +23,7 @@ for (let i = 1; i <= 14; i++) {
   lessonSel.appendChild(o);
 }
 
-function openModal(q = null) {
+function openModal(q = null, triggerEl = null) {
   clearFormErrors(form);
   form.reset();
   simOut.classList.add('hidden');
@@ -48,11 +49,13 @@ function openModal(q = null) {
   document.getElementById('qb-modal-title').textContent = q ? `Sửa câu hỏi ${q.id}` : 'Thêm câu hỏi mới';
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
+  modalA11y.onOpen(triggerEl);
 }
 
 function closeModal() {
   modal.classList.add('hidden');
   modal.setAttribute('aria-hidden', 'true');
+  modalA11y.onClose();
 }
 
 // Chạy thử mô phỏng 10.000 lần ngay trong modal để giảng viên kiểm chứng expected
@@ -126,7 +129,7 @@ function renderTable() {
   `;
 
   root.querySelectorAll('[data-edit]').forEach((b) => {
-    b.addEventListener('click', () => openModal(questions.find((q) => q.id === b.dataset.edit)));
+    b.addEventListener('click', () => openModal(questions.find((q) => q.id === b.dataset.edit), b));
   });
   root.querySelectorAll('[data-toggle]').forEach((b) => {
     b.addEventListener('click', async () => {
@@ -229,7 +232,7 @@ form.addEventListener('submit', async (e) => {
   load();
 });
 
-document.getElementById('btn-add-q').addEventListener('click', () => openModal(null));
+document.getElementById('btn-add-q').addEventListener('click', (e) => openModal(null, e.currentTarget));
 document.getElementById('qb-close').addEventListener('click', closeModal);
 document.getElementById('qb-cancel').addEventListener('click', closeModal);
 [searchIn, lessonSel, diffSel, statusSel].forEach((el) => el.addEventListener('input', renderTable));
