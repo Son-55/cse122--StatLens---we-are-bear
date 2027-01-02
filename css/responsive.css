@@ -1,0 +1,117 @@
+/* Responsive breakpoints cho StatLens Learn: Desktop >=1024px, Tablet 768-1023px, Mobile <=767px */
+
+/* Giữ thanh Navbar gọn trong 1 khung trên màn hình laptop 1024px–1359px */
+@media (max-width: 1359px) {
+  .header-inner {
+    gap: var(--space-2);
+  }
+
+  .header-controls {
+    gap: var(--space-1);
+  }
+
+  .user-pill {
+    max-width: 165px;
+  }
+
+  .user-pill .user-name {
+    max-width: 125px;
+  }
+
+  .user-pill .user-role {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .brand {
+    font-size: var(--text-base);
+  }
+
+  .nav-link {
+    padding: var(--space-2) 8px;
+    font-size: 0.8125rem;
+  }
+
+  .user-pill {
+    max-width: 145px;
+  }
+
+  .user-pill .user-name {
+    max-width: 105px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: var(--space-5) 0;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .btn.mobile-menu-btn,
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .page-main {
+    padding: var(--space-4) 0 var(--space-10);
+  }
+
+  .page-title {
+    font-size: var(--text-xl);
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    font-size: var(--text-base);
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-accounts {
+    grid-template-columns: 1fr;
+  }
+
+  .user-pill .user-name {
+    display: none;
+  }
+
+  .toolbar .form-input,
+  .toolbar .form-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toast-container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-3);
+    max-width: none;
+  }
+}

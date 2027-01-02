@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 Bài giảng Xác suất Thống kê — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/lesson.css">
+</head>
+<body data-page="student-lessons" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">14 Bài giảng Xác suất Thống kê</h1>
+          <p class="page-subtitle">Học song song 3 chế độ (Học thuật · Song song · Đời thường), kèm 14 minh họa SVG tương tác, Kiểm tra nhanh và Smart Wiki.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline btn-sm" href="glossary.html">📖 Từ điển A–Z</a>
+          <a class="btn btn-game btn-sm" href="game.html">🎲 Chơi Mini Game</a>
+        </div>
+      </div>
+
+      <section class="lessons-roadmap-banner card mb-4" id="lessons-resume-banner" aria-label="Tiến độ lộ trình và bài học gần nhất">
+        <div class="roadmap-main">
+          <span class="badge badge-primary">Lộ trình học của bạn</span>
+          <h2 class="roadmap-title" id="resume-title">Đang tải bài học gần nhất...</h2>
+          <p class="text-sm text-muted" id="resume-subtitle">Chọn bài bất kỳ bên dưới hoặc tiếp tục đúng nơi bạn đang dừng.</p>
+          <div class="progress-track mt-3">
+            <div class="progress-fill" id="lessons-progress-fill"></div>
+          </div>
+          <div class="row-between mt-2">
+            <span class="text-xs text-muted">Tiến độ hoàn thành khóa học</span>
+            <span class="mono text-xs" id="lessons-progress-text">0/14 bài (0%)</span>
+          </div>
+        </div>
+        <div class="roadmap-side">
+          <div class="roadmap-stats">
+            <div class="roadmap-stat">
+              <strong class="mono" id="stat-done-count">0/14</strong>
+              <span>Hoàn thành</span>
+            </div>
+            <div class="roadmap-stat">
+              <strong class="mono" id="stat-notes-count">0</strong>
+              <span>Ghi chú</span>
+            </div>
+            <div class="roadmap-stat">
+              <strong class="mono" id="stat-bm-count">0</strong>
+              <span>Cần ôn lại</span>
+            </div>
+          </div>
+          <a class="btn btn-primary" id="btn-resume-lesson" href="lesson.html?id=1">Tiếp tục học →</a>
+        </div>
+      </section>
+
+      <div class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="Lọc theo cụm chương"></div>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="search-lessons" type="search" placeholder="Tìm theo tên bài, mục kiến thức (vd: Bayes, phân phối chuẩn...)" aria-label="Tìm kiếm bài giảng">
+        <select class="form-select" id="filter-status" aria-label="Lọc theo trạng thái học">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="not_started">Chưa học</option>
+          <option value="in_progress">Đang học</option>
+          <option value="completed">Đã hoàn thành</option>
+          <option value="bookmarked">🔖 Có mục cần ôn</option>
+          <option value="noted">📝 Có ghi chú</option>
+        </select>
+      </div>
+
+      <div id="lessons-root" class="stack"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-lessons.js"></script>
+</body>
+</html>

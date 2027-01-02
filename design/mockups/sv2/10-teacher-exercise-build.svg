@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1100">
+  <rect width="1900" height="1100" fill="#f4f4f5"/>
+  <text x="20" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Desktop (1440px) — 10. Xây dựng Bài tập kiểm định 6 dạng (pages/teacher/exercise-build.html)</text>
+  <text x="1500" y="36" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#3f3f46">Mobile (375px)</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="20" y="55" width="1440" height="1015" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="20" y="55" width="1440" height="60" rx="12" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="60" y="91" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">SL StatLens Learn — Teacher Workspace</text>
+  <rect x="20" y="115" width="1440" height="42" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="60" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Teacher Workspace &gt; Học liệu &gt; </text>
+  <text x="242" y="140" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">Bài tập Kiểm định (6 dạng)</text>
+
+  <text x="60" y="198" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#3f3f46">Xây dựng Bài tập Kiểm định giả thuyết (6 dạng)</text>
+
+  <!-- Left: Form 6 Types -->
+  <rect x="60" y="224" width="668" height="818" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="84" y="258" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Tạo / Sửa bài tập kiểm định</text>
+  <rect x="84" y="278" width="620" height="38" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="98" y="302" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">Dạng bài: Kiểm định 1 trung bình — Z (mean_z) ▾</text>
+  <rect x="84" y="330" width="620" height="38" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="98" y="354" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Tiêu đề: Kiểm định chiều cao trung bình sinh viên</text>
+  <rect x="84" y="382" width="620" height="106" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="98" y="408" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Đề bài chi tiết (hỗ trợ LaTeX $...$)...</text>
+
+  <rect x="84" y="502" width="300" height="38" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="98" y="526" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Đối thuyết H₁: 2 phía (≠) ▾</text>
+  <rect x="404" y="502" width="300" height="38" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="418" y="526" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Mức ý nghĩa α: 0.05 ▾</text>
+
+  <!-- Dynamic Params -->
+  <rect x="84" y="560" width="620" height="160" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="102" y="588" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Tham số động (tự sinh theo dạng bài đã chọn)</text>
+  <rect x="102" y="604" width="280" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="116" y="627" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Cỡ mẫu n = 36</text>
+  <rect x="402" y="604" width="284" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="416" y="627" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Trung bình mẫu x̄ = 172.5</text>
+  <rect x="102" y="654" width="280" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="116" y="677" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Giá trị giả thuyết μ₀ = 170</text>
+  <rect x="402" y="654" width="284" height="36" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="416" y="677" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Độ lệch chuẩn σ = 6</text>
+
+  <rect x="84" y="746" width="180" height="40" rx="8" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="104" y="771" font-family="system-ui, sans-serif" font-size="12" fill="#0f8b8d">🔍 Xem trước lời giải</text>
+  <rect x="278" y="746" width="140" height="40" rx="8" fill="#0f8b8d"/>
+  <text x="310" y="771" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Lưu bài tập</text>
+  <rect x="432" y="746" width="110" height="40" rx="8" fill="#f4f4f5"/>
+  <text x="462" y="771" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Tạo mới</text>
+
+  <!-- Right Top: 5-Step Solution Preview + SVG -->
+  <rect x="752" y="224" width="668" height="310" rx="10" fill="#fafafa" stroke="#0f8b8d"/>
+  <text x="776" y="256" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f8b8d">Xem trước lời giải chuẩn 5 bước &amp; Đồ thị miền bác bỏ</text>
+  <text x="776" y="286" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">B1: H₀: μ = 170, H₁: μ ≠ 170 · B2: Kiểm định Z · B3: Z_qs = 2.50</text>
+  <text x="776" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">B4: Miền bác bỏ |Z| &gt; 1.96 (p = 0.0124) · B5: Bác bỏ H₀</text>
+  <rect x="776" y="330" width="620" height="182" rx="8" fill="#ffffff" stroke="#d4d4d8"/>
+  <line x1="810" y1="485" x2="1360" y2="485" stroke="#71717a"/>
+  <path d="M 830 485 Q 940 480 1000 410 Q 1085 340 1170 410 Q 1230 480 1340 485" fill="none" stroke="#3f3f46" stroke-width="2"/>
+  <line x1="1265" y1="365" x2="1265" y2="485" stroke="#0f8b8d" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="1235" y="358" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f8b8d">Z_qs = 2.50</text>
+
+  <!-- Right Bottom: Exercise List -->
+  <rect x="752" y="554" width="668" height="488" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="776" y="588" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#3f3f46">Danh sách bài tập kiểm định (13 bài)</text>
+  <rect x="1160" y="566" width="236" height="34" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="1176" y="588" font-family="system-ui, sans-serif" font-size="12" fill="#3f3f46">Lọc theo 6 dạng bài ▾</text>
+
+  <rect x="776" y="616" width="620" height="120" rx="8" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="796" y="644" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#3f3f46">#1. Kiểm định chiều cao TB · [Hoạt động]</text>
+  <text x="796" y="668" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">1 TB (Z) · α = 0.05 · stat = 2.50 (Bác bỏ H₀)</text>
+  <rect x="796" y="688" width="76" height="30" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="822" y="708" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Sửa</text>
+  <rect x="882" y="688" width="90" height="30" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <text x="900" y="708" font-family="system-ui, sans-serif" font-size="11" fill="#3f3f46">Nhân bản</text>
+  <rect x="982" y="688" width="102" height="30" rx="6" fill="#f4f4f5"/>
+  <text x="998" y="708" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Vô hiệu hóa</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="1500" y="55" width="375" height="1015" rx="20" fill="#ffffff" stroke="#d4d4d8" stroke-width="2"/>
+  <rect x="1500" y="55" width="375" height="54" rx="20" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1520" y="88" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3f3f46">SL Teacher Studio</text>
+  <text x="1838" y="88" font-family="system-ui, sans-serif" font-size="14" fill="#3f3f46">☰</text>
+
+  <text x="1520" y="140" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#3f3f46">Bài tập kiểm định (6 dạng)</text>
+  <rect x="1520" y="158" width="335" height="340" rx="10" fill="#fafafa" stroke="#d4d4d8"/>
+  <text x="1536" y="186" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#3f3f46">Form chọn dạng + Tham số động</text>
+  <rect x="1536" y="202" width="303" height="34" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <rect x="1536" y="246" width="303" height="80" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="1536" y="340" width="303" height="76" rx="6" fill="#ffffff" stroke="#d4d4d8"/>
+  <rect x="1536" y="434" width="146" height="38" rx="6" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1564" y="458" font-family="system-ui, sans-serif" font-size="11" fill="#0f8b8d">Xem trước</text>
+  <rect x="1693" y="434" width="146" height="38" rx="6" fill="#0f8b8d"/>
+  <text x="1730" y="458" font-family="system-ui, sans-serif" font-size="11" fill="#ffffff">Lưu bài tập</text>
+
+  <rect x="1520" y="516" width="335" height="150" rx="10" fill="#ffffff" stroke="#0f8b8d"/>
+  <text x="1536" y="544" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f8b8d">Xem trước 5 bước + Đồ thị SVG</text>
+  <text x="1536" y="572" font-family="system-ui, sans-serif" font-size="11" fill="#71717a">Z_qs = 2.50 · p = 0.0124 · Bác bỏ H₀</text>
+</svg>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích năng lực lớp — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+  <link rel="stylesheet" href="../../css/teacher.css">
+</head>
+<body data-page="teacher-class-analysis" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container stack">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Phân tích năng lực lớp học</h1>
+          <p class="page-subtitle">Chẩn đoán năng lực học thuật theo từng lớp: điểm bài tập, tiến độ đọc, hành vi dùng Mô phỏng/Bayes và câu hỏi hay sai.</p>
+        </div>
+        <span class="badge badge-info">Có sử dụng dữ liệu lượt chơi mẫu (isSampleData)</span>
+      </div>
+
+      <div class="toolbar analysis-toolbar" role="region" aria-label="Bộ lọc lớp và xuất báo cáo">
+        <select class="form-select dash-filter-select" id="ca-class-filter" aria-label="Chọn lớp cần phân tích">
+          <option value="all">Tất cả các lớp</option>
+        </select>
+        <span class="text-xs text-muted toolbar-grow" id="ca-scope-summary">Đang tải dữ liệu...</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv">📥 Xuất báo cáo CSV</button>
+      </div>
+
+      <section class="stack" aria-labelledby="ca-kpi-title">
+        <div class="section-head-row">
+          <h2 class="section-sub-title" id="ca-kpi-title">Chỉ số năng lực học thuật</h2>
+        </div>
+        <div id="ca-kpi-root" class="analysis-kpi-grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="ca-behavior-title">
+        <div class="section-head-row mb-4">
+          <div>
+            <h2 class="card-title" id="ca-behavior-title">Hành vi vận dụng công cụ xác suất (Mini Game)</h2>
+            <p class="text-xs text-muted">Đo lường mức độ sinh viên kiểm chứng bằng thực nghiệm Monte Carlo và suy luận loại trừ Bayes.</p>
+          </div>
+        </div>
+        <div id="ca-behavior-root"></div>
+      </section>
+
+      <section class="card" aria-labelledby="ca-chart-title">
+        <h2 class="card-title mb-2" id="ca-chart-title">Số sinh viên hoàn thành theo từng bài (Bài 1 → Bài 14)</h2>
+        <div id="ca-chart-root"></div>
+      </section>
+
+      <section class="card" aria-labelledby="ca-wrong-title">
+        <h2 class="card-title mb-4" id="ca-wrong-title">Top 10 câu hỏi sinh viên sai nhiều nhất</h2>
+        <div id="ca-wrong-root"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-class-analysis.js"></script>
+</body>
+</html>

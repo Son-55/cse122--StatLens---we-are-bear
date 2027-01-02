@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm bài kiểm định — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/teacher.css">
+</head>
+<body data-page="teacher-grading" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Chấm bài &amp; Phản hồi Sinh viên</h1>
+          <p class="page-subtitle">Duyệt bài nộp kiểm định giả thuyết theo từng lớp và bài tập, cho điểm (0–10), nhận xét suy luận và tự động gửi thông báo tới sinh viên.</p>
+        </div>
+        <div class="page-actions">
+          <span class="badge badge-primary mono" id="gr-count">0 bài nộp</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select class="form-select" id="gr-class" aria-label="Lọc theo lớp">
+          <option value="all">Tất cả các lớp</option>
+        </select>
+        <select class="form-select toolbar-grow" id="gr-exercise" aria-label="Lọc theo bài tập">
+          <option value="all">Tất cả bài tập</option>
+        </select>
+        <select class="form-select" id="gr-filter" aria-label="Lọc theo trạng thái chấm">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="pending">Đang chờ chấm</option>
+          <option value="passed">Đạt</option>
+          <option value="failed">Chưa đạt</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" id="gr-reset-filters">Đặt lại lọc</button>
+      </div>
+
+      <div id="grading-root" class="stack"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-grading.js"></script>
+</body>
+</html>

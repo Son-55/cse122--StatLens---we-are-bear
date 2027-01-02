@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết bài giảng — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/lesson.css">
+  <link rel="stylesheet" href="../../css/wiki-glossary.css">
+</head>
+<body data-page="student-lesson" data-role="student">
+  <header id="site-header"></header>
+  <div class="reading-progress-bar" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+  <div class="toc-backdrop" id="toc-backdrop" hidden></div>
+
+  <main id="main-content" class="page-main">
+    <div class="container lesson-page-container">
+      <div class="page-header lesson-page-header">
+        <div>
+          <a class="text-sm" href="lessons.html">← Quay lại danh sách 14 bài giảng</a>
+          <h1 class="page-title mt-2" id="lesson-title">Đang tải bài giảng...</h1>
+          <p class="page-subtitle" id="lesson-summary"></p>
+          <div class="lesson-meta-strip" id="lesson-meta-strip">
+            <span class="badge" id="meta-read-time">⏱ ~10 phút đọc</span>
+            <span class="badge badge-primary" id="meta-section-progress">✓ Đã đọc 0/0 mục</span>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-mark-complete">Đánh dấu đã học</button>
+          <a class="btn btn-game btn-sm" id="btn-practice-lesson" href="game.html">🎲 Luyện tập bài này</a>
+        </div>
+      </div>
+
+      <div class="lesson-toolbar" role="region" aria-label="Công cụ chế độ đọc bài giảng">
+        <div class="lesson-toolbar-left">
+          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-controls="lesson-toc-aside" aria-expanded="false">☰ Mục lục</button>
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
+            <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
+            <button type="button" class="mode-btn" data-mode="split" aria-pressed="false">⚖️ Song song</button>
+            <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
+          </div>
+        </div>
+
+        <div class="lesson-toolbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
+          <div class="font-scale-group" role="group" aria-label="Chỉnh cỡ chữ">
+            <button type="button" class="scale-btn" data-font-scale="sm" title="Chữ nhỏ">A-</button>
+            <button type="button" class="scale-btn active" data-font-scale="md" title="Chữ vừa">A</button>
+            <button type="button" class="scale-btn" data-font-scale="lg" title="Chữ lớn">A+</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-focus-mode" aria-pressed="false" title="Chế độ tập trung (phím F)">🎯 Tập trung</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-tools" aria-pressed="true" title="Thu gọn hoặc mở rộng panel công cụ">🧰 Công cụ</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson" title="In hoặc xuất PDF">🖨️ In PDF</button>
+        </div>
+      </div>
+
+      <div class="lesson-shell lesson-shell-3col" id="lesson-shell">
+        <aside class="lesson-toc" id="lesson-toc-aside" aria-label="Mục lục bài giảng">
+          <div class="lesson-toc-header">
+            <h2 class="lesson-toc-title">Mục lục bài này</h2>
+            <button type="button" class="btn btn-ghost btn-sm mobile-toc-close" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
+          </div>
+          <div class="toc-mini-progress">
+            <div class="progress-track">
+              <div class="progress-fill" id="toc-progress-fill"></div>
+            </div>
+            <span class="text-xs text-muted mono" id="toc-progress-text">0/0 mục</span>
+          </div>
+          <ul class="toc-list" id="lesson-toc-list"></ul>
+          <p class="toc-shortcuts-hint text-xs text-muted">
+            Phím tắt: <kbd>Alt+M</kbd> đổi chế độ · <kbd>F</kbd> tập trung · <kbd>[</kbd> / <kbd>]</kbd> chuyển bài
+          </p>
+        </aside>
+
+        <div class="lesson-center">
+          <article class="lesson-article" id="lesson-article" data-font-scale="md"></article>
+          <nav class="lesson-footer-nav" id="lesson-footer-nav" aria-label="Chuyển bài giảng"></nav>
+        </div>
+
+        <aside class="lesson-tools" id="lesson-tools-aside" aria-label="Công cụ học tập cá nhân">
+          <div class="tools-tabs" role="tablist" aria-label="Các công cụ học tập">
+            <button type="button" class="tools-tab active" role="tab" aria-selected="true" aria-controls="panel-notes" data-tool-tab="notes">📝 Ghi chú</button>
+            <button type="button" class="tools-tab" role="tab" aria-selected="false" aria-controls="panel-wiki" data-tool-tab="wiki">📖 Thuật ngữ</button>
+            <button type="button" class="tools-tab" role="tab" aria-selected="false" aria-controls="panel-formulas" data-tool-tab="formulas">∑ Công thức</button>
+          </div>
+
+          <div class="tools-panel" id="panel-notes" role="tabpanel">
+            <div class="row-between mb-2">
+              <span class="text-xs text-muted">Ghi chú mục đang đọc:</span>
+              <span class="text-xs text-muted" id="note-save-status">Sẵn sàng</span>
+            </div>
+            <p class="note-section-name" id="note-active-section-title">—</p>
+            <textarea class="form-textarea note-editor" id="section-note-input" rows="7" placeholder="Ghi lại ý hiểu nhanh, mẹo nhớ hoặc câu hỏi muốn hỏi giảng viên cho mục này..."></textarea>
+            <div class="row-between mt-3">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-export-notes">⬇ Tải ghi chú (.md)</button>
+            </div>
+
+            <div class="bookmark-box mt-4">
+              <h3 class="tools-subhead">🔖 Mục cần ôn lại (<span id="bookmark-count">0</span>)</h3>
+              <div id="bookmark-list" class="bookmark-list">
+                <p class="text-xs text-muted">Chưa có mục nào được đánh dấu.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tools-panel" id="panel-wiki" role="tabpanel" hidden>
+            <div id="lesson-wiki-index"></div>
+          </div>
+
+          <div class="tools-panel" id="panel-formulas" role="tabpanel" hidden>
+            <div id="lesson-formula-list" class="formula-index-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-lesson.js"></script>
+</body>
+</html>

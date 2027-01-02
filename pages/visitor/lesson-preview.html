@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đọc thử Bài 1 (2 chế độ) — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/lesson.css">
+  <link rel="stylesheet" href="../../css/wiki-glossary.css">
+</head>
+<body data-page="visitor-lesson-preview" data-role="any">
+  <header id="site-header"></header>
+  <div class="reading-progress-bar" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="alert alert-info row-between">
+        <span>👋 Bạn đang đọc thử <strong>Bài 1</strong> ở chế độ Khách. Đăng nhập tài khoản Sinh viên để mở khóa đủ 14 bài và lưu tiến độ!</span>
+        <a class="btn btn-primary btn-sm" href="../auth/login.html">Đăng nhập ngay</a>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="lesson-title">Đang tải Bài 1...</h1>
+          <p class="page-subtitle" id="lesson-summary"></p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-game btn-sm" href="../student/game.html?mode=demo">🎲 Chơi thử Mini Game (5 câu)</a>
+        </div>
+      </div>
+
+      <div class="lesson-toolbar" role="region" aria-label="Công cụ chế độ đọc bài giảng">
+        <div class="row">
+          <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
+            <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
+            <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
+          </div>
+          <div class="font-size-group" role="group" aria-label="Điều chỉnh cỡ chữ">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-dec" aria-label="Giảm cỡ chữ">A-</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-expanded="false" aria-controls="lesson-toc-aside">📑 Mục lục</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson">🖨️ In bài</button>
+        </div>
+      </div>
+
+      <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true"></div>
+
+      <div class="lesson-shell lesson-shell-3col">
+        <aside class="lesson-toc" id="lesson-toc-aside" aria-label="Mục lục Bài 1">
+          <div class="lesson-toc-head">
+            <h2 class="lesson-toc-title">Mục lục Bài 1</h2>
+            <button type="button" class="btn btn-ghost btn-sm toc-close-btn" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
+          </div>
+          <ul class="toc-list" id="lesson-toc-list"></ul>
+        </aside>
+
+        <div class="lesson-main-col">
+          <article class="lesson-article" id="lesson-article"></article>
+        </div>
+
+        <aside class="lesson-side-panel" aria-label="Thuật ngữ trong Bài 1">
+          <section class="side-panel-card">
+            <h2 class="lesson-toc-title">🔖 Thuật ngữ Wiki trong bài</h2>
+            <div class="wiki-index-list" id="lesson-wiki-terms">
+              <p class="text-xs text-muted">Đang tổng hợp thuật ngữ...</p>
+            </div>
+          </section>
+          <section class="side-panel-card">
+            <h2 class="lesson-toc-title">📝 Sổ tay ghi chú cá nhân</h2>
+            <p class="text-xs text-muted mb-2">Đăng nhập tài khoản Sinh viên để lưu ghi chú riêng theo từng mục bài giảng và theo dõi tiến độ 14 bài.</p>
+            <a class="btn btn-outline btn-sm" href="../auth/login.html">Đăng nhập Sinh viên →</a>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/visitor-lesson-preview.js"></script>
+</body>
+</html>
