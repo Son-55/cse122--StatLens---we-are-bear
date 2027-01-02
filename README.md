@@ -18,6 +18,15 @@ Tech stack: **HTML5 ngữ nghĩa + CSS3 thuần (Design Tokens Sáng/Tối) + Ja
 4. **Đầy đủ 4 vai trò & phòng thí nghiệm trực quan:**
    - Distribution Explorer (4 phân phối SVG), Stats Calculator (giải từng bước KaTeX), **Kiểm định giả thuyết 5 bước chấm tự động** (13 bài phủ đủ 6 dạng từ Bài 11–12, kèm nộp bài cho Giảng viên), Flashcard 20 công thức + bảng tra Z/t/χ² tính trực tiếp, và bộ công cụ quản trị cho Giảng viên & Quản trị viên.
 
+## Phân công thành viên (Nhóm we are bear — CSE122-67TTNT02)
+| STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách |
+| :-: | :--- | :---: | :--- | :--- |
+| 1 | **LE NAM SON** | `2551261078` | Nhóm trưởng (SV1) | Khách + Sinh viên cốt lõi (Smart Wiki, Từ điển, Mini Game UI & Công cụ ôn tập) |
+| 2 | **LE VAN THONG** | `2551261088` | Thành viên (SV2) | Hệ thống Bài giảng 2 chế độ + Giảng viên + Kiểm định & Dữ liệu kiểm chứng |
+| 3 | **TA DUC SOAT** | `2551261077` | Thành viên (SV3) | Quản trị viên + Hạ tầng hệ thống, Design System & Biểu đồ SVG |
+
+Chi tiết màn hình, module và video OBS xem tại [`docs/team-assignment.md`](docs/team-assignment.md).
+
 ## Cách chạy dự án trên máy cá nhân
 
 > **Lưu ý:** Vì dự án dùng ES Modules (`type="module"`) và `fetch('./db.json')`, cần chạy qua HTTP server (không mở trực tiếp bằng `file://`).
