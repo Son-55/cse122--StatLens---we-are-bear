@@ -52,12 +52,14 @@ async function init() {
       <div class="grid grid-2">
         <section class="card">
           <h2 class="card-title mb-2">Lượt chơi Mini Game theo ngày</h2>
-          ${renderBarChartSvg({
-            labels: dateEntries.map(([d]) => d),
-            counts: dateEntries.map(([, c]) => c),
-            height: 185,
-            color: 'var(--accent-game)'
-          })}
+          ${dateEntries.length === 0
+            ? '<p class="text-sm text-muted">Chưa có lượt chơi Mini Game nào để thống kê.</p>'
+            : renderBarChartSvg({
+                labels: dateEntries.map(([d]) => d),
+                counts: dateEntries.map(([, c]) => c),
+                height: 185,
+                color: 'var(--accent-game)'
+              })}
         </section>
 
         <section class="card">
@@ -83,9 +85,15 @@ async function init() {
 
     root.querySelectorAll('[data-mark-fb]').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        await api.update('feedback', btn.dataset.markFb, { status: 'reviewed' });
-        toast('Đã đánh dấu đã ghi nhận góp ý.', 'success');
-        init();
+        btn.disabled = true;
+        try {
+          await api.update('feedback', btn.dataset.markFb, { status: 'reviewed' });
+          toast('Đã đánh dấu đã ghi nhận góp ý.', 'success');
+          init();
+        } catch (err) {
+          btn.disabled = false;
+          toast(err.message || 'Không thể cập nhật góp ý.', 'error');
+        }
       });
     });
   } catch (err) {
