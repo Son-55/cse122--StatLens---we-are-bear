@@ -1,5 +1,5 @@
 // Engine thuần giải & sinh 5 câu hỏi kiểm định giả thuyết (không đụng DOM, chạy được cả Node.js và trình duyệt)
-import { normalCdf, normalInv, tCdf, tInv } from './distribution.js';
+import { normalCdf, normalInv, normalPdf, studentPdf, tCdf, tInv } from './distribution.js';
 import { mulberry32, shuffle } from '../games/rng.js';
 
 export const TEST_TYPES = {
@@ -341,4 +341,133 @@ export function gradeStep(question, rawAnswer) {
     correct: norm === String(question.answer).toUpperCase(),
     normalized: norm
   };
+}
+
+// Vẽ SVG đường cong phân phối Z / Student t kèm miền bác bỏ W_alpha và vị trí thống kê quan sát
+export function renderHypothesisSvg(sol, { tail = 'two', alpha = 0.05 } = {}) {
+  const W = 640;
+  const H = 230;
+  const padL = 36;
+  const padR = 24;
+  const padT = 34;
+  const padB = 40;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const baseY = padT + plotH;
+
+  const isT = sol.statSymbol === 't';
+  const df = sol.df;
+  const pdf = (x) => (isT ? studentPdf(x, df) : normalPdf(x, 0, 1));
+
+  const absCrit = Math.abs(sol.critical);
+  const absStat = Math.abs(sol.statistic);
+  const bound = Math.max(4, Math.min(6.5, Math.ceil(Math.max(absCrit, absStat) + 0.8)));
+
+  const xMin = -bound;
+  const xMax = bound;
+  const samples = 160;
+  const pts = [];
+  let maxY = 0.01;
+  for (let i = 0; i <= samples; i++) {
+    const x = xMin + ((xMax - xMin) * i) / samples;
+    const y = pdf(x);
+    if (y > maxY) maxY = y;
+    pts.push({ x, y });
+  }
+
+  const mapX = (x) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+  const mapY = (y) => padT + plotH - (y / (maxY * 1.12)) * plotH;
+
+  const buildShadePath = (lo, hi) => {
+    const sLo = Math.max(xMin, lo);
+    const sHi = Math.min(xMax, hi);
+    if (sHi <= sLo) return '';
+    const steps = 60;
+    const seg = [];
+    for (let i = 0; i <= steps; i++) {
+      const x = sLo + ((sHi - sLo) * i) / steps;
+      seg.push(`${mapX(x).toFixed(1)},${mapY(pdf(x)).toFixed(1)}`);
+    }
+    return `M${mapX(sLo).toFixed(1)},${baseY.toFixed(1)} L${seg.join(' L')} L${mapX(sHi).toFixed(1)},${baseY.toFixed(1)} Z`;
+  };
+
+  const linePath = pts
+    .map((pt, i) => `${i === 0 ? 'M' : 'L'}${mapX(pt.x).toFixed(1)},${mapY(pt.y).toFixed(1)}`)
+    .join(' ');
+
+  let shadeHtml = '';
+  let critLinesHtml = '';
+  const critLabelY = baseY + 15;
+
+  if (tail === 'right') {
+    const c = sol.critical;
+    const d = buildShadePath(c, xMax);
+    if (d) shadeHtml = `<path d="${d}" fill="var(--color-danger)" opacity="0.32"></path>`;
+    const cx = mapX(c);
+    critLinesHtml = `
+      <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${baseY}" stroke="var(--color-danger)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+      <text x="${cx.toFixed(1)}" y="${critLabelY}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--color-danger)">${c.toFixed(2)}</text>
+    `;
+  } else if (tail === 'left') {
+    const c = sol.critical;
+    const d = buildShadePath(xMin, c);
+    if (d) shadeHtml = `<path d="${d}" fill="var(--color-danger)" opacity="0.32"></path>`;
+    const cx = mapX(c);
+    critLinesHtml = `
+      <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${baseY}" stroke="var(--color-danger)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+      <text x="${cx.toFixed(1)}" y="${critLabelY}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--color-danger)">${c.toFixed(2)}</text>
+    `;
+  } else {
+    const c = Math.abs(sol.critical);
+    const dLeft = buildShadePath(xMin, -c);
+    const dRight = buildShadePath(c, xMax);
+    shadeHtml = `${dLeft ? `<path d="${dLeft}" fill="var(--color-danger)" opacity="0.32"></path>` : ''}${dRight ? `<path d="${dRight}" fill="var(--color-danger)" opacity="0.32"></path>` : ''}`;
+    const cxL = mapX(-c);
+    const cxR = mapX(c);
+    critLinesHtml = `
+      <line x1="${cxL.toFixed(1)}" y1="${padT}" x2="${cxL.toFixed(1)}" y2="${baseY}" stroke="var(--color-danger)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+      <line x1="${cxR.toFixed(1)}" y1="${padT}" x2="${cxR.toFixed(1)}" y2="${baseY}" stroke="var(--color-danger)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+      <text x="${cxL.toFixed(1)}" y="${critLabelY}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--color-danger)">${(-c).toFixed(2)}</text>
+      <text x="${cxR.toFixed(1)}" y="${critLabelY}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--color-danger)">${c.toFixed(2)}</text>
+    `;
+  }
+
+  const statColor = sol.reject ? 'var(--color-danger)' : 'var(--color-success)';
+  const clampedLeft = sol.statistic < xMin + 0.15;
+  const clampedRight = sol.statistic > xMax - 0.15;
+  const drawStat = clampedLeft ? xMin + 0.15 : clampedRight ? xMax - 0.15 : sol.statistic;
+  const sx = mapX(drawStat);
+  const sy = mapY(pdf(drawStat));
+  const arrowPrefix = clampedLeft ? '← ' : '';
+  const arrowSuffix = clampedRight ? ' →' : '';
+  const statLabel = `${arrowPrefix}${sol.statSymbol}_qs = ${sol.statistic.toFixed(2)}${arrowSuffix}`;
+  const statAnchor = sx > W - 120 ? 'end' : sx < 120 ? 'start' : 'middle';
+  const statTextX = sx > W - 120 ? sx - 6 : sx < 120 ? sx + 6 : sx;
+
+  const distLabel = isT ? `Student t(df=${df})` : 'Chuẩn tắc N(0, 1)';
+  const statusText = sol.reject ? 'Bác bỏ H₀' : 'Chưa bác bỏ H₀';
+
+  return `
+    <svg class="dist-svg ht-curve-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Đồ thị miền bác bỏ ${distLabel} ở mức ý nghĩa alpha bằng ${alpha}">
+      <rect x="${padL}" y="8" width="12" height="10" rx="2" fill="var(--color-danger)" opacity="0.45"></rect>
+      <text x="${padL + 17}" y="17" font-size="11" font-family="var(--font-sans)" fill="var(--text-secondary)">Miền bác bỏ Wα (α = ${alpha})</text>
+      <circle cx="${padL + 195}" cy="13" r="4.5" fill="${statColor}"></circle>
+      <text x="${padL + 205}" y="17" font-size="11" font-family="var(--font-sans)" fill="${statColor}">${statLabel} — ${statusText}</text>
+      <text x="${W - padR}" y="17" text-anchor="end" font-size="11" font-family="var(--font-mono)" fill="var(--text-muted)">${distLabel}</text>
+
+      ${shadeHtml}
+      <path d="${linePath}" fill="none" stroke="var(--accent-primary)" stroke-width="2.4"></path>
+      ${critLinesHtml}
+
+      <line x1="${sx.toFixed(1)}" y1="${padT - 2}" x2="${sx.toFixed(1)}" y2="${baseY}" stroke="${statColor}" stroke-width="2.2"></line>
+      <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${statColor}" stroke="var(--bg-surface)" stroke-width="1.5"></circle>
+      <text x="${statTextX.toFixed(1)}" y="${(padT - 6).toFixed(1)}" text-anchor="${statAnchor}" font-size="10.5" font-family="var(--font-mono)" fill="${statColor}">${statLabel}</text>
+
+      <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="var(--border-strong)" stroke-width="1.2"></line>
+      <line x1="${mapX(0).toFixed(1)}" y1="${baseY}" x2="${mapX(0).toFixed(1)}" y2="${baseY + 5}" stroke="var(--border-strong)" stroke-width="1.2"></line>
+      <text x="${mapX(0).toFixed(1)}" y="${baseY + 29}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text-secondary)">0</text>
+      <text x="${padL}" y="${baseY + 29}" text-anchor="start" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">${xMin.toFixed(1)}</text>
+      <text x="${W - padR}" y="${baseY + 29}" text-anchor="end" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">+${xMax.toFixed(1)}</text>
+    </svg>
+  `;
 }
