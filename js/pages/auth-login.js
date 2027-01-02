@@ -9,6 +9,21 @@ const emailInput = document.getElementById('email');
 const passInput = document.getElementById('password');
 const submitBtn = document.getElementById('btn-submit-login');
 
+// Chỉ chấp nhận đường dẫn nội bộ cùng origin; chặn open redirect kiểu //evil.com hoặc /\evil.com
+function getSafeNextPath() {
+  const next = new URLSearchParams(window.location.search).get('next');
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) {
+    return '';
+  }
+  try {
+    const resolved = new URL(next, window.location.origin);
+    if (resolved.origin !== window.location.origin) return '';
+    return resolved.pathname + resolved.search + resolved.hash;
+  } catch {
+    return '';
+  }
+}
+
 async function performLogin(email, password) {
   alertBox.classList.add('hidden');
   submitBtn.disabled = true;
@@ -16,12 +31,8 @@ async function performLogin(email, password) {
   try {
     const user = await login(email, password);
     toast(`Xin chào ${user.name}!`, 'success');
-    const next = new URLSearchParams(window.location.search).get('next');
-    if (next && next.startsWith('/')) {
-      window.location.href = next;
-    } else {
-      window.location.href = pageUrl(homePageForRole(user.role));
-    }
+    const next = getSafeNextPath();
+    window.location.href = next || pageUrl(homePageForRole(user.role));
   } catch (err) {
     alertBox.textContent = err.message;
     alertBox.classList.remove('hidden');
