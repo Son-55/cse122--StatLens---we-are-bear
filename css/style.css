@@ -283,6 +283,42 @@ button, input, select, textarea {
 .role-dot.teacher { background: var(--accent-game); }
 .role-dot.admin { background: var(--color-danger); }
 
+/* Ảnh đại diện dạng biểu tượng (emoji) đồng bộ trên header và trang Hồ sơ */
+.user-avatar,
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-primary-soft);
+  font-size: 0.9rem;
+  line-height: 1;
+  border: 1px solid var(--border-color);
+}
+
+.user-avatar.teacher { background: var(--accent-game-soft); }
+.user-avatar.admin { background: var(--color-danger-soft); }
+
+.profile-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 1.6rem;
+}
+
+.avatar-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar-field .form-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .btn.mobile-menu-btn,
 .mobile-menu-btn {
   display: none;
@@ -943,3 +979,17 @@ button, input, select, textarea {
 .text-sm { font-size: var(--text-sm); }
 .text-xs { font-size: var(--text-xs); }
 .hidden { display: none !important; }
+
+/* Tôn trọng tùy chọn giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
