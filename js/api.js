@@ -17,6 +17,11 @@ function delay(ms = SIMULATED_DELAY_MS) {
 async function detectMode() {
   if (modePromise) return modePromise;
   modePromise = (async () => {
+    // Trang chạy qua HTTPS (GitHub Pages) không thể gọi JSON Server http://localhost
+    // do bị chặn mixed content, nên dùng thẳng LocalStorage để tránh lỗi mạng thừa.
+    if (typeof window !== 'undefined' && window.location.protocol === 'https:') {
+      return 'local';
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 700);
     try {

@@ -10,6 +10,28 @@ export const ROLE_LABELS = {
   admin: 'Quản trị viên'
 };
 
+export const AVATAR_OPTIONS = [
+  { emoji: '🎓', label: 'Học giả' },
+  { emoji: '📘', label: 'Sách mở' },
+  { emoji: '🔬', label: 'Nhà nghiên cứu' },
+  { emoji: '🧠', label: 'Tư duy' },
+  { emoji: '📊', label: 'Phân tích' },
+  { emoji: '🦉', label: 'Cú thông thái' },
+  { emoji: '🚀', label: 'Tiên phong' },
+  { emoji: '🌟', label: 'Ngôi sao' },
+  { emoji: '🛠️', label: 'Quản trị' }
+];
+
+const DEFAULT_AVATAR_BY_ROLE = {
+  student: '🎓',
+  teacher: '📘',
+  admin: '🛠️'
+};
+
+export function getAvatar(user) {
+  return user?.avatar || DEFAULT_AVATAR_BY_ROLE[user?.role] || '👤';
+}
+
 export function getSession() {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
@@ -32,6 +54,7 @@ export function saveSession(user) {
     role: user.role,
     studentCode: user.studentCode || '',
     className: user.className || '',
+    avatar: user.avatar || '',
     status: user.status || 'active'
   };
   localStorage.setItem(SESSION_KEY, JSON.stringify(safeUser));
