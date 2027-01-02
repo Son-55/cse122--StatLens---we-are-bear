@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đọc thử Bài 1 (2 chế độ) — StatLens Learn</title>
+  <title>Đọc thử Bài 1 (3 chế độ) — StatLens Learn</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
@@ -15,15 +15,16 @@
   <div class="reading-progress-bar" aria-hidden="true">
     <div class="reading-progress-fill" id="reading-progress-fill"></div>
   </div>
+  <div class="toc-backdrop" id="toc-backdrop" hidden></div>
 
   <main id="main-content" class="page-main">
-    <div class="container">
-      <div class="alert alert-info row-between">
+    <div class="container lesson-page-container">
+      <div class="alert alert-info row-between mb-4">
         <span>👋 Bạn đang đọc thử <strong>Bài 1</strong> ở chế độ Khách. Đăng nhập tài khoản Sinh viên để mở khóa đủ 14 bài và lưu tiến độ!</span>
         <a class="btn btn-primary btn-sm" href="../auth/login.html">Đăng nhập ngay</a>
       </div>
 
-      <div class="page-header">
+      <div class="page-header lesson-page-header">
         <div>
           <h1 class="page-title" id="lesson-title">Đang tải Bài 1...</h1>
           <p class="page-subtitle" id="lesson-summary"></p>
@@ -34,50 +35,67 @@
       </div>
 
       <div class="lesson-toolbar" role="region" aria-label="Công cụ chế độ đọc bài giảng">
-        <div class="row">
+        <div class="lesson-toolbar-left">
+          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-controls="lesson-toc-aside" aria-expanded="false">☰ Mục lục</button>
           <div class="mode-switch" role="group" aria-label="Chọn chế độ bài giảng">
             <button type="button" class="mode-btn" data-mode="formal" aria-pressed="true">📘 Học thuật</button>
+            <button type="button" class="mode-btn" data-mode="split" aria-pressed="false">⚖️ Song song</button>
             <button type="button" class="mode-btn" data-mode="everyday" aria-pressed="false">☕ Đời thường</button>
           </div>
-          <div class="font-size-group" role="group" aria-label="Điều chỉnh cỡ chữ">
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-dec" aria-label="Giảm cỡ chữ">A-</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
-          </div>
         </div>
-        <div class="row">
-          <button type="button" class="btn btn-outline btn-sm mobile-toc-trigger" id="btn-mobile-toc" aria-expanded="false" aria-controls="lesson-toc-aside">📑 Mục lục</button>
+
+        <div class="lesson-toolbar-right">
           <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-reallife">Mở tất cả liên hệ đời thường</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson">🖨️ In bài</button>
+          <div class="font-scale-group" role="group" aria-label="Chỉnh cỡ chữ">
+            <button type="button" class="scale-btn" data-font-scale="sm" title="Chữ nhỏ">A-</button>
+            <button type="button" class="scale-btn active" data-font-scale="md" title="Chữ vừa">A</button>
+            <button type="button" class="scale-btn" data-font-scale="lg" title="Chữ lớn">A+</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-focus-mode" aria-pressed="false" title="Chế độ tập trung (phím F)">🎯 Tập trung</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-tools" aria-pressed="true" title="Thu gọn hoặc mở rộng panel công cụ">🧰 Công cụ</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-print-lesson" title="In hoặc xuất PDF">🖨️ In PDF</button>
         </div>
       </div>
 
-      <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true"></div>
-
-      <div class="lesson-shell lesson-shell-3col">
+      <div class="lesson-shell lesson-shell-3col" id="lesson-shell">
         <aside class="lesson-toc" id="lesson-toc-aside" aria-label="Mục lục Bài 1">
-          <div class="lesson-toc-head">
+          <div class="lesson-toc-header">
             <h2 class="lesson-toc-title">Mục lục Bài 1</h2>
-            <button type="button" class="btn btn-ghost btn-sm toc-close-btn" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
+            <button type="button" class="btn btn-ghost btn-sm mobile-toc-close" id="btn-close-toc" aria-label="Đóng mục lục">✕</button>
           </div>
           <ul class="toc-list" id="lesson-toc-list"></ul>
+          <p class="toc-shortcuts-hint text-xs text-muted">
+            Phím tắt: <kbd>Alt+M</kbd> đổi chế độ · <kbd>F</kbd> tập trung · <kbd>Esc</kbd> đóng mục lục
+          </p>
         </aside>
 
-        <div class="lesson-main-col">
-          <article class="lesson-article" id="lesson-article"></article>
+        <div class="lesson-center">
+          <article class="lesson-article" id="lesson-article" data-font-scale="md"></article>
         </div>
 
-        <aside class="lesson-side-panel" aria-label="Thuật ngữ trong Bài 1">
-          <section class="side-panel-card">
-            <h2 class="lesson-toc-title">🔖 Thuật ngữ Wiki trong bài</h2>
-            <div class="wiki-index-list" id="lesson-wiki-terms">
+        <aside class="lesson-tools" id="lesson-tools-aside" aria-label="Công cụ tra cứu Bài 1">
+          <div class="tools-tabs" role="tablist" aria-label="Các công cụ tra cứu">
+            <button type="button" class="tools-tab active" role="tab" aria-selected="true" aria-controls="panel-wiki" data-tool-tab="wiki">📖 Thuật ngữ</button>
+            <button type="button" class="tools-tab" role="tab" aria-selected="false" aria-controls="panel-formulas" data-tool-tab="formulas">∑ Công thức</button>
+          </div>
+
+          <div class="tools-panel" id="panel-wiki" role="tabpanel">
+            <div id="lesson-wiki-index">
               <p class="text-xs text-muted">Đang tổng hợp thuật ngữ...</p>
             </div>
-          </section>
-          <section class="side-panel-card">
-            <h2 class="lesson-toc-title">📝 Sổ tay ghi chú cá nhân</h2>
-            <p class="text-xs text-muted mb-2">Đăng nhập tài khoản Sinh viên để lưu ghi chú riêng theo từng mục bài giảng và theo dõi tiến độ 14 bài.</p>
-            <a class="btn btn-outline btn-sm" href="../auth/login.html">Đăng nhập Sinh viên →</a>
-          </section>
+          </div>
+
+          <div class="tools-panel" id="panel-formulas" role="tabpanel" hidden>
+            <div id="lesson-formula-list" class="formula-index-list"></div>
+          </div>
+
+          <div class="tools-panel">
+            <div class="bookmark-box">
+              <h3 class="tools-subhead">📝 Sổ tay ghi chú cá nhân</h3>
+              <p class="text-xs text-muted mb-2">Đăng nhập tài khoản Sinh viên để lưu ghi chú riêng theo từng mục bài giảng và theo dõi tiến độ 14 bài.</p>
+              <a class="btn btn-outline btn-sm" href="../auth/login.html">Đăng nhập Sinh viên →</a>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
