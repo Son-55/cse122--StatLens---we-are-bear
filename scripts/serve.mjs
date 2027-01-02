@@ -44,16 +44,33 @@ function sendFile(res, filePath, statusCode = 200) {
   });
 }
 
+function isInsideRoot(targetPath) {
+  const relative = path.relative(ROOT, targetPath);
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
+}
+
 const server = http.createServer((req, res) => {
   const rawUrl = (req.url || '/').split('?')[0];
-  let safePath = decodeURIComponent(rawUrl);
+  let safePath;
+  try {
+    safePath = decodeURIComponent(rawUrl);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+  if (safePath.includes('\0')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
   if (safePath === '/' || safePath === '') {
     safePath = '/index.html';
   }
   const fullPath = path.resolve(ROOT, '.' + safePath);
 
-  // Chặn path traversal ra ngoài thư mục dự án
-  if (!fullPath.startsWith(ROOT)) {
+  // Chặn path traversal ra ngoài thư mục dự án (kể cả thư mục anh em cùng tiền tố)
+  if (!isInsideRoot(fullPath)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;
