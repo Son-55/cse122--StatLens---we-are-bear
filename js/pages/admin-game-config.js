@@ -75,7 +75,9 @@ function renderPage() {
 
     <section class="card">
       <h2 class="card-title mb-4">Bộ thẻ Roguelike (Trọng số &amp; Độ hiếm)</h2>
-      <div class="table-wrap">
+      ${cards.length === 0
+        ? '<p class="text-sm text-muted">Chưa có thẻ Roguelike nào trong dữ liệu hệ thống.</p>'
+        : `<div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>Tên thẻ</th><th>Loại hiệu ứng</th><th>Độ hiếm</th><th>Trọng số (weight)</th><th>Mô tả</th><th></th></tr></thead>
           <tbody>
@@ -84,58 +86,80 @@ function renderPage() {
                 <td><strong>${escapeHtml(c.name)}</strong></td>
                 <td class="mono text-xs">${escapeHtml(c.effect?.type || '')}</td>
                 <td>
-                  <select class="form-select" data-card-rarity="${escapeHtml(c.id)}" aria-label="Độ hiếm thẻ">
+                  <select class="form-select" data-card-rarity="${escapeHtml(c.id)}" aria-label="Độ hiếm thẻ ${escapeHtml(c.name)}">
                     <option value="common" ${c.rarity === 'common' ? 'selected' : ''}>common</option>
                     <option value="uncommon" ${c.rarity === 'uncommon' ? 'selected' : ''}>uncommon</option>
                     <option value="rare" ${c.rarity === 'rare' ? 'selected' : ''}>rare</option>
                   </select>
                 </td>
-                <td><input class="form-input mono" type="number" min="1" max="100" data-card-weight="${escapeHtml(c.id)}" value="${c.weight}" aria-label="Trọng số thẻ"></td>
-                <td><input class="form-input" data-card-desc="${escapeHtml(c.id)}" value="${escapeHtml(c.description)}" aria-label="Mô tả thẻ"></td>
-                <td><button type="button" class="btn btn-outline btn-sm" data-save-card="${escapeHtml(c.id)}">Lưu</button></td>
+                <td><input class="form-input mono" type="number" min="1" max="100" step="1" data-card-weight="${escapeHtml(c.id)}" value="${c.weight}" aria-label="Trọng số thẻ ${escapeHtml(c.name)}"></td>
+                <td><input class="form-input" maxlength="160" data-card-desc="${escapeHtml(c.id)}" value="${escapeHtml(c.description)}" aria-label="Mô tả thẻ ${escapeHtml(c.name)}"></td>
+                <td><button type="button" class="btn btn-outline btn-sm" data-save-card="${escapeHtml(c.id)}" aria-label="Lưu thẻ ${escapeHtml(c.name)}">Lưu</button></td>
               </tr>
             `).join('')}
           </tbody>
         </table>
-      </div>
+      </div>`}
     </section>
   `;
 
   root.querySelector('#gc-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.currentTarget;
-    const nums = [
-      f.startScore.value, f.lives.value, f.simCharges.value, f.bayesCharges.value,
-      f.c10.value, f.c50.value, f.c200.value, f.c1000.value,
-      f.bayesCost.value, f.detectiveBonus.value, f.questionsPerRun.value, f.demoQuestions.value
-    ].map(Number);
-
-    if (nums.some((n) => !Number.isInteger(n) || n < 1)) {
-      toast('Tất cả thông số phải là số nguyên dương!', 'error');
+    const num = (field) => Number(field.value);
+    const rules = [
+      [f.startScore, 'Điểm khởi đầu', 1, Number.MAX_SAFE_INTEGER],
+      [f.lives, 'Số mạng', 1, 10],
+      [f.simCharges, 'Lượt Mô phỏng ban đầu', 1, Number.MAX_SAFE_INTEGER],
+      [f.bayesCharges, 'Lượt Bayes ban đầu', 1, Number.MAX_SAFE_INTEGER],
+      [f.c10, 'Giá mô phỏng N=10', 1, Number.MAX_SAFE_INTEGER],
+      [f.c50, 'Giá mô phỏng N=50', 1, Number.MAX_SAFE_INTEGER],
+      [f.c200, 'Giá mô phỏng N=200', 1, Number.MAX_SAFE_INTEGER],
+      [f.c1000, 'Giá mô phỏng N=1000', 1, Number.MAX_SAFE_INTEGER],
+      [f.bayesCost, 'Giá Gợi ý Bayes', 1, Number.MAX_SAFE_INTEGER],
+      [f.detectiveBonus, 'Thưởng Thám tử Bayes', 1, Number.MAX_SAFE_INTEGER],
+      [f.questionsPerRun, 'Số câu / run', 5, 40],
+      [f.demoQuestions, 'Số câu chơi thử Khách', 1, 10]
+    ];
+    for (const [field, label, min, max] of rules) {
+      const value = num(field);
+      if (!Number.isInteger(value) || value < min || value > max) {
+        toast(`${label} phải là số nguyên trong khoảng ${min}–${max}.`, 'error');
+        field.focus();
+        return;
+      }
+    }
+    if (num(f.demoQuestions) > num(f.questionsPerRun)) {
+      toast('Số câu chơi thử Khách không được lớn hơn số câu / run chuẩn.', 'error');
+      f.demoQuestions.focus();
       return;
     }
 
     const updated = {
       ...cfg,
-      startScore: Number(f.startScore.value),
-      lives: Number(f.lives.value),
+      startScore: num(f.startScore),
+      lives: num(f.lives),
       initialCharges: {
-        simulation: Number(f.simCharges.value),
-        bayes: Number(f.bayesCharges.value)
+        simulation: num(f.simCharges),
+        bayes: num(f.bayesCharges)
       },
       simCosts: {
-        '10': Number(f.c10.value),
-        '50': Number(f.c50.value),
-        '200': Number(f.c200.value),
-        '1000': Number(f.c1000.value)
+        '10': num(f.c10),
+        '50': num(f.c50),
+        '200': num(f.c200),
+        '1000': num(f.c1000)
       },
-      bayesCost: Number(f.bayesCost.value),
-      detectiveBonus: Number(f.detectiveBonus.value),
-      questionsPerRun: Number(f.questionsPerRun.value),
-      demoQuestions: Number(f.demoQuestions.value)
+      bayesCost: num(f.bayesCost),
+      detectiveBonus: num(f.detectiveBonus),
+      questionsPerRun: num(f.questionsPerRun),
+      demoQuestions: num(f.demoQuestions)
     };
-    cfg = await api.update('gameConfig', null, updated);
-    toast('Đã lưu cấu hình Mini Game!', 'success');
+    try {
+      cfg = await api.update('gameConfig', null, updated);
+      toast('Đã lưu cấu hình Mini Game!', 'success');
+    } catch (err) {
+      toast(err.message || 'Không thể lưu cấu hình Mini Game.', 'error');
+    }
   });
 
   root.querySelectorAll('[data-save-card]').forEach((btn) => {
@@ -144,13 +168,25 @@ function renderPage() {
       const weight = Number(root.querySelector(`[data-card-weight="${id}"]`).value);
       const rarity = root.querySelector(`[data-card-rarity="${id}"]`).value;
       const description = root.querySelector(`[data-card-desc="${id}"]`).value.trim();
-      if (!Number.isInteger(weight) || weight < 1) {
-        toast('Trọng số thẻ phải là số nguyên dương.', 'error');
+      if (!Number.isInteger(weight) || weight < 1 || weight > 100) {
+        toast('Trọng số thẻ phải là số nguyên trong khoảng 1–100.', 'error');
         return;
       }
-      await api.update('cards', id, { weight, rarity, description });
-      toast('Đã cập nhật thẻ Roguelike!', 'success');
-      load();
+      if (!['common', 'uncommon', 'rare'].includes(rarity)) {
+        toast('Độ hiếm thẻ không hợp lệ.', 'error');
+        return;
+      }
+      if (!description) {
+        toast('Mô tả thẻ không được để trống.', 'error');
+        return;
+      }
+      try {
+        await api.update('cards', id, { weight, rarity, description });
+        toast('Đã cập nhật thẻ Roguelike!', 'success');
+        load();
+      } catch (err) {
+        toast(err.message || 'Không thể cập nhật thẻ Roguelike.', 'error');
+      }
     });
   });
 }
@@ -158,12 +194,18 @@ function renderPage() {
 document.getElementById('btn-default-cfg').addEventListener('click', async () => {
   const ok = await confirmDialog({
     title: 'Khôi phục cấu hình game mặc định?',
-    message: 'Đưa toàn bộ chi phí mô phỏng, số mạng và lượt trợ giúp về giá trị chuẩn của StatLens Learn.'
+    message: 'Đưa toàn bộ chi phí mô phỏng, số mạng và lượt trợ giúp về giá trị chuẩn của StatLens Learn.',
+    confirmText: 'Khôi phục',
+    danger: true
   });
   if (!ok) return;
-  cfg = await api.update('gameConfig', null, DEFAULT_GAME_CONFIG);
-  toast('Đã khôi phục cấu hình mặc định!', 'success');
-  renderPage();
+  try {
+    cfg = await api.update('gameConfig', null, DEFAULT_GAME_CONFIG);
+    toast('Đã khôi phục cấu hình mặc định!', 'success');
+    renderPage();
+  } catch (err) {
+    toast(err.message || 'Không thể khôi phục cấu hình mặc định.', 'error');
+  }
 });
 
 async function load() {

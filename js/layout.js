@@ -1,6 +1,6 @@
 // Render header, thanh điều hướng theo vai trò (có nhóm dropdown chống tràn), menu mobile và footer dùng chung
 import { pageUrl, rootUrl } from './paths.js';
-import { getSession, ROLE_LABELS, logout, homePageForRole } from './auth.js';
+import { getSession, ROLE_LABELS, logout, homePageForRole, getAvatar } from './auth.js';
 import { escapeHtml } from './ui.js';
 
 const NAV_BY_ROLE = {
@@ -104,7 +104,7 @@ export function renderLayout() {
         <a class="btn btn-ghost btn-icon" href="${pageUrl('common/notifications.html')}" title="Thông báo" aria-label="Thông báo">🔔</a>
         <a class="btn btn-ghost btn-icon" href="${pageUrl('common/settings.html')}" title="Cài đặt" aria-label="Cài đặt">⚙️</a>
         <a class="user-pill" href="${pageUrl('common/profile.html')}" title="${escapeHtml(session.name)} (${escapeHtml(ROLE_LABELS[role])}) — Hồ sơ cá nhân">
-          <span class="role-dot ${escapeHtml(role)}" aria-hidden="true"></span>
+          <span class="user-avatar ${escapeHtml(role)}" aria-hidden="true">${escapeHtml(getAvatar(session))}</span>
           <span class="user-name">${escapeHtml(session.name)}</span>
           <span class="text-muted user-role">(${escapeHtml(ROLE_LABELS[role])})</span>
         </a>
@@ -158,7 +158,16 @@ export function renderLayout() {
         if (!e.target.closest('details.nav-dropdown')) closeAllDropdowns();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeAllDropdowns();
+        if (e.key !== 'Escape') return;
+        closeAllDropdowns();
+        const menuBtn = document.getElementById('btn-mobile-menu');
+        const drawer = document.getElementById('mobile-drawer');
+        if (drawer?.classList.contains('open')) {
+          drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+          menuBtn?.focus();
+        }
       });
     }
 

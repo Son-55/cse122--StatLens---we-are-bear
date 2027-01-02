@@ -157,9 +157,15 @@ export function renderDistributionSvg({ type = 'normal', params = {}, a = -1, b 
   const hi = Math.max(a, b);
 
   if (type === 'binomial' || type === 'poisson') {
-    const n = type === 'binomial' ? Math.max(1, Math.round(params.n ?? 10)) : Math.max(10, Math.ceil((params.lambda ?? 3) * 3 + 6));
-    const p = params.p ?? 0.5;
-    const lambda = params.lambda ?? 3;
+    const rawP = Number(params.p);
+    const p = Number.isFinite(rawP) ? rawP : 0.5;
+    const rawLambda = Number(params.lambda);
+    const lambda = Number.isFinite(rawLambda) ? rawLambda : 3;
+    const rawN = Number(params.n);
+    // Giới hạn số cột để biểu đồ luôn vẽ nhanh dù dữ liệu cấu hình có giá trị rất lớn
+    const n = type === 'binomial'
+      ? Math.min(200, Math.max(1, Number.isFinite(rawN) ? Math.round(rawN) : 10))
+      : Math.min(360, Math.max(10, Math.ceil(lambda * 3 + 6)));
     const ks = Array.from({ length: n + 1 }, (_, k) => k);
     const probs = ks.map((k) => (type === 'binomial' ? binomialPmf(k, n, p) : poissonPmf(k, lambda)));
     const maxP = Math.max(0.05, ...probs);
@@ -193,9 +199,12 @@ export function renderDistributionSvg({ type = 'normal', params = {}, a = -1, b 
 
   // Phân phối liên tục: Chuẩn hoặc Student
   const isNormal = type === 'normal';
-  const mu = isNormal ? (params.mu ?? 0) : 0;
-  const sigma = isNormal ? Math.max(0.1, params.sigma ?? 1) : 1;
-  const df = Math.max(1, Math.round(params.df ?? 8));
+  const rawMu = Number(params.mu);
+  const mu = isNormal && Number.isFinite(rawMu) ? Math.max(-1e6, Math.min(1e6, rawMu)) : 0;
+  const rawSigma = Number(params.sigma);
+  const sigma = isNormal ? (Number.isFinite(rawSigma) && rawSigma > 0 ? Math.min(1000, rawSigma) : 1) : 1;
+  const rawDf = Number(params.df);
+  const df = Math.max(1, Math.min(200, Number.isFinite(rawDf) ? Math.round(rawDf) : 8));
 
   const xMin = isNormal ? mu - 4 * sigma : -4.5;
   const xMax = isNormal ? mu + 4 * sigma : 4.5;

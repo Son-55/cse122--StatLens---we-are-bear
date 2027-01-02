@@ -1,0 +1,121 @@
+/* Trang Cấu hình Phân phối (Admin) — bổ sung cho style.css & charts.css */
+
+#dist-cfg-root > .state-box,
+#dist-cfg-root > .skeleton-stack {
+  grid-column: 1 / -1;
+}
+
+.dcfg-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dcfg-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dcfg-badges {
+  gap: var(--space-2);
+}
+
+.dcfg-updated {
+  margin: 0;
+}
+
+.dcfg-preview {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.dcfg-preview [data-preview-svg] svg {
+  margin: 0 auto;
+}
+
+.dcfg-preview-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  padding: var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.dcfg-stats {
+  margin-bottom: 0;
+  font-family: var(--font-mono);
+}
+
+.dcfg-desc {
+  min-height: 76px;
+}
+
+.dcfg-fieldset {
+  border: 0;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  min-width: 0;
+}
+
+.dcfg-fieldset > legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.dcfg-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 var(--space-4);
+}
+
+.dcfg-params .form-group {
+  margin-bottom: var(--space-2);
+}
+
+.dcfg-json {
+  margin: 0 0 var(--space-3);
+  word-break: break-word;
+}
+
+.dcfg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-color);
+}
+
+.dcfg-card.dcfg-dirty {
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 2px var(--color-warning-soft), var(--shadow-sm);
+}
+
+@media (max-width: 767px) {
+  .dcfg-params {
+    grid-template-columns: 1fr;
+  }
+
+  .dcfg-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dcfg-actions .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dcfg-actions .btn {
+    width: 100%;
+  }
+}

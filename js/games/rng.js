@@ -30,6 +30,12 @@ export function shuffle(list, rng = Math.random) {
   return arr;
 }
 
+// Quy đổi trọng số hợp lệ: số hữu hạn >= 0, còn lại mặc định 1
+function normalizedWeight(item) {
+  const value = Number(item?.weight);
+  return Number.isFinite(value) ? Math.max(0, value) : 1;
+}
+
 // Chọn phần tử ngẫu nhiên theo trọng số weight (không hoàn lại)
 export function pickWeightedUnique(pool, count, rng = Math.random) {
   const remaining = [...pool];
@@ -37,17 +43,27 @@ export function pickWeightedUnique(pool, count, rng = Math.random) {
   const limit = Math.min(count, remaining.length);
 
   for (let k = 0; k < limit; k++) {
-    const totalWeight = remaining.reduce((sum, item) => sum + Math.max(0, Number(item.weight) || 1), 0);
+    const totalWeight = remaining.reduce((sum, item) => sum + normalizedWeight(item), 0);
     if (totalWeight <= 0) break;
     let r = rng() * totalWeight;
-    let chosenIdx = remaining.length - 1;
+    let chosenIdx = -1;
     for (let i = 0; i < remaining.length; i++) {
-      r -= Math.max(0, Number(remaining[i].weight) || 1);
-      if (r <= 0) {
+      r -= normalizedWeight(remaining[i]);
+      if (r < 0) {
         chosenIdx = i;
         break;
       }
     }
+    // Dự phòng khi rng() trả về đúng 1 hoặc sai số dấu phẩy động: chọn phần tử có trọng số dương cuối cùng
+    if (chosenIdx === -1) {
+      for (let i = remaining.length - 1; i >= 0; i--) {
+        if (normalizedWeight(remaining[i]) > 0) {
+          chosenIdx = i;
+          break;
+        }
+      }
+    }
+    if (chosenIdx === -1) break;
     picked.push(remaining[chosenIdx]);
     remaining.splice(chosenIdx, 1);
   }

@@ -6,6 +6,8 @@
   <title>Cấu hình phân phối — StatLens Learn</title>
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+  <link rel="stylesheet" href="../../css/admin-distribution-config.css">
 </head>
 <body data-page="admin-distribution-config" data-role="admin">
   <header id="site-header"></header>
@@ -15,8 +17,19 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Cấu hình Danh mục Phân phối</h1>
-          <p class="page-subtitle">Quản lý các phân phối xác suất hiển thị trong Distribution Explorer, tham số mặc định và trạng thái bật/tắt.</p>
+          <p class="page-subtitle">Quản lý các phân phối xác suất hiển thị trong Distribution Explorer: tham số mặc định, mô tả, trạng thái bật/tắt và xem trước biểu đồ SVG ngay khi chỉnh sửa.</p>
         </div>
+      </div>
+
+      <section id="dist-cfg-kpi" class="grid grid-4 mb-4 hidden" aria-label="Tổng quan cấu hình phân phối"></section>
+
+      <div class="toolbar hidden" id="dist-cfg-toolbar">
+        <input class="form-input toolbar-grow" id="dcfg-search" type="search" placeholder="Tìm theo tên, mã phân phối (normal, binomial, poisson, student) hoặc mô tả…" aria-label="Tìm phân phối">
+        <select class="form-select" id="dcfg-status" aria-label="Lọc phân phối theo trạng thái">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="active">Đang bật</option>
+          <option value="disabled">Đang tắt</option>
+        </select>
       </div>
 
       <div id="dist-cfg-root" class="grid grid-2"></div>
