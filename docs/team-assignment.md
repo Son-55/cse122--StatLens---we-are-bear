@@ -14,5 +14,5 @@ Theo mục 15 của `docs/source/detai.md`, mỗi thành viên phụ trách tr�
 
 ## SV3 — Quản trị viên + Hạ tầng hệ thống, Design System & Biểu đồ SVG
 - **Màn hình:** `pages/auth/*`, `pages/common/*`, `pages/student/distribution-explorer.html`, toàn bộ `pages/admin/*` (`dashboard`, `user-management`, `distribution-config`, `game-config`).
-- **Module & Hạ tầng phụ trách:** `css/tokens.css`, `css/style.css`, `css/responsive.css`, `css/charts.css`, `js/paths.js`, `js/api.js`, `js/auth.js`, `js/layout.js`, `js/main.js`, `js/ui.js`, `js/modules/distribution.js`, `js/modules/charts.js`, `js/games/rng.js`, `js/games/quiz-engine.js`, `js/games/simulators.js`, `js/games/cards.js`, `scripts/serve.mjs`, `scripts/test-engine.mjs`, `scripts/check-links.mjs`.
+- **Module & Hạ tầng phụ trách:** `css/tokens.css`, `css/style.css`, `css/responsive.css`, `css/charts.css`, `css/admin-distribution-config.css`, `js/paths.js`, `js/api.js`, `js/auth.js`, `js/layout.js`, `js/main.js`, `js/ui.js`, `js/modules/distribution.js`, `js/modules/charts.js`, `js/games/rng.js`, `js/games/quiz-engine.js`, `js/games/simulators.js`, `js/games/cards.js`, `scripts/serve.mjs`, `scripts/test-engine.mjs`, `scripts/check-links.mjs`.
 - **Video OBS mẫu:** `SV3-01-distribution-explorer.mp4`, `SV3-02-admin-game-config.mp4`, `SV3-03-api-fallback-architecture.mp4`.
