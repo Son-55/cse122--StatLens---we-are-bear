@@ -2,7 +2,7 @@
 import { api } from '../api.js';
 import { getSession, saveSession, ROLE_LABELS } from '../auth.js';
 import { refreshLayout } from '../main.js';
-import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, toast } from '../ui.js';
+import { renderLoading, renderEmpty, renderError, escapeHtml, clearFormErrors, setFieldError, toast, bindModalAccessibility } from '../ui.js';
 
 const root = document.getElementById('um-root');
 const searchIn = document.getElementById('um-search');
@@ -12,8 +12,9 @@ const form = document.getElementById('um-form');
 const session = getSession();
 
 let users = [];
+const modalA11y = bindModalAccessibility(modal, closeModal);
 
-function openModal(u = null) {
+function openModal(u = null, triggerEl = null) {
   clearFormErrors(form);
   form.reset();
   const isSelf = Boolean(u && Number(u.id) === Number(session.id));
@@ -27,11 +28,13 @@ function openModal(u = null) {
   document.getElementById('um-modal-title').textContent = u ? `Sửa tài khoản: ${u.name}` : 'Thêm tài khoản mới';
   modal.classList.remove('hidden');
   modal.setAttribute('aria-hidden', 'false');
+  modalA11y.onOpen(triggerEl);
 }
 
 function closeModal() {
   modal.classList.add('hidden');
   modal.setAttribute('aria-hidden', 'true');
+  modalA11y.onClose();
 }
 
 function renderTable() {
@@ -77,7 +80,7 @@ function renderTable() {
   `;
 
   root.querySelectorAll('[data-edit]').forEach((b) => {
-    b.addEventListener('click', () => openModal(users.find((u) => String(u.id) === b.dataset.edit)));
+    b.addEventListener('click', () => openModal(users.find((u) => String(u.id) === b.dataset.edit), b));
   });
   root.querySelectorAll('[data-toggle]').forEach((b) => {
     b.addEventListener('click', async () => {
@@ -144,7 +147,7 @@ form.addEventListener('submit', async (e) => {
   load();
 });
 
-document.getElementById('btn-add-user').addEventListener('click', () => openModal(null));
+document.getElementById('btn-add-user').addEventListener('click', (e) => openModal(null, e.currentTarget));
 document.getElementById('um-close').addEventListener('click', closeModal);
 document.getElementById('um-cancel').addEventListener('click', closeModal);
 searchIn.addEventListener('input', renderTable);

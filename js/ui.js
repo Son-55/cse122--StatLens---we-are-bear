@@ -120,6 +120,62 @@ export function confirmDialog({ title = 'Xác nhận', message = 'Bạn có ch�
   });
 }
 
+// Accessibility helper cho modal tĩnh: đóng bằng Escape/backdrop, focus trap Tab và trả focus về nút mở
+export function bindModalAccessibility(modalEl, onClose) {
+  if (!modalEl || typeof onClose !== 'function') {
+    return { onOpen() {}, onClose() {} };
+  }
+
+  const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastTrigger = null;
+
+  modalEl.addEventListener('click', (e) => {
+    if (e.target === modalEl) onClose();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (modalEl.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onClose();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const card = modalEl.querySelector('.modal-card') || modalEl;
+      const focusables = Array.from(card.querySelectorAll(FOCUSABLE_SEL)).filter(
+        (el) => el.offsetParent !== null
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  return {
+    onOpen(triggerEl = null) {
+      lastTrigger = triggerEl || document.activeElement;
+      requestAnimationFrame(() => {
+        const card = modalEl.querySelector('.modal-card') || modalEl;
+        const firstTarget = card.querySelector('input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])');
+        firstTarget?.focus();
+      });
+    },
+    onClose() {
+      if (lastTrigger && lastTrigger.isConnected && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+  };
+}
+
 // Form validation helpers
 export function clearFormErrors(form) {
   form.querySelectorAll('.is-invalid').forEach((el) => {
