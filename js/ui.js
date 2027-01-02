@@ -1,5 +1,11 @@
 // Các helper UI dùng chung: Loading, Empty, Error, Toast, Modal, Validation
 
+let uidCounter = 0;
+function nextUid(prefix) {
+  uidCounter += 1;
+  return `${prefix}-${Date.now()}-${uidCounter}`;
+}
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -24,7 +30,7 @@ export function renderLoading(container, lines = 4) {
 
 export function renderEmpty(container, { title = 'Chưa có dữ liệu', message = 'Hiện chưa có mục nào phù hợp.', actionText = '', actionHref = '', onAction = null } = {}) {
   if (!container) return;
-  const btnId = onAction ? `empty-act-${Date.now()}` : '';
+  const btnId = onAction ? nextUid('empty-act') : '';
   const actionHtml = actionHref
     ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(actionHref)}">${escapeHtml(actionText)}</a>`
     : onAction
@@ -45,7 +51,7 @@ export function renderEmpty(container, { title = 'Chưa có dữ liệu', messag
 
 export function renderError(container, { title = 'Không thể tải dữ liệu', message = 'Đã xảy ra lỗi khi kết nối dữ liệu.', onRetry = null } = {}) {
   if (!container) return;
-  const retryId = onRetry ? `retry-${Date.now()}` : '';
+  const retryId = onRetry ? nextUid('retry') : '';
   container.innerHTML = `
     <div class="state-box" role="alert">
       <div class="state-icon" aria-hidden="true">⚠️</div>
@@ -86,15 +92,18 @@ export function toast(message, type = 'info', duration = 3200) {
 
 export function confirmDialog({ title = 'Xác nhận', message = 'Bạn có chắc muốn thực hiện thao tác này?', confirmText = 'Đồng ý', cancelText = 'Hủy', danger = false } = {}) {
   return new Promise((resolve) => {
+    const titleId = nextUid('dlg-title');
+    const messageId = nextUid('dlg-message');
+    const previousFocus = document.activeElement;
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="${titleId}" aria-describedby="${messageId}">
         <div class="modal-header">
-          <h3 id="dlg-title" class="card-title">${escapeHtml(title)}</h3>
+          <h3 id="${titleId}" class="card-title">${escapeHtml(title)}</h3>
           <button type="button" class="btn btn-ghost btn-sm" data-close aria-label="Đóng">×</button>
         </div>
-        <p class="text-sm">${escapeHtml(message)}</p>
+        <p id="${messageId}" class="text-sm">${escapeHtml(message)}</p>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close>${escapeHtml(cancelText)}</button>
           <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" data-ok>${escapeHtml(confirmText)}</button>
@@ -105,10 +114,29 @@ export function confirmDialog({ title = 'Xác nhận', message = 'Bạn có ch�
     const finish = (val) => {
       document.removeEventListener('keydown', onKey);
       backdrop.remove();
+      if (previousFocus instanceof HTMLElement && document.contains(previousFocus)) {
+        previousFocus.focus();
+      }
       resolve(val);
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') finish(false);
+      if (e.key === 'Escape') {
+        finish(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = Array.from(backdrop.querySelectorAll('button:not([disabled])'));
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener('keydown', onKey);
     backdrop.addEventListener('click', (e) => {
